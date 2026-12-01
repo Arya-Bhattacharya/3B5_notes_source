@@ -1,0 +1,134 @@
+<!-- footer: Atoms, bonding and bands -->
+<h1 class="note-title">02 · Atoms, bonding and the origin of bands</h1>
+<p class="subtitle">Lectures 3–4 · hydrogen atom, quantum numbers, Pauli, electron configuration, bonding/antibonding, band formation</p>
+<div class="badges"><span>Exam frequency: 6 of 11 papers (2015–2026): 2015, 2016, 2018, 2019, 2023, 2025</span><span>Lectures: L3, L4</span><span>Priority: Medium–High</span></div>
+
+<h2>The big picture</h2>
+<p>An atom is a 3-D well: the electron is trapped by the Coulomb attraction of the nucleus. As in any well (01), only certain standing-wave patterns fit, and each is labelled by <b>quantum numbers</b>. Pauli allows at most one electron per state, so a many-electron atom fills its states from the bottom up. That filling gives the periodic table.</p>
+<p>Bring two atoms together and each atomic level splits into two: a lower <b>bonding</b> state and a higher <b>antibonding</b> state. Bring \(N\) atoms together and each level splits into \(N\) closely spaced levels, which together form a <b>band</b>. In Si the bonding states form the full valence band and the antibonding states form the empty conduction band, separated by the gap \(E_g\). Whether a solid is a metal, semiconductor or insulator depends only on how full its bands are and how big the gap is.</p>
+
+<div class="box examined"><div class="bt">How it's examined (most frequent first)</div>
+<ol>
+<li><b>Two atoms or two wells coupled</b> (the most frequent topic here: 2016 Q1(e), 2018 Q1(b)(iii), 2019 Q3(e), 2025 Q2(b)): what happens to the electron levels as the separation shrinks; for H₂⁺ derive \(\psi_\pm\) by a symmetry argument, sketch the charge distribution \(|\psi_\pm|^2\) along the line through the protons, and explain bonding and antibonding.</li>
+<li><b>Hydrogen 1s</b> (2019 Q3, 2025 Q2(a)): explain what \(\psi\) means and why it has this form; substitute the given \(\psi\) into the TISE to find the constant and the energy; find the most probable radius \(r_{max}\) from the radial probability; normalise; find the de Broglie wavelength at \(r=a\).</li>
+<li><b>Levels, quantum numbers and configuration</b> (2015 Q2(a)(i),(ii); Examples 1 Q5, Q6): why levels are discrete and the evidence; the four quantum numbers and what each controls; \(1s^22s^22p^63s^23p^2\) for Si; photon energies and wavelengths for \(n_2\to n_1\).</li>
+<li><b>Bands</b> (2015 Q2(a)(iii), 2023 Q3(b), Examples 1 Q7): why electrons in a solid occupy bands and why Si is a semiconductor; classify a material as metal, semiconductor or insulator from the temperature dependence of its conductivity, with band diagrams.</li>
+</ol></div>
+
+<h2>1 · The hydrogen atom</h2>
+<div class="fbox wide"><div class="f">\[V(r) = -\frac{e^2}{4\pi\varepsilon_0 r},\qquad -\frac{\hbar^2}{2m}\nabla^2\Psi + V\Psi = E\Psi,\qquad \Psi = R(r)\,\Theta(\theta)\,\Phi(\phi)\]</div>
+<div class="fnote"><span class="tag mem">MEMORISE</span> \(V(r)\) is the Coulomb potential energy of the electron, spherically symmetric (usually quoted in the question). Use the spherical-polar Laplacian (<span class="tag sheet">ON SHEET</span>); the wavefunction then separates into radial, polar and azimuthal parts. The full solution is not required; the results are.</div></div>
+<table class="summary">
+<tr><th>Quantum number</th><th>Allowed values</th><th>Controls</th></tr>
+<tr><td>\(n\) principal</td><td>1, 2, 3, …</td><td>Energy (in hydrogen) and size of the orbital</td></tr>
+<tr><td>\(l\) orbital angular momentum</td><td>0 … \(n-1\) (s, p, d, f)</td><td>Shape: s spherical, p dumbbell; \(|L| = \sqrt{l(l+1)}\,\hbar\)</td></tr>
+<tr><td>\(m_l\) magnetic</td><td>\(-l\) … \(+l\) (\(2l+1\) values)</td><td>Orientation: \(L_z = m_l\hbar\)</td></tr>
+<tr><td>\(m_s\) spin</td><td>\(\pm\tfrac12\)</td><td>Spin up or down; \(S_z = m_s\hbar\) (not from the TISE)</td></tr>
+</table>
+<p>Count the states: each \(l\) subshell holds \(2(2l+1)\) electrons (s 2, p 6, d 10), and shell \(n\) holds \(2n^2\) (2, 8, 18, …). Each \(m_l\) comes from requiring \(\Phi(\phi) = e^{jm_l\phi}\) to be single-valued (repeat every \(2\pi\)); \(l&lt;n\) and \(|m_l|\le l\) come from requiring \(\Theta\) finite.</p>
+<div class="fbox wide"><div class="f">\[E_n = -\frac{me^4}{8\varepsilon_0^2h^2n^2} = -\frac{13.6\ \text{eV}}{n^2},\qquad a_0 = \frac{4\pi\varepsilon_0\hbar^2}{me^2}\approx 0.053\ \text{nm}\]</div>
+<div class="fnote"><span class="tag mem">MEMORISE</span> the \(13.6\) eV and the \(1/n^2\) (the general-\(n\) formula comes from the full TISE; the \(n=1\) case is derived in Section 2, <span class="tag derive">DERIVE</span>). Levels crowd together towards 0 (the ionisation limit). \(a_0\) is the Bohr radius, the natural length scale of the atom; the radial wavefunction \(\propto e^{-r/a}\) has \(a = na_0\), so \(n\) sets the size.</div></div>
+<div class="fbox wide"><div class="f">\[h f = E_{n_2}-E_{n_1} = 13.6\left(\frac{1}{n_1^2}-\frac{1}{n_2^2}\right)\ \text{eV},\qquad \lambda = \frac{hc}{\Delta E} = \frac{1240\ \text{nm}}{\Delta E\,[\text{eV}]}\]</div>
+<div class="fnote"><span class="tag mem">MEMORISE</span> Photon emitted when the electron drops from \(n_2\) to \(n_1\) (Examples 1 Q6). The discrete spectral lines are the experimental evidence for discrete levels (2015 Q2(a)(i)).</div></div>
+<figure><img src="figs/02_hlevels.svg" style="width:66%">
+<figcaption>Hydrogen levels \(E_n = -13.6/n^2\) eV and the Balmer transitions of Examples 1 Q6: \(5\to2\) (2.86 eV, 434 nm), \(4\to2\) (2.55 eV, 486 nm), \(3\to2\) (1.89 eV, 656 nm). All end on \(n=2\) and all lie in the visible; transitions to \(n=1\) (\(\ge10.2\) eV) are deep UV. Levels crowd together as \(n\to\infty\).</figcaption></figure>
+
+<h2>2 · The 1s state</h2>
+<figure><img src="figs/02_h1s.svg" style="width:82%">
+<figcaption><b>Left:</b> \(\psi\) and \(|\psi|^2\) for the 1s state are largest at the nucleus. <b>Right:</b> the radial probability \(P(r) = 4\pi r^2|\psi|^2\) is zero at \(r=0\) and peaks at exactly \(r=a\); \(P(r)\,dr\) is the probability of finding the electron in a thin shell at radius \(r\). The mean radius is \(\langle r\rangle = 3a/2\) and \(\int P\,dr = 1\).</figcaption></figure>
+<div class="fbox wide"><div class="f">\[\psi_{1s} = \frac{1}{\sqrt{\pi a^3}}\,e^{-r/a},\qquad P(r)\,dr = 4\pi r^2|\psi|^2dr = \frac{4r^2}{a^3}e^{-2r/a}dr\]</div>
+<div class="fnote"><span class="tag derive">DERIVE</span> (\(n=1\), \(l=0\), \(m_l=0\)): spherically symmetric. Usually given in the question, with \(a\) to be found. \(|\psi|^2\) is the probability <i>density</i> per unit volume.</div></div>
+
+<div class="box skeleton"><div class="bt">Method skeleton: 1s from the TISE (2019 Q3(b), 2025 Q2(a))</div>
+<ol>
+<li>\(\psi\) depends on \(r\) only, so keep just the radial part of the Laplacian: \(\nabla^2\psi = \dfrac{1}{r^2}\dfrac{d}{dr}\!\left(r^2\dfrac{d\psi}{dr}\right) = \dfrac{d^2\psi}{dr^2}+\dfrac{2}{r}\dfrac{d\psi}{dr}\).</li>
+<li>For \(\psi = Ae^{-r/a}\): \(\psi' = -\psi/a\), \(\psi'' = \psi/a^2\), so \(\nabla^2\psi = \left(\dfrac{1}{a^2}-\dfrac{2}{ar}\right)\psi\).</li>
+<li>Substitute into \(-\dfrac{\hbar^2}{2m}\nabla^2\psi - \dfrac{e^2}{4\pi\varepsilon_0r}\psi = E\psi\) and divide by \(\psi\):
+\(-\dfrac{\hbar^2}{2ma^2}+\dfrac{\hbar^2}{ma}\dfrac{1}{r}-\dfrac{e^2}{4\pi\varepsilon_0}\dfrac{1}{r} = E\).</li>
+<li>The left side must equal a constant, so match terms of the <b>same \(r\)-dependence</b>. The \(1/r\) terms cancel: \(\dfrac{\hbar^2}{ma} = \dfrac{e^2}{4\pi\varepsilon_0}\), so \(a = \dfrac{4\pi\varepsilon_0\hbar^2}{me^2} = a_0\). The constant terms give \(E = -\dfrac{\hbar^2}{2ma^2} = -\dfrac{me^4}{32\pi^2\varepsilon_0^2\hbar^2} = -13.6\) eV.</li>
+<li>Most probable radius: maximise \(P(r)\propto r^2e^{-2r/a}\): \(\dfrac{dP}{dr}\propto(2r - 2r^2/a)e^{-2r/a} = 0\) gives \(r_{max} = a\). Normalise: \(\int_0^\infty4\pi r^2A^2e^{-2r/a}dr = 1\), using \(\int_0^\infty r^ne^{-br}dr = n!/b^{n+1}\): \(4\pi A^2\cdot2/(2/a)^3 = \pi a^3A^2 = 1\), so \(A = (\pi a^3)^{-1/2}\).</li>
+</ol></div>
+<div class="fbox"><div class="f">\[\lambda\big|_{r=a} = \frac{h}{p} = 2\pi a,\qquad\text{since}\ \ \frac{p^2}{2m}=\frac{\hbar^2}{2ma^2}\ \Rightarrow\ p = \frac{\hbar}{a}\]</div>
+<div class="fnote"><span class="tag derive">DERIVE</span> (2019 Q3(d)): if the electron is at \(r=a\), its kinetic energy is \(\hbar^2/2ma^2 = |E_1|\), so \(\lambda = h/p = 2\pi\hbar/(\hbar/a) = 2\pi a\) (= 0.33 nm). <b>Comment:</b> this is the circumference of the circle of radius \(a\): exactly one de Broglie wavelength fits round the orbit, which is Bohr's standing-wave condition \(2\pi r = n\lambda\) for \(n=1\). (Also \(KE = |E_1|\) and \(PE = -2|E_1|\).)</div></div>
+<div class="box traps"><div class="bt">Notation trap for the 2025 paper</div>
+In 2025 Q2(a) the wavefunction is \(\psi = Ae^{-ar}\) and the constant \(a\) is an <b>inverse length</b> (\(\psi = Ae^{-ar}\)), unlike the lecture's \(e^{-r/a}\). Then \(r_{max} = 1/a\) (not \(a\)), \(A = (a^3/\pi)^{1/2}\), and the TISE gives \(a = me^2/4\pi\varepsilon_0\hbar^2\) and \(E = -\hbar^2a^2/2m\). Same physics; check which one the question uses before quoting \(r_{max}\).</div>
+<div class="box intuition"><div class="bt">Intuition</div>
+\(|\psi|^2\) is largest at the nucleus, but the most probable <i>distance</i> is \(a\), because the shell volume \(4\pi r^2dr\) grows with \(r\) while \(|\psi|^2\) falls. Squeezing the electron closer to the nucleus lowers its potential energy but raises its kinetic energy (uncertainty principle, 01). The atom's size \(a\) is the balance point, and that balance is why atoms don't collapse. <b>Why \(\psi\) has this form</b> (2019 Q3(a)): it is single-valued, finite, continuous and normalisable (the postulates), and an exponential decay is the classically forbidden-region solution (\(E&lt;V\)) with a cusp at the nucleus where \(V\to-\infty\).</div>
+
+<div class="box example"><div class="bt">Worked example (Examples 1 Q6; wavelengths recomputed)</div>
+Photon wavelengths when an electron in hydrogen drops to \(n=2\): \(\Delta E = 13.6(1/4-1/n_2^2)\) eV, \(\lambda = 1240\ \text{nm}/\Delta E\).<br>
+<b>(a)</b> \(5\to2\): \(\Delta E = 13.6\,(0.25-0.04) = 2.86\) eV, \(\lambda = 434\) nm (violet).<br>
+<b>(b)</b> \(4\to2\): \(13.6\,(0.25-0.0625) = 2.55\) eV, \(\lambda = 486\) nm (blue-green).<br>
+<b>(c)</b> \(3\to2\): \(13.6\,(0.25-0.1111) = 1.89\) eV, \(\lambda = 656\) nm (red). All three are in the <b>visible</b> part of the spectrum (the Balmer series).</div>
+
+<h2>3 · Pauli and many-electron atoms</h2>
+<p><b>Pauli exclusion:</b> no two electrons can have the same set \((n,l,m_l,m_s)\). So each orbital \((n,l,m_l)\) holds at most two electrons, one spin up and one spin down.</p>
+<p>In atoms with more than one electron the energy depends on \(n\) and \(l\), because inner electrons shield the outer ones. The filling order is 1s, 2s, 2p, 3s, 3p, 4s, 3d, …</p>
+<p><b>Si (Z = 14):</b> \(1s^2\,2s^2\,2p^6\,3s^2\,3p^2\) (2015 Q2(a)(ii), given Li = \(1s^22s^1\)). It has four outer electrons (\(3s^23p^2\)), so it is group IV. The outer shell (\(n=3\)) has 8 s+p states but only 4 electrons, so it is half full. Chemistry and bonding come from these partly filled outer shells. <b>Dopants:</b> group V atoms (P, As) bring one extra outer electron; group III atoms (B) bring one too few (see 04).</p>
+
+<h2>4 · Bonding and antibonding: two atoms</h2>
+<p>Take H₂⁺ (one electron, two protons at \(\mathbf r_1\), \(\mathbf r_2\)). Approximate the wavefunction by a <b>linear combination of atomic orbitals</b> (LCAO): \(\psi(\mathbf r) = A\,\psi_1(\mathbf r-\mathbf r_1) + B\,\psi_2(\mathbf r-\mathbf r_2)\), where \(\psi_1,\psi_2\) are the isolated 1s functions.</p>
+<div class="box skeleton"><div class="bt">Symmetry argument for \(A=\pm B\) (2025 Q2(b)(i))</div>
+<ol>
+<li>The two protons are identical, so swapping them cannot change the physics: the probability density must be unchanged, \(|\psi(\mathbf r_1,\mathbf r_2)|^2 = |\psi(\mathbf r_2,\mathbf r_1)|^2\).</li>
+<li>Swapping the labels turns \(A\psi_1+B\psi_2\) into \(A\psi_2+B\psi_1\), i.e. \(A\leftrightarrow B\). For \(|A\psi_1+B\psi_2|^2 = |B\psi_1+A\psi_2|^2\) to hold at every point, we need \(A^2=B^2\), so \(A=\pm B\).</li>
+<li>Hence only two solutions exist: \(\psi_+ = C(\psi_1+\psi_2)\) (symmetric, energy \(E_1\), the lower) and \(\psi_- = C(\psi_1-\psi_2)\) (antisymmetric, energy \(E_2>E_1\)). The constant \(C\approx1/\sqrt2\) for small overlap; exactly \(C = 1/\sqrt{2(1\pm S)}\) with overlap integral \(S = \int\psi_1\psi_2\,d^3r\).</li>
+<li>Charge density: \(|\psi_\pm|^2 = C^2\left(\psi_1^2+\psi_2^2\pm2\psi_1\psi_2\right)\). The cross term \(\pm2\psi_1\psi_2\) is the whole story: it adds charge between the protons for \(\psi_+\) and removes it for \(\psi_-\).</li>
+</ol></div>
+<figure><img src="figs/02_lcao.svg" style="width:85%">
+<figcaption>H₂⁺ along the line through the protons (red dots, separation \(d=2a_0\)). <b>Bonding \(\psi_+\):</b> no node; \(|\psi_+|^2\) is higher between the protons than the no-overlap sum (grey dashed), and this extra negative charge pulls the protons together. <b>Antibonding \(\psi_-\):</b> node midway, so \(|\psi_-|^2=0\) there and the charge sits on the outer sides; the protons repel and (with the electron joined to one of them) the bond is not formed. Computed from \(\psi_{1,2}\propto e^{-|x\mp d/2|/a_0}\) in units of \(a_0\).</figcaption></figure>
+<figure><img src="figs/02_split.svg" style="width:85%">
+<figcaption><b>Left:</b> one atomic level becomes two molecular levels. In H₂ both electrons (↑↓) go into the bonding level, so the energy falls and the molecule is bound. <b>Right:</b> the splitting \(E_\pm = E_0\mp\Delta(d)\) grows rapidly as the atoms (or wells) get closer, because the overlap grows; far apart, both states have the isolated-atom energy.</figcaption></figure>
+<div class="box intuition"><div class="bt">Why one state binds</div>
+In the bonding state, electron charge sits <b>between</b> the two protons and pulls them together. The wavefunction is also smoother, with less curvature, which means less kinetic energy, so its energy is lower. The antibonding state has a node in the middle: its charge sits on the outside, it has more curvature, and its energy is higher, so the protons push apart. The same reasoning works for any two identical wells close enough for their wavefunctions to overlap (2016 Q1(e), 2018 Q1(b)(iii): as \(d\) falls from \(\gg L\) towards \(L\) each level splits into a symmetric and an antisymmetric combination). In H₂ the two electrons (opposite spins) both occupy the bonding level; two electrons cannot occupy the same state with the same spin, which is Pauli's way of saying the levels must split when atoms overlap.</div>
+
+<h2>5 · From \(N\) atoms to bands</h2>
+<figure><img src="figs/02_bands.svg" style="width:80%">
+<figcaption>Silicon (schematic, as in lecture 4). The isolated 3s (\(2N\) states) and 3p (\(6N\) states) levels on the right broaden into bands as the spacing falls; 3p broadens more (outer orbitals overlap most). The bands approach and mix (sp³ hybridisation), then re-split so that at the equilibrium spacing (dashed line) the lower band (shaded blue bar) holds the \(4N\) bonding states, the valence band, filled by the \(4N\) outer electrons, and the upper band (shaded red bar) holds the \(4N\) antibonding states, the conduction band. The bars use the same edge curves, so they coincide with the band edges at that spacing. The inner shells (1s, 2s, 2p) stay sharp.</figcaption></figure>
+<ul>
+<li>\(N\) atoms give \(N\) levels for each atomic level, packed into a band a few eV wide. The levels are so close that the band is effectively continuous. The outer orbitals overlap most, so they broaden most.</li>
+<li>Count the states: 3s + 3p gives \(2N+6N = 8N\) states, which split into \(4N\) (VB) + \(4N\) (CB). Si has \(4N\) outer electrons, so at 0 K <b>the VB is exactly full and the CB exactly empty</b>.</li>
+<li><b>A full band carries no current.</b> For every electron moving one way there is one moving the other way. Conduction needs an electron in an otherwise empty band, or an empty state (a hole) in an otherwise full band. At room temperature a few electrons are excited across \(E_g\), leaving holes: an electron–hole pair.</li>
+</ul>
+<table class="summary">
+<tr><th></th><th>Bands at 0 K</th><th>Gap</th><th>Conductivity as \(T\) rises</th></tr>
+<tr><td>Metal</td><td>Partly filled band, or overlapping bands</td><td>none</td><td>Falls: more phonon scattering</td></tr>
+<tr><td>Semiconductor</td><td>VB full, CB empty</td><td>~0.2–3 eV (Si 1.12, GaAs 1.4)</td><td>Rises strongly: more electron–hole pairs</td></tr>
+<tr><td>Insulator</td><td>VB full, CB empty</td><td>large (SiO₂ ≈ 9 eV)</td><td>Negligible at room temperature</td></tr>
+</table>
+<p>Thermal energy at room temperature is \(k_BT\approx0.026\) eV, much smaller than \(E_g\). Only the exponential tail of the Fermi–Dirac distribution reaches the CB, which is why carrier density is so sensitive to \(E_g\) and \(T\) (04). For an intrinsic semiconductor \(\sigma\propto e^{-E_g/2k_BT}\), so \(\ln\sigma\) against \(1/T\) is a straight line of slope \(-E_g/2k_B\) (an Arrhenius plot). <b>Reading a \(\sigma(T)\) or \(\rho(T)\) plot</b> (2023 Q3(b), Examples 1 Q7): \(\rho\) <i>rising</i> with \(T\) is a metal; a fast exponential <i>fall</i> of \(\rho\) is a semiconductor, a steeper slope meaning a larger gap; an extremely high \(\rho\) that barely changes at accessible \(T\) is an insulator. A flatter section at low \(T\) in a doped sample is carriers released from dopant levels near the band edge (04). Draw: metal, partly filled or overlapping bands; semiconductor and insulator, a gap with the VB full, the insulator's gap much larger.</p>
+
+<div class="box assume"><div class="bt">Standard assumptions to state</div>
+Hydrogen: the nucleus is fixed (infinitely heavy) and the potential is pure Coulomb · LCAO: the molecular wavefunction is a linear combination of the isolated atomic orbitals, with equal weights by symmetry · bands: one electron at a time in the average periodic potential, with Pauli applied to the whole crystal.</div>
+
+<div class="box traps"><div class="bt">Common traps</div>
+<ul>
+<li>Probability per unit volume (\(|\psi|^2\), largest at \(r=0\)) is not the radial probability (\(4\pi r^2|\psi|^2\), largest at \(r=a\)).</li>
+<li>Normalise in 3-D with \(\int4\pi r^2|\psi|^2dr=1\), not \(\int|\psi|^2dr\). \(r\) runs from 0 to \(\infty\), not up to \(a\).</li>
+<li>When you match terms in the TISE, the \(1/r\) terms fix \(a\) and the constant terms fix \(E\). Don't mix them.</li>
+<li>Notation: 2025 uses \(e^{-ar}\) with \(a\) an inverse length, so \(r_{max}=1/a\); the lecture uses \(e^{-r/a}\) with \(r_{max}=a\).</li>
+<li>Bonding is lower in energy. Antibonding has the node. Show the splitting getting <b>bigger</b> at smaller separation, and both levels tending to the isolated value at large separation.</li>
+<li>The wavelength at \(r=a\) is \(2\pi a\) (one full circumference), not \(a\).</li>
+<li>Bands: the VB is full and the CB empty only at 0 K; and the 3s and 3p bands overlap (sp³) before re-splitting, so the \(4N+4N\) split is not "3s = VB, 3p = CB".</li>
+</ul></div>
+
+<div class="box lowprio"><div class="bt">Lower priority</div>
+Solving the full hydrogen TISE (the \(\Theta\) and \(\Phi\) functions) · the explicit 2s, 2p and 3s wavefunctions (the lecture table) · spin magnitude \(\sqrt{s(s+1)}\hbar\) (just know what \(m_s\) labels) · the details of the periodic-table groups · the exact LCAO energies as functions of \(d\) (only the shape is examined).</div>
+
+<h2>Formula summary</h2>
+<table class="summary">
+<tr><th>Formula</th><th>Source</th><th>Use</th></tr>
+<tr><td>TISE + spherical-polar Laplacian</td><td><span class="tag sheet">ON SHEET</span></td><td>Starting point for the atom</td></tr>
+<tr><td>\(V(r) = -e^2/(4\pi\varepsilon_0r)\)</td><td><span class="tag mem">MEMORISE</span></td><td>Coulomb potential energy</td></tr>
+<tr><td>\(E_n = -13.6\ \text{eV}/n^2 = -me^4/(8\varepsilon_0^2h^2n^2)\)</td><td><span class="tag mem">MEMORISE</span></td><td>Hydrogen levels (\(n=1\) <span class="tag derive">DERIVE</span>)</td></tr>
+<tr><td>\(\Delta E = 13.6(1/n_1^2-1/n_2^2)\) eV, \(\lambda = hc/\Delta E\)</td><td><span class="tag mem">MEMORISE</span></td><td>Photon emitted in a transition</td></tr>
+<tr><td>\(a_0 = 4\pi\varepsilon_0\hbar^2/(me^2) = 0.053\) nm; \(E_1 = -\hbar^2/(2ma_0^2)\)</td><td><span class="tag derive">DERIVE</span></td><td>From substituting the 1s state</td></tr>
+<tr><td>\(\psi_{1s} = (\pi a^3)^{-1/2}e^{-r/a}\)</td><td><span class="tag derive">DERIVE</span></td><td>Ground state of hydrogen (often given)</td></tr>
+<tr><td>\(P(r) = 4\pi r^2|\psi|^2\); maximum at \(r=a\); \(\langle r\rangle = 3a/2\)</td><td><span class="tag derive">DERIVE</span></td><td>Most probable radius</td></tr>
+<tr><td>\(\int_0^\infty r^ne^{-br}dr = n!/b^{n+1}\)</td><td><span class="tag mem">MEMORISE</span></td><td>Normalisation integrals</td></tr>
+<tr><td>\(\lambda = h/p = 2\pi a\) at \(r=a\)</td><td><span class="tag derive">DERIVE</span></td><td>Orbit = one de Broglie wavelength</td></tr>
+<tr><td>\(\psi_\pm = C(\psi_1\pm\psi_2)\), \(A=\pm B\)</td><td><span class="tag derive">DERIVE</span></td><td>Bonding and antibonding (LCAO, symmetry)</td></tr>
+<tr><td>Subshell capacity \(2(2l+1)\), shell \(2n^2\); Si \(1s^22s^22p^63s^23p^2\)</td><td><span class="tag mem">MEMORISE</span></td><td>Electron configurations</td></tr>
+<tr><td>\(N\) atoms: \(8N\) states (3s+3p) \(\to4N\) VB + \(4N\) CB</td><td><span class="tag mem">MEMORISE</span></td><td>Band counting in Si</td></tr>
+</table>
+<p class="small muted"><span class="tag sheet">ON SHEET</span> printed on the 3B5 Sheet of Formulae and Constants (or one rearrangement of a formula printed there) · <span class="tag mem">MEMORISE</span> needed from memory · <span class="tag derive">DERIVE</span> the derivation itself is examined; know the steps.</p>

@@ -1,0 +1,164 @@
+<!-- footer: MOS capacitor -->
+<h1 class="note-title">09 · The MOS capacitor</h1>
+<p class="subtitle">Lecture 13 · accumulation, depletion, inversion, surface potential, threshold and flat-band voltage, p- and n-substrates, C–V curves</p>
+<div class="badges"><span>Exam frequency: 9 of 11 papers (2015–2026)</span><span>Lectures: L13</span><span>Priority: Very high</span></div>
+
+<h2>The big picture</h2>
+<p>A MOS capacitor is metal (gate) / oxide / semiconductor. The gate voltage \(V_G\) puts charge on the gate, and an equal and opposite charge must appear in the semiconductor. A metal plate would hold that charge in a surface sheet; a semiconductor cannot, so it <b>bends its bands near the surface</b>. The sign and size of \(V_G\) decide what the balancing charge is:</p>
+<ul>
+<li><b>Accumulation:</b> majority carriers pile up at the surface.</li>
+<li><b>Depletion:</b> majority carriers are pushed away, leaving a layer of fixed ions of width \(x_d\).</li>
+<li><b>Inversion:</b> the surface becomes the <i>opposite</i> type; a thin sheet of minority carriers (the MOSFET channel) forms.</li>
+</ul>
+<p>The depletion layer is the same electrostatics as 06 and 08. A good analogy is an <b>n⁺p junction</b> (for a p-substrate): the gate plays the n⁺ side, and the oxide sits in between so that \(V_G\) is shared between the oxide and the semiconductor, \(V_G = V_{ox} + \Phi_s\). Once the surface inverts, the depletion width stops growing and extra gate voltage goes into the inversion charge. That fixed maximum depletion width \(x_{dT}\) is what sets \(V_T\) and \(C'_{min}\).</p>
+
+<figure><img src="figs/09_mos_p.svg" style="width:80%">
+<figcaption>Ideal MOS capacitor on a <b>p-type</b> substrate (\(\phi_m=\phi_s\); \(E_F\) of the semiconductor flat, \(E_{Fm}\) of the gate \(= -eV_G\) relative to it). <b>(a)</b> \(V_G&lt;0\): bands bend up, holes accumulate. <b>(b)</b> \(V_G&gt;0\): bands bend down by \(e\Phi_s\), surface depleted. <b>(c)</b> \(\Phi_s=\phi_{fp}\): \(E_{Fi}\) at the surface touches \(E_F\), the surface is intrinsic. <b>(d)</b> \(\Phi_s=2\phi_{fp}\): threshold; \(E_{Fi}\) at the surface is \(e\phi_{fp}\) below \(E_F\), and electrons are as dense as the bulk holes. The oxide slope is \(eV_{ox}\); \(eV_G = eV_{ox}+e\Phi_s\). The horizontal axis is schematic.</figcaption></figure>
+
+<div class="box examined"><div class="bt">How it's examined (most frequent first)</div>
+<ol>
+<li><b>Band diagram of a MOS capacitor</b> at zero bias, at flat band, at a stated bias, or at strong inversion, with \(eV_G\), the oxide drop, the surface bending and \(E_F\) vs \(E_{Fi}\) labelled (2015, 2019, 2022, 2024 Q4(a)(iii), 2025 Q1(a)).</li>
+<li><b>Flat-band and threshold voltage</b> from given numbers: \(\phi_{ms}\), \(V_{FB}\), \(V_T\) (2019 Q4(b), 2022, 2026 Q4(a) for NMOS <i>and</i> PMOS, 2016 and 2015 for an n-substrate).</li>
+<li><b>C–V curve:</b> sketch it, label \(V_{FB}\), \(V_T\), \(C'_{ox}\), \(C'_{min}\); explain the low- vs high-frequency and deep-depletion curves (2017, 2022, 2024, 2025 Q1(e)); extract \(t_{ox}\) and \(N_a\) from \(C'_{max}\) and \(C'_{min}\) (2024 Q4(a), 2025 Q1(f)).</li>
+<li><b>Charge and field sketches</b> at threshold, and the field in the dielectric in terms of the charge per unit area (2017 Q4(b),(e)).</li>
+<li>Qualitative: what "strong inversion" means, which substrate type, how long the inversion layer takes to form (2017 Q4(c),(d)).</li>
+<li>Lead-in to the MOSFET (10): \(Q'_n = -C'_{ox}(V_G - V_T)\).</li>
+</ol></div>
+
+<h2>1 · Surface potential, bulk potential and surface carrier densities</h2>
+<p>Two different potentials describe the semiconductor, and they must not be confused with the work function \(\phi_s\):</p>
+<div class="fbox wide"><div class="f">\[\phi_{fp} = \frac{E_{Fi}-E_F}{e} = \frac{k_BT}{e}\ln\frac{N_a}{n_i}\ \ (\text{p-type}),\qquad \phi_{fn} = \frac{E_F-E_{Fi}}{e} = \frac{k_BT}{e}\ln\frac{N_d}{n_i}\ \ (\text{n-type})\]</div>
+<div class="fnote"><span class="tag mem">MEMORISE</span> <b>Bulk potential</b>: fixed by the doping (≈ 0.3–0.4 V for \(10^{16}\)–\(10^{17}\) cm⁻³ Si). From \(p = n_ie^{(E_{Fi}-E_F)/k_BT}\approx N_a\) (the \(n\), \(p\) expressions on the sheet, in terms of \(n_i\)).</div></div>
+<div class="fbox wide"><div class="f">\[\Phi_s = V(x=0)-V(\text{bulk}),\qquad p_s = N_ae^{-e\Phi_s/k_BT},\qquad n_s = \frac{n_i^2}{N_a}e^{e\Phi_s/k_BT} = n_ie^{(e\Phi_s-e\phi_{fp})/k_BT}\]</div>
+<div class="fnote"><span class="tag derive">DERIVE</span> <b>Surface potential</b>: the potential at the surface relative to the bulk. Bands at the surface are displaced by \(e\Phi_s\): <b>lower</b> for \(\Phi_s&gt;0\) (\(V_G&gt;0\)), higher for \(\Phi_s&lt;0\). Boltzmann factor on the bulk densities; \(n_sp_s = n_i^2\) at every \(\Phi_s\). \(n_s\) rises by ×10 per 60 mV.</div></div>
+
+<table class="summary">
+<tr><th>Surface potential (p-type)</th><th>Surface densities</th><th>Condition</th></tr>
+<tr><td>\(\Phi_s&lt;0\) (\(V_G&lt;V_{FB}\))</td><td>\(p_s&gt;N_a\)</td><td>accumulation</td></tr>
+<tr><td>\(\Phi_s=0\) (\(V_G=V_{FB}\))</td><td>\(p_s=N_a\)</td><td>flat band</td></tr>
+<tr><td>\(0&lt;\Phi_s&lt;\phi_{fp}\)</td><td>\(n_s&lt;p_s&lt;N_a\)</td><td><b>depletion</b> (surface still p-type)</td></tr>
+<tr><td>\(\Phi_s=\phi_{fp}\)</td><td>\(n_s=p_s=n_i\)</td><td>surface intrinsic: onset of inversion</td></tr>
+<tr><td>\(\phi_{fp}&lt;\Phi_s&lt;2\phi_{fp}\)</td><td>\(p_s&lt;n_s&lt;N_a\)</td><td><b>weak inversion</b> (charge still mainly depletion charge)</td></tr>
+<tr><td>\(\Phi_s=2\phi_{fp}\)</td><td>\(n_s=N_a\)</td><td><b>threshold</b></td></tr>
+<tr><td>\(\Phi_s&gt;2\phi_{fp}\)</td><td>\(n_s&gt;N_a\)</td><td><b>strong inversion</b></td></tr>
+</table>
+<p><b>n-substrate:</b> every sign reverses (\(\Phi_s\) negative in depletion and inversion): intrinsic surface at \(\Phi_s=-\phi_{fn}\), threshold at \(\Phi_s = -2\phi_{fn}\), where the <i>hole</i> density at the surface equals \(N_d\). Accumulation is now \(V_G&gt;V_{FB}\), inversion \(V_G&lt;V_T\).</p>
+<div class="box intuition"><div class="bt">Why 2φ<sub>fp</sub>?</div>
+\(E_{Fi}\) lies \(e\phi_{fp}\) above \(E_F\) in the p-type bulk. Bend the bands down by \(e\phi_{fp}\) and \(E_{Fi}\) meets \(E_F\) (intrinsic). Bend by another \(e\phi_{fp}\) and \(E_{Fi}\) lies \(e\phi_{fp}\) <i>below</i> \(E_F\): the surface is as strongly n-type as the bulk is p-type (\(n_s=N_a\)). Above this a tiny extra bending (60 mV per decade) supplies a huge electron density, so \(\Phi_s\) is effectively pinned at \(2\phi_{fp}\).</div>
+
+<h2>2 · The depletion layer: charge, field, potential</h2>
+<figure><img src="figs/09_rho_E_V.svg" style="width:62%">
+<figcaption>p-substrate at threshold, drawn to scale for \(x_{dT}=9t_{ox}\) and \(\varepsilon_s=3\varepsilon_{ox}\). <b>ρ:</b> gate charge \(+Q'_G\), balanced by \(-eN_a\) over \(x_{dT}\); no charge in the oxide. <b>𝓔:</b> constant \(\mathcal{E}_{ox}\) in the oxide, jumping <i>down</i> by \(\varepsilon_{ox}/\varepsilon_s\) at the interface (Gauss: \(\varepsilon_{ox}\mathcal{E}_{ox}=\varepsilon_s\mathcal{E}_s(0)\)), then falling linearly to zero at \(x_{dT}\). <b>V:</b> a straight drop \(V_{ox}\) in the oxide, then a parabola down by \(\Phi_s=2\phi_{fp}\); \(V_G=V_{ox}+\Phi_s\).</figcaption></figure>
+
+<div class="box skeleton"><div class="bt">Derivation skeleton: depletion width and charge (starting from Poisson)</div>
+<ol>
+<li>Depletion approximation: \(\rho=-eN_a\) for \(0&lt;x&lt;x_d\), neutral and field-free beyond. \(d\mathcal{E}/dx=\rho/\varepsilon_s\); integrate with \(\mathcal{E}(x_d)=0\): \(\mathcal{E}(x)=\dfrac{eN_a}{\varepsilon_s}(x_d-x)\), along \(+x\) (gate to semiconductor).</li>
+<li>\(dV/dx=-\mathcal{E}\), with \(V(x_d)=0\): \(V(x)=\dfrac{eN_a}{2\varepsilon_s}(x_d-x)^2\). So \(\Phi_s = V(0)=\dfrac{eN_ax_d^2}{2\varepsilon_s}\).</li>
+<li>Solve for \(x_d\); put \(\Phi_s=2\phi_{fp}\) for the maximum width \(x_{dT}\).</li>
+</ol></div>
+<div class="fbox wide"><div class="f">\[x_d=\left[\frac{2\varepsilon_s\Phi_s}{eN_a}\right]^{1/2},\qquad x_{dT}=\left[\frac{4\varepsilon_s\phi_{fp}}{eN_a}\right]^{1/2},\qquad Q'_d=-eN_ax_d=-\left[2e\varepsilon_sN_a\Phi_s\right]^{1/2}\]</div>
+<div class="fnote"><span class="tag derive">DERIVE</span> <span class="tag mem">MEMORISE</span> Same as the one-sided junction with \(V_{bi}-V_a\to\Phi_s\). \(\varepsilon_s\) is the <b>semiconductor's</b> (Si 11.7–11.9); the oxide's \(\varepsilon_{ox}\) enters only in \(C'_{ox}\). For an n-substrate use \(N_d\), \(\phi_{fn}\), \(Q'_d=+eN_dx_d\).</div></div>
+<p><b>Comparison with the Schottky barrier (08):</b> same box of charge and same width formula; but the potential drop is \(\Phi_s\), not \(V_{bi}-V_a\); \(V_G\) is shared between oxide and semiconductor; and above threshold the width <b>saturates at \(x_{dT}\)</b>, because the inversion layer supplies the extra charge (a Schottky depletion region just keeps widening until breakdown).</p>
+
+<h2>3 · Gate voltage and threshold voltage (ideal capacitor)</h2>
+<div class="fbox wide"><div class="f">\[C'_{ox}=\frac{\varepsilon_{ox}}{t_{ox}},\qquad V_{ox}=\mathcal{E}_{ox}t_{ox}=-\frac{Q'_d}{C'_{ox}},\qquad V_G=V_{ox}+\Phi_s=\Phi_s+\frac{\left[2e\varepsilon_sN_a\Phi_s\right]^{1/2}}{C'_{ox}}\]</div>
+<div class="fnote"><span class="tag mem">MEMORISE</span><span class="tag derive">DERIVE</span> The oxide is a charge-free parallel plate; Gauss's law gives \(\varepsilon_{ox}\mathcal{E}_{ox}=\varepsilon_s\mathcal{E}_s(0)=-Q'_d\). Valid for \(0\le\Phi_s\le2\phi_{fp}\). SiO₂: \(\varepsilon_r=3.9\) (lecture and 2026 paper) or 3.8 (Data Book value; the 2024 answers use it).</div></div>
+<div class="fbox wide"><div class="f">\[V_T\,(\text{ideal})=\frac{eN_ax_{dT}}{C'_{ox}}+2\phi_{fp}=\frac{\left[4e\varepsilon_sN_a\phi_{fp}\right]^{1/2}}{C'_{ox}}+2\phi_{fp},\qquad Q'_n=-C'_{ox}(V_G-V_T)\ \ (V_G&gt;V_T)\]</div>
+<div class="fnote"><span class="tag mem">MEMORISE</span><span class="tag derive">DERIVE</span> At \(V_T\): \(\Phi_s=2\phi_{fp}\) and \(x_d=x_{dT}\). Above \(V_T\), \(\Phi_s\) stays at \(2\phi_{fp}\), so \(Q'_d\) stops growing and the extra \(V_G-V_T\) is dropped across the oxide and balanced by the inversion charge \(Q'_n\) (electrons within a few nm of the interface, in the semiconductor, not the oxide). This is the starting point of the MOSFET current (10).</div></div>
+<p>Higher doping raises \(V_T\) (both terms grow); a thinner oxide (larger \(C'_{ox}\)) lowers the first term.</p>
+
+<h2>4 · Real capacitors: work-function difference, oxide charge, flat band</h2>
+<p>The ideal model assumed \(\phi_m=\phi_s\) and no oxide charge. In reality the bands are flat not at \(V_G=0\) but at the <b>flat-band voltage</b> \(V_{FB}\), and everything in Sections 1–3 holds with \(V_G\to V_G-V_{FB}\).</p>
+<figure><img src="figs/09_flatband.svg" style="width:78%">
+<figcaption>Aluminium gate (\(\phi_m=4.28\) V) on p-Si, so \(\phi_{ms}&lt;0\): the gate Fermi level is higher than the semiconductor's before contact. <b>(a)</b> At \(V_G=0\) the Fermi levels are equalised (electrons flow round the external circuit, not through the oxide), the gate is positive and the bands bend <i>down</i>. <b>(b)</b> A <i>negative</i> \(V_G=V_{FB}=\phi_{ms}\) raises the gate Fermi level by \(e|\phi_{ms}|\) and flattens the bands (and the vacuum level). Oxide charge is neglected here.</figcaption></figure>
+<div class="fbox wide"><div class="f">\[\phi_{ms}=\phi_m-\phi_s,\qquad V_{FB}=\phi_{ms}-\frac{Q'_{ss}}{C'_{ox}},\qquad V_T\,(\text{real})=V_T\,(\text{ideal})+V_{FB}\]</div>
+<div class="fnote"><span class="tag mem">MEMORISE</span> \(Q'_{ss}\) is the fixed (mostly positive) oxide charge per unit area at the interface: it lowers \(V_{FB}\) and \(V_T\). \(\phi_{ms}\) is usually negative for Al on p-Si (≈ −0.6 to −0.9 V).</div></div>
+<div class="cols">
+<div class="fbox"><div class="f">\[\phi_s=\chi+\frac{E_g}{2e}+\phi_{fp}\]</div>
+<div class="fnote"><span class="tag mem">MEMORISE</span> p-type, \(E_{Fi}\) taken at mid-gap.</div></div>
+<div class="fbox"><div class="f">\[\phi_s=\chi+\frac{E_g}{2e}-\phi_{fn}\]</div>
+<div class="fnote"><span class="tag mem">MEMORISE</span> n-type, same assumption.</div></div>
+</div>
+<div class="fbox wide"><div class="f">\[\phi_s=\chi+\frac{E_g}{e}-\frac{k_BT}{e}\ln\frac{N_V}{N_a}\ \ (\text{p-type}),\qquad \phi_s=\chi+\frac{k_BT}{e}\ln\frac{N_C}{N_d}\ \ (\text{n-type})\]</div>
+<div class="fnote"><span class="tag mem">MEMORISE</span> The same work function via \(N_V\) or \(N_C\) (as in 08). Use this route when the paper gives \(N_C\), \(N_V\) (2019, 2022, 2024) instead of \(n_i\). <b>Don't use \(E_C-E_F=k_BT\ln(N_C/N)\) for a p-substrate</b>: that is for n-type; for p-type go via \(N_V\) as above.</div></div>
+<ul>
+<li><b>Flat band at \(V_G=0\) fixes the doping (2024 Q4(a)(ii)):</b> if the bands show no bending at zero bias, \(\phi_m=\phi_s\) (and \(Q'_{ss}=0\)). Then \(\phi_p = \chi+E_g/e-\phi_m\) and \(N_a=N_Ve^{-e\phi_p/k_BT}\). (Compare with the p-type Schottky barrier, where \(\phi_{Bp0}=\chi+E_g/e-\phi_m\) (08).)</li>
+<li><b>n⁺ polysilicon gate:</b> the gate \(E_F\) sits at \(E_C\), so \(\phi_m=\chi\) and \(\phi_{ms}=-(E_g/2e+\phi_{fp})\) on p-type, \(-(E_g/2e-\phi_{fn})\) on n-type (the lecture's \(-0.18\) V for \(N_d=3\times10^{16}\) cm⁻³).</li>
+<li><b>Sign of \(V_{FB}\):</b> it is the gate voltage that gives zero charge in the semiconductor, so for \(\phi_{ms}&lt;0\) it is negative. For n-substrate with Al gate it can be small and positive (≈ +0.04 V in the lecture).</li>
+</ul>
+
+<h2>5 · n-substrate (PMOS): signs reversed</h2>
+<figure><img src="figs/09_mos_n.svg" style="width:80%">
+<figcaption>Ideal MOS capacitor on an <b>n-type</b> substrate: a mirror image of the p-type figure. <b>(a)</b> \(V_G&gt;0\): electrons accumulate. <b>(b)</b> \(V_G&lt;0\): bands bend <i>up</i>, surface depleted of electrons, positive donors left. <b>(c)</b> \(\Phi_s=-\phi_{fn}\): surface intrinsic. <b>(d)</b> \(\Phi_s=-2\phi_{fn}\): threshold, \(E_{Fi}\) at the surface is \(e\phi_{fn}\) <i>above</i> \(E_F\), and holes form the inversion layer.</figcaption></figure>
+<table class="summary">
+<tr><th></th><th>p-substrate (NMOS)</th><th>n-substrate (PMOS)</th></tr>
+<tr><td>Bulk potential</td><td>\(\phi_{fp}=(k_BT/e)\ln(N_a/n_i)\)</td><td>\(\phi_{fn}=(k_BT/e)\ln(N_d/n_i)\)</td></tr>
+<tr><td>Threshold condition</td><td>\(\Phi_s=+2\phi_{fp}\), bands down</td><td>\(\Phi_s=-2\phi_{fn}\), bands up</td></tr>
+<tr><td>Depletion charge</td><td>\(Q'_d=-eN_ax_d\)</td><td>\(Q'_d=+eN_dx_d\)</td></tr>
+<tr><td>Max depletion width</td><td>\([4\varepsilon_s\phi_{fp}/eN_a]^{1/2}\)</td><td>\([4\varepsilon_s\phi_{fn}/eN_d]^{1/2}\)</td></tr>
+<tr><td>Work function</td><td>\(\phi_s=\chi+E_g/2e+\phi_{fp}\)</td><td>\(\phi_s=\chi+E_g/2e-\phi_{fn}\)</td></tr>
+<tr><td>\(V_T\) (real)</td><td>\(\dfrac{eN_ax_{dT}}{C'_{ox}}+2\phi_{fp}+V_{FB}\) (usually &gt; 0)</td><td>\(-\dfrac{eN_dx_{dT}}{C'_{ox}}-2\phi_{fn}+V_{FB}\) (usually &lt; 0)</td></tr>
+<tr><td>Inversion carriers, regime</td><td>electrons, \(V_G&gt;V_T\)</td><td>holes, \(V_G&lt;V_T\)</td></tr>
+</table>
+<p><b>Signed \(\phi_F\) convention (2026 crib).</b> Some solutions define \(\phi_F=\pm(k_BT/e)\ln(N/n_i)\) with \(\phi_F&lt;0\) for n-type. Then the threshold is \(\Phi_s=2\phi_F\), and \(V_T=2\phi_F+eN_ax_{dT}/C'_{ox}+V_{FB}\) (p, \(\phi_F&gt;0\)) or \(V_T=2\phi_F-eN_dx_{dT}/C'_{ox}+V_{FB}\) (n, \(\phi_F&lt;0\)): for PMOS both the \(2\phi_F\) term and the oxide term are negative (the crib notes "both \(\Phi_s\) and \(V_{ox}\) are negative"). The lecture keeps \(\phi_{fp},\phi_{fn}\) as positive magnitudes; be sure which one a given formula uses.</p>
+
+<h2>6 · The C–V characteristic</h2>
+<p>Hold \(V_G\) long enough to reach equilibrium and add a small a.c. signal: \(C'=dQ'_G/dV_G\). The capacitance depends on <b>where the responding charge sits</b>.</p>
+<figure><img src="figs/09_cv.svg" style="width:70%">
+<figcaption>C–V of the p-type MOS capacitor of Example 13.A (\(N_a=3\times10^{16}\) cm⁻³, 20 nm oxide, \(V_{FB}=-0.71\) V, \(V_T=+0.54\) V), calculated from the full charge–potential relation. <b>Accumulation:</b> \(C'\to C'_{ox}\). <b>Depletion:</b> falls as \(x_d\) grows. <b>Inversion:</b> low frequency (solid blue) returns to \(C'_{ox}\); high frequency (dashed green) stays at \(C'_{min}\); a fast sweep (dotted red) gives <b>deep depletion</b>, with no minimum and \(C'\) still falling. \(C'_{FB}\) (marked) lies between \(C'_{ox}\) and \(C'_{min}\).</figcaption></figure>
+<div class="fbox wide"><div class="f">\[\frac{1}{C'}=\frac{1}{C'_{ox}}+\frac{x_d}{\varepsilon_s}\ \ \Rightarrow\ \ C'=\frac{\varepsilon_{ox}}{t_{ox}+(\varepsilon_{ox}/\varepsilon_s)x_d},\qquad C'_{min}=\frac{\varepsilon_{ox}}{t_{ox}+(\varepsilon_{ox}/\varepsilon_s)x_{dT}}\]</div>
+<div class="fnote"><span class="tag mem">MEMORISE</span><span class="tag derive">DERIVE</span> Depletion: oxide capacitor in series with a depletion capacitor \(\varepsilon_s/x_d\). The minimum is at threshold (\(x_d=x_{dT}\)), and it is also the high-frequency value throughout inversion.</div></div>
+<div class="fbox wide"><div class="f">\[C'_{FB}=\frac{\varepsilon_{ox}}{t_{ox}+(\varepsilon_{ox}/\varepsilon_s)L_D},\qquad L_D=\left[\frac{k_BT\,\varepsilon_s}{e^2N_a}\right]^{1/2}\]</div>
+<div class="fnote"><span class="tag sheet">ON SHEET</span> \(L_D\) (Debye length, with \(n_0\to N_a\)). <span class="tag mem">MEMORISE</span> \(C'_{FB}\) (not derived in the lecture). At flat band the responding hole charge is spread over a Debye length, so \(C'_{FB}\) is slightly below \(C'_{ox}\) (0.72 \(C'_{ox}\) in Example 13.B).</div></div>
+<ul>
+<li><b>Why frequency matters in inversion:</b> in a MOS capacitor the electrons of the inversion layer must be supplied by <b>thermal generation</b> in and near the depletion layer, a slow process (they cannot come from a source/drain as in a MOSFET). At low frequency (a few Hz) the inversion charge follows the a.c. signal and \(C'\to C'_{ox}\); at high frequency (≳ 1 MHz) it cannot, the depletion edge responds, and \(C'\) stays at \(C'_{min}\).</li>
+<li><b>Deep depletion:</b> if the gate is swept faster than inversion electrons can be generated, no inversion layer forms; the depletion region keeps widening beyond \(x_{dT}\) (\(\Phi_s&gt;2\phi_{fp}\)), and \(C'\) keeps falling with no minimum and no return. Explain this for "the conditions under which curve 2 was measured" (2024 Q4(a)(iv)).</li>
+<li><b>Inversion-layer formation time (2017 Q4(c), qualitative):</b> the question supplies a carrier velocity and asks you to choose a typical inversion depth, so the intended estimate is a transit time \(t\sim\) depth/velocity for the carriers to reach the surface. The real limit is the much slower thermal generation of minority carriers (hence the frequency dependence above, and the deep-depletion curve when the sweep is faster than this time).</li>
+<li><b>What a C–V curve tells you:</b> \(C'_{max}=C'_{ox}\) gives \(t_{ox}=\varepsilon_{ox}/C'_{max}\); \(C'_{min}\) gives \(x_{dT}=\varepsilon_s(1/C'_{min}-1/C'_{ox})\) and hence \(N_a\) (via \(x_{dT}=[4\varepsilon_s\phi_{fp}/eN_a]^{1/2}\), with \(\phi_{fp}\) depending only logarithmically on \(N_a\): iterate); the gate voltage at which \(C'=C'_{FB}\) is \(V_{FB}\), from which \(Q'_{ss}=C'_{ox}(\phi_{ms}-V_{FB})\).</li>
+<li><b>n-substrate:</b> same shape with the voltage axis reversed: accumulation for \(V_G&gt;V_{FB}\), depletion for \(V_T&lt;V_G&lt;V_{FB}\), inversion for \(V_G&lt;V_T\). \(C'_{min}\), \(C'_{FB}\) are the same for the same doping.</li>
+</ul>
+
+<div class="box example"><div class="bt">Worked example (2024 Q4(a); numbers recomputed against the printed answers)</div>
+Ideal MOS capacitor on boron-doped Si: \(E_g=1.12\) eV, \(\chi=4.05\) V, \(\varepsilon_s=11.9\varepsilon_0\), \(N_V=1.04\times10^{25}\) m⁻³, gate \(\phi_m=5.12\) V, \(C'_{max}=7\times10^{-4}\) F m⁻², \(C'_{min}=2\times10^{-4}\) F m⁻², 300 K. No band bending at \(V_G=0\).<br>
+<b>(i)</b> Accumulation gives \(C'_{max}=C'_{ox}\), so \(t_{ox}=\varepsilon_{ox}/C'_{max}=3.8\times8.854\times10^{-12}/7\times10^{-4}=\mathbf{48\ nm}\) (this uses the Data Book \(\varepsilon_r=3.8\); with 3.9 you get 49 nm).<br>
+<b>(ii)</b> No bending at \(V_G=0\) means flat band at zero bias, \(\phi_m=\phi_s\). Boron is p-type, so \(\phi_s=\chi+E_g/e-\phi_p\) gives \(\phi_p=4.05+1.12-5.12=0.05\) V, so \(N_a=N_Ve^{-0.05/0.02585}=\mathbf{1.5\times10^{24}\ m^{-3}}\).<br>
+<b>(iii)</b> From \(C'_{min}\): \(x_{dT}=\varepsilon_s(1/C'_{min}-1/C'_{ox})=11.9\times8.854\times10^{-12}\,(5000-1429)=\mathbf{3.8\times10^{-7}\ m}\). (Check: the doping formula \([4\varepsilon_s\phi_{fp}/eN_a]^{1/2}\) with \(\phi_{fp}=0.50\) V gives 29 nm; the question's \(C'_{min}\) is not consistent with this \(N_a\), so use the route the question's data point to, and state it.) For the band diagram at 0.8 V: the doping formula gives \(V_T = eN_ax_{dT}/C'_{ox}+2\phi_{fp}\approx11\) V, so 0.8 V is far below \(V_T\): <b>depletion</b>. Solving \(V_G=\Phi_s+[2e\varepsilon_sN_a\Phi_s]^{1/2}/C'_{ox}\) gives only \(\Phi_s\approx6\) mV of band bending; nearly all of the 0.8 V is across the oxide (large slope in the oxide, nearly flat bands in the Si).<br>
+<b>2026 Q4(a) pattern (crib numbers):</b> \(N=5\times10^{16}\) cm⁻³ Si, Al gate (crib used \(\phi_m=4.2\) eV; check the paper), \(\chi=4.0\), \(E_g/2=0.55\) eV, \(t_{ox}=50\) nm, \(\phi_F=\pm0.39\) V. NMOS (p-substrate): \(\phi_s=4.0+0.55+0.39=4.94\), \(\phi_{ms}=-0.74\), \(V_{FB}=-0.74\) V, \(V_T\)(ideal) \(=2\phi_F+eN_ax_{dT}/C'_{ox}=2.46\) V, so \(V_T=2.46-0.74=\mathbf{1.72\ V}\). PMOS (n-well): \(\phi_s=4.55-0.39=4.16\), \(\phi_{ms}=+0.04\) V, \(V_T\)(ideal) \(=-2.46\) V, so \(V_T=-2.46+0.04=\mathbf{-2.42\ V}\) (NMOS positive, PMOS negative).</div>
+
+<div class="box assume"><div class="bt">Standard assumptions to state</div>
+Ideal capacitor: \(\phi_m=\phi_s\) and no charge in the oxide or at the interface · oxide perfectly insulating (no current) · semiconductor in thermal equilibrium at each \(V_G\) (static or low frequency) · depletion approximation: \(\rho=-eN_a\) over \(x_d\), neutral beyond, electrons at the surface neglected below threshold · all dopants ionised, Boltzmann statistics · above threshold \(\Phi_s\) fixed at \(2\phi_{fp}\) and \(x_d=x_{dT}\) · \(E_{Fi}\) at mid-gap · 1-D, uniform doping.</div>
+
+<div class="box traps"><div class="bt">Common traps</div>
+<ul>
+<li><b>\(\Phi_s\) is not \(\phi_s\).</b> \(\Phi_s\) is the surface band bending (volts); \(\phi_s\) is the semiconductor work function; \(\phi_{fp}\) is the bulk Fermi-level offset. Three different quantities.</li>
+<li><b>Regime boundaries:</b> depletion is \(0&lt;\Phi_s&lt;\phi_{fp}\), weak inversion \(\phi_{fp}&lt;\Phi_s&lt;2\phi_{fp}\). The surface only <i>becomes</i> n-type at \(\phi_{fp}\), but strong inversion starts at \(2\phi_{fp}\).</li>
+<li><b>\(\varepsilon_s\) vs \(\varepsilon_{ox}\):</b> \(x_d\) and \(Q'_d\) use the semiconductor's; \(C'_{ox}\) uses the oxide's. SiO₂ is 3.9 in the lecture and 2026 paper but 3.8 in the Data Book (the 2024 answers use 3.8: 48 nm, not 49 nm). Si: 11.7 (lecture), 11.8 (2022), 11.9 (2024).</li>
+<li><b>\(\chi(\text{Si})\)</b> is 4.01 V in the lecture, L12 and 2026, but 4.05 V in 2019–2025 papers: use what the question gives.</li>
+<li><b>PMOS / n-well \(V_T\) is negative:</b> \(V_T=V_{FB}-2\phi_{fn}-eN_dx_{dT}/C'_{ox}\). Forgetting the sign change is the 2026 Q4(a) trap.</li>
+<li>Higher substrate doping → \(V_T\) up (NMOS), \(C'_{min}\) up, \(x_{dT}\) down.</li>
+<li>Use a consistent \(k_BT\): 0.0259 V (300 K) or 0.02568 V (298 K, as in 2026 and some others). Check the stated temperature.</li>
+<li>\(V_{FB}\) uses \(Q'_{ss}\) <b>positive</b> oxide charge: it lowers \(V_{FB}\). "Charge-free oxide" (2026): \(V_{FB}=\phi_{ms}\).</li>
+<li>\(C'_{min}\) is at \(V_T\) and is the <i>high-frequency</i> inversion value; the low-frequency curve rises back to \(C'_{ox}\).</li>
+</ul></div>
+
+<div class="box lowprio"><div class="bt">Lower priority</div>
+The exact charge–potential relation behind the smooth low-frequency curve (use the depletion approximation) · interface-state (\(D_{it}\)) and mobile-ion corrections to \(V_{FB}\) · poly-Si gate depletion and quantum-mechanical corrections · numerical solution for the true \(V_T\).</div>
+
+<h2>Formula summary</h2>
+<table class="summary">
+<tr><th>Formula</th><th>Source</th><th>Use</th></tr>
+<tr><td>\(C'_{ox}=\varepsilon_{ox}/t_{ox}\)</td><td><span class="tag mem">MEMORISE</span></td><td>Oxide capacitance per unit area</td></tr>
+<tr><td>\(\phi_{fp}=(k_BT/e)\ln(N_a/n_i)\); \(\phi_{fn}=(k_BT/e)\ln(N_d/n_i)\)</td><td><span class="tag mem">MEMORISE</span></td><td>Bulk potential</td></tr>
+<tr><td>\(p_s=N_ae^{-e\Phi_s/k_BT}\), \(n_s=(n_i^2/N_a)e^{e\Phi_s/k_BT}\)</td><td><span class="tag derive">DERIVE</span></td><td>Surface densities; threshold \(\Phi_s=2\phi_{fp}\Leftrightarrow n_s=N_a\)</td></tr>
+<tr><td>\(x_d=[2\varepsilon_s\Phi_s/eN_a]^{1/2}\); \(x_{dT}=[4\varepsilon_s\phi_{fp}/eN_a]^{1/2}\)</td><td><span class="tag derive">DERIVE</span></td><td>Depletion width, maximum</td></tr>
+<tr><td>\(Q'_d=-eN_ax_d\)</td><td><span class="tag mem">MEMORISE</span></td><td>Depletion charge</td></tr>
+<tr><td>\(V_G=V_{ox}+\Phi_s\); \(V_{ox}=-Q'_d/C'_{ox}\)</td><td><span class="tag derive">DERIVE</span></td><td>Voltage split</td></tr>
+<tr><td>\(V_T\)(ideal) \(=eN_ax_{dT}/C'_{ox}+2\phi_{fp}\)</td><td><span class="tag mem">MEMORISE</span></td><td>Threshold, p-substrate</td></tr>
+<tr><td>\(V_T=-eN_dx_{dT}/C'_{ox}-2\phi_{fn}+V_{FB}\)</td><td><span class="tag mem">MEMORISE</span></td><td>Threshold, n-substrate (negative)</td></tr>
+<tr><td>\(Q'_n=-C'_{ox}(V_G-V_T)\)</td><td><span class="tag mem">MEMORISE</span></td><td>Inversion charge above threshold</td></tr>
+<tr><td>\(\phi_s=\chi+E_g/2e\pm\phi_f\) or \(\chi+E_g/e-(k_BT/e)\ln(N_V/N_a)\) (p), \(\chi+(k_BT/e)\ln(N_C/N_d)\) (n)</td><td><span class="tag mem">MEMORISE</span></td><td>Semiconductor work function</td></tr>
+<tr><td>\(V_{FB}=\phi_{ms}-Q'_{ss}/C'_{ox}\); \(V_T(\text{real})=V_T(\text{ideal})+V_{FB}\)</td><td><span class="tag mem">MEMORISE</span></td><td>Real capacitor</td></tr>
+<tr><td>\(C'=\varepsilon_{ox}/[t_{ox}+(\varepsilon_{ox}/\varepsilon_s)x_d]\); \(C'_{min}\) at \(x_{dT}\)</td><td><span class="tag derive">DERIVE</span></td><td>Depletion C–V; minimum capacitance</td></tr>
+<tr><td>\(C'_{FB}=\varepsilon_{ox}/[t_{ox}+(\varepsilon_{ox}/\varepsilon_s)L_D]\), \(L_D=[k_BT\varepsilon_s/e^2N_a]^{1/2}\)</td><td><span class="tag sheet">ON SHEET</span> (\(L_D\)) <span class="tag mem">MEMORISE</span></td><td>Flat-band capacitance</td></tr>
+</table>
+<p class="small muted"><span class="tag sheet">ON SHEET</span> printed on the 3B5 Sheet of Formulae and Constants (or one rearrangement of a formula printed there) · <span class="tag mem">MEMORISE</span> needed from memory · <span class="tag derive">DERIVE</span> the derivation itself is examined; know the steps.</p>

@@ -1,0 +1,158 @@
+<!-- footer: Free and nearly-free electrons -->
+<h1 class="note-title">03 · Free and nearly-free electrons: E–k, density of states, effective mass</h1>
+<p class="subtitle">Lectures 5–6 (+ holes from L7) · k-space counting, density of states, Fermi–Dirac, Fermi energy, Bragg gaps, Brillouin zones, group velocity, \(m^*\), holes</p>
+<div class="badges"><span>Exam frequency: 8 of 11 papers (2015–2026) · NFE / E–k / \(m^*\) in 6, free-electron DOS / \(E_F\) in 5</span><span>Lectures: L5, L6, start of L7</span><span>Priority: High</span></div>
+
+<h2>The big picture</h2>
+<p><b>Free-electron model.</b> Treat the valence electrons as waves in a big box. Each allowed wave is a point in "k-space". Counting those points gives the <b>density of states</b> \(g(E)\): how many states there are per unit energy. Fermi–Dirac statistics says which of them are filled. Together they give carrier numbers (04) and, for a metal, the Fermi energy.</p>
+<p><b>Nearly-free electron (NFE) model.</b> Now let the wave feel the periodic row of ions. A wave whose wavelength matches the lattice is Bragg-reflected and becomes a standing wave. Depending on whether that standing wave piles its charge <i>on</i> the ions or <i>between</i> them, its energy is pushed down or up. That opens a gap at <b>every</b> \(k=\pm n\pi/a\) (\(n=1,2,3,\dots\)). Near a band edge the electron still behaves like a free particle, but with an <b>effective mass</b> \(m^*\) set by the curvature of \(E(k)\). An empty state near the top of a full band behaves like a positive particle: the <b>hole</b>.</p>
+
+<figure><img src="figs/03_ek.svg" style="width:96%">
+<figcaption>NFE bands of a 1-D crystal, computed from a weak periodic (attractive) ion potential; gaps are exaggerated. <b>Left, extended zone:</b> each gap straddles the free-electron parabola (dashed): the lower band is pushed <i>down</i> by \(\Delta E\) and the upper band <i>up</i> by \(\Delta E\), so \(E_g=2\Delta E\); away from \(k=n\pi/a\) the bands hug the parabola. Gaps occur at \(\pi/a,\,2\pi/a,\,3\pi/a,\dots\) (and at the negative values). Band \(n\) lives in Brillouin zone \(n\). <b>Right, reduced zone:</b> the same bands, each piece shifted by a multiple of \(2\pi/a\) into \(-\pi/a<k\le\pi/a\). Bands 1 and 2 are the VB and CB of a toy semiconductor (direct gap at the zone edge in this 1-D picture).</figcaption></figure>
+
+<div class="box examined"><div class="bt">How it's examined (most frequent first)</div>
+<ol>
+<li>Sketch \(E(k)\) in the extended zone (first two or three Brillouin zones, 2017, 2023, 2024) and/or the reduced zone. Explain the gaps at \(k=n\pi/a\) with Bragg reflection and standing waves (2017, 2018, 2022, 2024), and say why only the first zone is drawn (2023: it is <b>Bloch's theorem</b>, not band occupancy).</li>
+<li>Derive \(m^*=\hbar^2(d^2E/dk^2)^{-1}\) from \(v=\frac{1}{\hbar}\frac{dE}{dk}\) (2018, 2024, Examples 2 Q3). Sketch \(v(k)\) and \(m^*(k)\) across the first zone(s) (2017, 2024).</li>
+<li>Holes: \(k_h=-k_e\), \(E_h=-E_e\), \(v_h=v_e\), \(m_h^*=-m_e^*\), charge \(+e\); which carrier is lighter (2017 Q1(c)).</li>
+<li>Free-electron method: state the assumptions and boundary conditions (2018 Q2(a), 2023 Q1(a)(ii)); derive \(g(E)\) by counting k-space points in <b>1-D, 2-D or 3-D</b> (2023: 2-D; 2022 Q4(b): 1-D given \(g\), find \(E_F\)); derive \(E_F\) at 0 K (2026 Q2(a)); then <b>numbers</b>: \(E_F\), \(k_F\), \(v_F\), \(\lambda_F\) for a metal from valence × atomic density (2026 Q2(b)(c), Mg; Examples 2 Q1, Al).</li>
+<li>Bragg condition \(k=n\pi/a\) and an accelerating-voltage calculation (2022 Q4(a)); direct vs indirect gap and why it matters for light.</li>
+<li>Quick numbers with \(m^*\): \(E=\hbar^2k^2/2m^*\) near the band edge, and the largest thermal \(k\) (2024 Q2(d)).</li>
+</ol></div>
+
+<h2>1 · Free electron model</h2>
+<div class="box assume"><div class="bt">Standard assumptions to state (free electron model)</div>
+Valence electrons move freely, like a gas, inside the solid · the ion cores are smeared into a uniform positive background, so the potential is constant (set \(V_0=0\)) inside · electrons do not interact with each other · electrons are confined to the volume \(V=L_xL_yL_z\) of the solid, and <b>periodic boundary conditions</b> \(\psi(x+L)=\psi(x)\) are used so that travelling waves are allowed.</div>
+
+<div class="fbox"><div class="f">\[\psi=Ae^{j\mathbf{k}\cdot\mathbf{r}},\qquad E=\frac{\hbar^2k^2}{2m}=\frac{p^2}{2m},\qquad \mathbf p=\hbar\mathbf k,\qquad k^2=k_x^2+k_y^2+k_z^2\]</div>
+<div class="fnote"><span class="tag sheet">ON SHEET</span> Substitute \(\psi\) into the sheet's time-independent Schrödinger equation (with \(V=0\)), or use \(p=h/\lambda=\hbar k\) and \(E=p^2/2m\). The \(E(k)\) curve is a <b>parabola</b>.</div></div>
+<div class="fbox"><div class="f">\[e^{jk_xL_x}=1\ \Rightarrow\ k_x=\frac{2\pi n_x}{L_x},\quad n_x=0,\pm1,\pm2,\dots\quad(\text{same for }y,z)\]</div>
+<div class="fnote"><span class="tag derive">DERIVE</span> Periodic conditions give <b>travelling waves</b>: \(+k\) and \(-k\) are separate states and \(n=0\) is allowed. This is not the infinite well of 01 (\(k=n\pi/L\), standing waves); using the well here gives wavevectors out by a factor 2 (2023 crib).</div></div>
+
+<div class="box skeleton"><div class="bt">Derivation skeleton: density of states in any dimension</div>
+<ol>
+<li>Each allowed \(\mathbf k\) occupies a "cell" of k-space of volume \((2\pi/L)^d\) (\(d\) = number of dimensions). With 2 spins per point, the number of states per unit k-volume is \(2L^d/(2\pi)^d\). In 3-D: \(\dfrac{2V}{8\pi^3}\).</li>
+<li>Count the states with \(|\mathbf k|\) between \(k\) and \(k+dk\). The shell volume is \(2\,dk\) in 1-D (\(\pm k\)), the annulus \(2\pi k\,dk\) in 2-D, the spherical shell \(4\pi k^2dk\) in 3-D. In 3-D: \(n(k)dk=\dfrac{2V}{8\pi^3}4\pi k^2dk=\dfrac{V}{\pi^2}k^2dk\).</li>
+<li>Convert to energy with \(k=\sqrt{2mE}/\hbar\) and \(dk=\dfrac{1}{\hbar}\sqrt{\dfrac{m}{2E}}\,dE\), then set \(g(E)dE=n(k)dk\).</li>
+<li>Divide by \(L\), \(A\) or \(V\) to get "per unit length, area or volume". The sheet's 3-D formula is for the <b>whole sample</b> of volume \(V\).</li>
+</ol></div>
+
+<table class="summary">
+<tr><th>Dimension</th><th>States in \(dk\) (with spin)</th><th>\(g(E)\,dE\) (whole sample)</th><th>Shape</th><th>Source</th></tr>
+<tr><td>3-D (bulk)</td><td>\(\dfrac{V}{\pi^2}k^2dk\)</td><td>\(\dfrac{V}{2\pi^2\hbar^3}(2m)^{3/2}E^{1/2}dE\)</td><td>\(\sim E^{1/2}\)</td><td><span class="tag sheet">ON SHEET</span></td></tr>
+<tr><td>2-D (well, 2DEG)</td><td>\(\dfrac{A}{\pi}k\,dk\)</td><td>\(\dfrac{Am}{\pi\hbar^2}dE\)</td><td>constant</td><td><span class="tag derive">DERIVE</span></td></tr>
+<tr><td>1-D (wire)</td><td>\(\dfrac{2L}{\pi}dk\)</td><td>\(\dfrac{L}{\pi\hbar}\sqrt{\dfrac{2m}{E}}\,dE\)</td><td>\(\sim E^{-1/2}\)</td><td><span class="tag derive">DERIVE</span></td></tr>
+</table>
+<figure><img src="figs/03_dos.svg" style="width:96%">
+<figcaption>Density of states by dimension, and \(g(E)f(E)\) for a 3-D metal: all states up to \(E_F\) are filled at 0 K; at \(T&gt;0\) only a window of width \(\sim k_BT\) around \(E_F\) is smeared (drawn with exaggerated \(k_BT\); in a metal \(k_BT\ll E_F\)).</figcaption></figure>
+<p>The lecture and the Databook write the 3-D result per unit volume (drop the \(V\)); it is the same formula. In a semiconductor use \(m^*\) and measure \(E\) from the band edge (04). <b>2-D check (2023 Q1):</b> if you are told \(g(E)=BL_xL_y\) for \(E\ge E_C\), then \(B=m^*/\pi\hbar^2\), and you must not try to get it from the 3-D formula (the 2023 crib flags this). <b>1-D check (2022 Q4(b)):</b> the factor 2 in \(2L/\pi\) is spin (2) times \(\pm k\) (2) times \(L/2\pi\).</p>
+
+<h3>Fermi–Dirac statistics and the Fermi energy</h3>
+<div class="fbox"><div class="f">\[f(E)=\frac{1}{e^{(E-E_F)/k_BT}+1}\]</div>
+<div class="fnote"><span class="tag sheet">ON SHEET</span> Probability that a state at energy \(E\) is occupied. \(f(E_F)=\tfrac12\) at any \(T\). It changes from 1 to 0 over a few \(k_BT\). For \(E-E_F\gg k_BT\) it reduces to the Boltzmann tail \(e^{-(E-E_F)/k_BT}\) (used in 04). At \(T=0\) it is a sharp step at \(E_F\). Fermi–Dirac, not Boltzmann, is needed because the Pauli principle limits each state to one electron (2016 Q2(a)).</div></div>
+<div class="fbox"><div class="f">\[N=\int_0^{\infty}g(E)f(E)\,dE\;\overset{T=0}{=}\;\int_0^{E_F}g(E)\,dE=\frac{V}{2\pi^2\hbar^3}(2m)^{3/2}\,\frac{2}{3}E_F^{3/2}\ \Rightarrow\ E_F=\frac{\hbar^2}{2m}\left(3\pi^2\frac{N}{V}\right)^{2/3}\]</div>
+<div class="fnote"><span class="tag derive">DERIVE</span> (2026 Q2(a), crib uses exactly these steps.) At 0 K the \(N\) lowest states are filled; \(E_F\) is the energy of the highest one. A higher electron density gives a higher \(E_F\). The sheet gives \(g(E)\) and \(f(E)\); the rest is the integral.</div></div>
+
+<div class="cols">
+<div class="fbox"><div class="f">\[k_F=\left(3\pi^2\frac{N}{V}\right)^{1/3},\quad v_F=\frac{\hbar k_F}{m},\quad \lambda_F=\frac{2\pi}{k_F}\]</div>
+<div class="fnote"><span class="tag mem">MEMORISE</span> From \(E_F=\hbar^2k_F^2/2m\), \(p=\hbar k\) and \(k=2\pi/\lambda\). The Fermi "sphere" in k-space has radius \(k_F\).</div></div>
+<div class="fbox"><div class="f">\[\frac{N}{V}=Z\,n_a=Z\,\frac{\rho N_A}{M}\]</div>
+<div class="fnote"><span class="tag mem">MEMORISE</span> Electron density for a metal: valence \(Z\) × atomic density \(n_a\) (given directly, or from mass density \(\rho\) and atomic mass \(M\)).</div></div>
+</div>
+<div class="box skeleton"><div class="bt">The same recipe in 1-D and 2-D (examined variants)</div>
+Fill states to \(k_F\) and count with spin: \(n=N/L=2k_F/\pi\) (1-D) \(\Rightarrow E_F=\dfrac{\pi^2\hbar^2n^2}{8m}\) (the 2022 Q4(b) result); \(n_s=N/A=k_F^2/2\pi\) (2-D) \(\Rightarrow E_F=\dfrac{\pi\hbar^2n_s}{m}\); \(n=k_F^3/3\pi^2\) (3-D). Equivalently integrate the \(g(E)\) from the table from 0 to \(E_F\).</div>
+
+<div class="box intuition"><div class="bt">Intuition</div>
+The Pauli principle forbids all electrons from sitting at \(E=0\), so they stack up in k-space as a sphere of radius \(k_F\) (a metal's \(E_F\) is a few eV). Only electrons within \(\sim k_BT\) of \(E_F\) can change state, because only there are empty states available. Thermal excitation barely changes the electron's speed: the number of states in \(E_F\) to \(E_F+k_BT\) is \(\delta n=\dfrac{m k_F}{\pi^2\hbar^2}k_BT\) per unit volume, and the change in wavenumber is \(\delta k=mk_BT/\hbar^2k_F\) (Examples 2 Q2: for Al at 300 K, \(\delta n\approx6\times10^{26}\) m⁻³, \(\delta k\approx1.9\times10^{7}\) m⁻¹, \(\delta v\approx2\times10^{3}\) m s⁻¹, compared with \(v_F\approx2\times10^{6}\) m s⁻¹). The model works well for metals. It cannot give a band gap, so it cannot describe semiconductors: that needs the NFE model.</div>
+
+<div class="box example"><div class="bt">Worked example (2026 Q2: Fermi energy of magnesium; numbers match the crib)</div>
+Mg is in group II, so each atom contributes \(Z=2\) electrons and \(N/V=2\times3.92\times10^{28}=7.84\times10^{28}\) m⁻³.<br>
+<b>(b)</b> \(E_F=\dfrac{\hbar^2}{2m}(3\pi^2N/V)^{2/3}=\dfrac{(1.055\times10^{-34})^2}{2\times9.109\times10^{-31}}\left(2.32\times10^{30}\right)^{2/3}=1.07\times10^{-18}\ \text{J}\approx\mathbf{6.7\ eV}\) (crib: 6.69 eV).<br>
+<b>(c)</b> \(k_F=\sqrt{2mE_F}/\hbar=1.32\times10^{10}\) m⁻¹, so \(\lambda_F=2\pi/k_F=\mathbf{4.75\times10^{-10}\ m}\) and \(v_F=\hbar k_F/m=\mathbf{1.53\times10^{6}\ m\,s^{-1}}\).<br>
+Check: \(k_BT\approx0.026\) eV \(\ll E_F\), and \(\lambda_F\) is comparable to the atomic spacing, as expected for a metal.</div>
+
+<h2>2 · Nearly-free electrons: gaps and Brillouin zones</h2>
+<div class="fbox"><div class="f">\[2a=n\lambda\ \Longleftrightarrow\ k=\frac{2\pi}{\lambda}=\pm\frac{n\pi}{a},\qquad n=1,2,3,\dots\]</div>
+<div class="fnote"><span class="tag sheet">ON SHEET</span> This is Bragg's law \(n\lambda=2d\sin\theta\) at normal incidence (\(\theta=90^\circ\)) with lattice spacing \(d=a\). Electron waves with these wavenumbers are reflected back and forth and cannot travel through the crystal. Gaps open at <b>every</b> \(n\pi/a\), not only at \(\pi/a\).</div></div>
+
+<figure><img src="figs/03_standing.svg" style="width:70%">
+<figcaption>At the Bragg condition the forward and backward waves combine into two standing waves of the same wavelength. The lower one, \(\cos^2(\pi x/a)\), piles the electron on the ions, where the potential is lowest, so its energy is pushed down. The upper one, \(\sin^2(\pi x/a)\), puts it between the ions, so its energy is pushed up (computed here from the plane-wave solution at \(k=\pi/a\)).</figcaption></figure>
+<div class="box intuition"><div class="bt">Why a gap opens at \(k=n\pi/a\)</div>
+Travelling waves do not exist at this wavenumber, only the two standing waves \(\psi_\pm\) with \(E=E_0\mp\Delta E\). There is no state at energies between them: that is the gap, \(E_g=2\Delta E\). Away from \(k=n\pi/a\) the wave hardly notices the lattice and \(E(k)\) stays close to the free parabola (figure above). This answers how electrons "sneak past" the ions: a perfectly periodic lattice does not scatter a Bloch wave.</div>
+
+<div class="box skeleton"><div class="bt">Bloch's theorem and the reduced zone</div>
+<ol>
+<li><b>Bloch's theorem</b> <span class="tag mem">MEMORISE</span>: in a periodic potential \(V(x)=V(x+a)\) the wavefunction is a plane wave times a function with the lattice period, \(\psi_k(x)=e^{jkx}u_k(x)\), \(u_k(x+a)=u_k(x)\).</li>
+<li>Put \(k'=k+2\pi n/a\): \(\psi=e^{jk'x}u_k=e^{jkx}\,[e^{j2\pi nx/a}u_k(x)]\) and the bracket still has period \(a\). So \(k\) and \(k+2\pi n/a\) describe the <b>same physical state</b>.</li>
+<li>Hence any piece of the extended-zone \(E(k)\) can be shifted by \(\pm2\pi n/a\) into \(-\pi/a<k\le\pi/a\) without losing information (reduced zone, right of the figure). This, not band occupancy, is why only the first zone is shown.</li>
+</ol></div>
+<ul>
+<li><b>Brillouin zones:</b> zone 1 is \(|k|&lt;\pi/a\); zone 2 is \(\pi/a&lt;|k|&lt;2\pi/a\) (two pieces), and so on. Band \(n\) occupies zone \(n\).</li>
+<li><b>Counting:</b> the allowed \(k\) are spaced \(2\pi/L\) apart and a zone has width \(2\pi/a\), so it holds \(L/a=N\) values of \(k\); with spin each band holds <b>\(2N\) electrons</b> for \(N\) atoms. A band of a monovalent solid is half full (metal); two electrons per cell fill it exactly (insulator or semiconductor). The lowest full band is the VB and the next empty one the CB (L7).</li>
+<li><b>Direct vs indirect gap:</b> in a direct-gap semiconductor (GaAs, InP) the CB minimum is at the same \(k\) as the VB maximum; in an indirect one (Si, Ge) it is at a different \(k\). A photon carries almost no momentum, so in an indirect material a band-to-band transition also needs a phonon. Absorption and emission are then weak, so LEDs and lasers use direct-gap materials (07).</li>
+<li><b>Bragg numbers (2022 Q4(a)):</b> for planes \(d=2.1\times10^{-10}\) m at \(\theta=45^\circ\), the lowest-order condition is \(\lambda=2d\sin\theta=2.97\times10^{-10}\) m; the accelerating voltage follows from \(\tfrac12mv^2=eV\) and \(p=h/\lambda\): \(V=h^2/(2me\lambda^2)\approx17\) V.</li>
+</ul>
+
+<h2>3 · Group velocity and effective mass</h2>
+<div class="cols">
+<div class="fbox"><div class="f">\[v=\frac{d\omega}{dk}=\frac{1}{\hbar}\frac{dE}{dk}\]</div>
+<div class="fnote"><span class="tag mem">MEMORISE</span> Group velocity of the electron wave packet (with \(E=\hbar\omega\), on the sheet). It is the <b>slope</b> of the band.</div></div>
+<div class="fbox"><div class="f">\[m^*=\hbar^2\left(\frac{d^2E}{dk^2}\right)^{-1}\]</div>
+<div class="fnote"><span class="tag derive">DERIVE</span> Set by the <b>curvature</b> of the band: strong curvature = light carrier (high mobility, 05); flat band = heavy. For the free parabola \(m^*=m\).</div></div>
+</div>
+<div class="box skeleton"><div class="bt">Derivation skeleton (asked in 2018, 2024 and Examples 2)</div>
+<ol>
+<li>Wave packet: \(v=d\omega/dk\) with \(E=\hbar\omega\), so \(v=\dfrac{1}{\hbar}\dfrac{dE}{dk}\).</li>
+<li>Differentiate with respect to time: \(\dfrac{dv}{dt}=\dfrac{1}{\hbar}\dfrac{d^2E}{dk^2}\dfrac{dk}{dt}\).</li>
+<li>An external force changes the crystal momentum: \(F=\dfrac{dp}{dt}=\hbar\dfrac{dk}{dt}\), so \(\dfrac{dk}{dt}=F/\hbar\).</li>
+<li>Substitute: \(\dfrac{dv}{dt}=\dfrac{1}{\hbar^2}\dfrac{d^2E}{dk^2}F\). Compare with Newton, \(F=m^*\dfrac{dv}{dt}\), to read off \(m^*=\hbar^2/(d^2E/dk^2)\). The lattice forces are all hidden inside \(E(k)\), so only the <i>external</i> force appears.</li>
+</ol></div>
+<figure><img src="figs/03_vm.svg" style="width:50%">
+<figcaption>First two Brillouin zones of the NFE band in the extended-zone scheme, computed from the same bands as the first figure. <b>\(v\)</b> is zero at \(k=0\) and at every zone boundary (the standing waves), and its slope \(\hbar/m^*\) is <b>steepest at \(k=0\)</b>, where \(m^*\approx m\). <b>\(m^*\)</b> is positive near the band bottom, tends to \(+\infty\) at the inflection point of \(E(k)\) (dashed), then comes back from \(-\infty\) and stays negative to the zone edge (band top); in the 2nd zone the pattern repeats from a small positive mass at the gap edge.</figcaption></figure>
+<div class="box intuition"><div class="bt">Intuition</div>
+\(m^*\) bundles all the forces from the lattice into one number, so you can use \(F=m^*a\) with just the external force. Near the top of a band, pushing the electron forward actually slows it down, because it is being Bragg-reflected: \(m^*\) is negative there. Near the bottom of a band the curve is a parabola, \(E\approx E_C+\hbar^2k^2/2m^*\), which is what gives \(g(E)\propto m^{*3/2}(E-E_C)^{1/2}\) in 04. <b>Quick number (2024 Q2(d)):</b> \(m^*=0.5m\), \(k=2\times10^{9}\) m⁻¹ gives \(E-E_C=\hbar^2k^2/2m^*=0.30\) eV; thermal electrons have \(\hbar^2k^2/2m^*\lesssim k_BT\), i.e. \(k\lesssim6\times10^{8}\) m⁻¹ at 21 °C, so an LED's emission is spread over a few \(k_BT\) around \(E_g\).</div>
+
+<h2>4 · Holes</h2>
+<div class="fbox wide"><div class="f">\[k_h=-k_e,\qquad E_h=-E_e,\qquad v_h=v_e,\qquad m_h^*=-m_e^*,\qquad q_h=+e\]</div>
+<div class="fnote"><span class="tag derive">DERIVE</span> (2017 Q1(c), Examples 2 Q3.) The hole is the "missing electron" in an otherwise full VB. The electron near the VB top has negative \(m^*\), so the hole has <b>positive</b> mass and moves with the field as a \(+e\) charge. Hole energy increases <i>downwards</i> on a band diagram.</div></div>
+<div class="box skeleton"><div class="bt">Derivation skeleton</div>
+<ol>
+<li>A full band has total \(k=0\) (every \(k\) is paired with \(-k\)). Removing an electron at \(k_e\) leaves total \(-k_e\), so \(k_h=-k_e\). The energy removed gives \(E_h=-E_e\).</li>
+<li>\(v_h=\dfrac{1}{\hbar}\dfrac{dE_h}{dk_h}=\dfrac{1}{\hbar}\dfrac{d(-E_e)}{d(-k_e)}=v_e\).</li>
+<li>\(m_h^*=\hbar^2\left(\dfrac{d^2E_h}{dk_h^2}\right)^{-1}=\hbar^2\left(\dfrac{d^2(-E_e)}{d(-k_e)^2}\right)^{-1}=-m_e^*\). Positive, because \(m_e^*&lt;0\) at the VB top.</li>
+<li>Force: \(F_h=\hbar\dfrac{dk_h}{dt}=-\hbar\dfrac{dk_e}{dt}=-(-e\mathcal{E})=+e\mathcal{E}\): the hole acts as a positive charge.</li>
+</ol></div>
+<p><b>Which is lighter?</b> Compare band curvatures. In most semiconductors the CB minimum is sharper than the VB maximum, so \(m_e^*&lt;m_h^*\) (e.g. GaAs 0.067 vs 0.48 \(m\)): electrons are lighter and more mobile, which is why n-channel devices are faster (2017 Q1(c)(iv)).</p>
+
+<div class="box traps"><div class="bt">Common traps</div>
+<ul>
+<li><b>Gaps at every \(k=n\pi/a\)</b> (\(\pi/a\), \(2\pi/a\), \(3\pi/a\),…), the zone boundaries. The reduced zone runs from \(-\pi/a\) to \(+\pi/a\); the extended-zone gaps at \(2\pi/a\) fold onto \(k=0\).</li>
+<li>Each gap <b>straddles</b> the free parabola: lower band down by \(\Delta E\), upper band up by \(\Delta E\), \(E_g=2\Delta E\). Bands meet every zone boundary with <b>zero slope</b>, so \(v=0\) there, and \(v=0\) at \(k=0\) too.</li>
+<li>\(m^*\) diverges at the <b>inflection point</b>, not at the band edge; draw both branches heading to \(\pm\infty\). \(v\) has its steepest slope at \(k=0\).</li>
+<li>DOS: do not forget the <b>factor 2 for spin</b>; in 1-D count both \(+k\) and \(-k\). Say whether \(g\) is per unit volume or for the whole sample (the sheet's is for \(V\)).</li>
+<li>Periodic boundary conditions (\(k=2\pi n/L\)) are <b>not</b> the infinite well (\(k=n\pi/L\)). Use periodic conditions for the free-electron DOS; both give the same \(g(E)\) in the end.</li>
+<li>Electron count for a metal is <b>valence × atoms</b> per unit volume (Mg: 2; Al: 3). Use the free mass \(m\) for a metal and convert eV ↔ J (\(1\ \text{eV}=1.602\times10^{-19}\) J).</li>
+<li>Notation: lectures 5–8 write \(m_e^*\), \(m_h^*\) and \(k_BT\); Part II (L9 onwards) writes \(m_n^*\), \(m_p^*\) and \(kT\). The datasheet writes \(\varepsilon\) for the electric field; these notes use \(\mathcal{E}\).</li>
+</ul></div>
+
+<div class="box lowprio"><div class="bt">Lower priority</div>
+The formal Born–von Kármán discussion beyond "periodic boundary conditions" · 2-D and 3-D band-structure plots of real crystals (just know direct vs indirect and that bands depend on crystal direction) · the first-principles Kronig–Penney / two-band perturbation calculation of \(\Delta E\) (the lectures argue it qualitatively, from the two standing waves).</div>
+
+<h2>Formula summary</h2>
+<table class="summary">
+<tr><th>Formula</th><th>Source</th><th>Use</th></tr>
+<tr><td>\(\psi=Ae^{j\mathbf k\cdot\mathbf r}\), \(E=\hbar^2k^2/2m\), \(p=\hbar k\)</td><td><span class="tag sheet">ON SHEET</span></td><td>Free-electron states</td></tr>
+<tr><td>\(k=2\pi n/L\) (periodic BCs, travelling waves)</td><td><span class="tag derive">DERIVE</span></td><td>Allowed wavevectors; k-space counting</td></tr>
+<tr><td>\(g(E)dE=\dfrac{V}{2\pi^2\hbar^3}(2m)^{3/2}E^{1/2}dE\)</td><td><span class="tag sheet">ON SHEET</span></td><td>3-D DOS (whole sample)</td></tr>
+<tr><td>2-D: \(Am/\pi\hbar^2\); 1-D: \(\dfrac{L}{\pi\hbar}\sqrt{2m/E}\)</td><td><span class="tag derive">DERIVE</span></td><td>Low-dimensional DOS</td></tr>
+<tr><td>\(f(E)=1/(e^{(E-E_F)/k_BT}+1)\)</td><td><span class="tag sheet">ON SHEET</span></td><td>Occupation probability</td></tr>
+<tr><td>\(E_F=\dfrac{\hbar^2}{2m}\left(3\pi^2N/V\right)^{2/3}\)</td><td><span class="tag derive">DERIVE</span></td><td>Fermi energy at 0 K (3-D); 1-D: \(\pi^2\hbar^2n^2/8m\)</td></tr>
+<tr><td>\(k_F=(3\pi^2N/V)^{1/3}\), \(v_F=\hbar k_F/m\), \(\lambda_F=2\pi/k_F\); \(N/V=Z\rho N_A/M\)</td><td><span class="tag mem">MEMORISE</span></td><td>Metal numbers (2026 Q2, Examples 2 Q1)</td></tr>
+<tr><td>\(\delta n=mk_Fk_BT/\pi^2\hbar^2\)</td><td><span class="tag derive">DERIVE</span></td><td>States within \(k_BT\) of \(E_F\) (Examples 2 Q2)</td></tr>
+<tr><td>\(2a=n\lambda\iff k=n\pi/a\)</td><td><span class="tag sheet">ON SHEET</span></td><td>Where gaps open (Bragg, \(\theta=90^\circ\))</td></tr>
+<tr><td>\(\psi=e^{jkx}u_k(x)\); \(k\equiv k+2\pi n/a\)</td><td><span class="tag mem">MEMORISE</span></td><td>Bloch's theorem; reduced zone</td></tr>
+<tr><td>\(v=\frac{1}{\hbar}\,dE/dk\)</td><td><span class="tag mem">MEMORISE</span></td><td>Group velocity</td></tr>
+<tr><td>\(m^*=\hbar^2/(d^2E/dk^2)\)</td><td><span class="tag derive">DERIVE</span></td><td>Effective mass from curvature</td></tr>
+<tr><td>\(k_h=-k_e\), \(E_h=-E_e\), \(v_h=v_e\), \(m_h^*=-m_e^*\), \(q=+e\)</td><td><span class="tag derive">DERIVE</span></td><td>Hole properties</td></tr>
+</table>
+<p class="small muted"><span class="tag sheet">ON SHEET</span> printed on the 3B5 Sheet of Formulae and Constants (or one rearrangement of a formula printed there) · <span class="tag mem">MEMORISE</span> needed from memory · <span class="tag derive">DERIVE</span> the derivation itself is examined; know the steps.</p>

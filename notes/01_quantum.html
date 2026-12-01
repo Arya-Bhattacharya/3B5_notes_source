@@ -1,0 +1,192 @@
+<!-- footer: Quantum mechanics -->
+<h1 class="note-title">01 · Quantum mechanics: waves, wells and tunnelling</h1>
+<p class="subtitle">Lectures 1–2 (+ tunnelling from L4) · wave–particle duality, Schrödinger equation, wells, uncertainty, steps and barriers</p>
+<div class="badges"><span>Exam frequency: 7 of 11 papers (2015–2026) for wells / steps / uncertainty / TISE</span><span>Lectures: L1, L2, L4</span><span>Priority: High</span></div>
+
+<h2>The big picture</h2>
+<p>An electron is not a little ball. It has a wavefunction \(\psi\), and \(|\psi|^2\) tells you where you are likely to find it. The wavelength of this wave is set by its momentum (\(\lambda = h/p\)). The Schrödinger equation is just "kinetic + potential = total energy" written for waves.</p>
+<p>When you squeeze a wave into a region (a well, an atom, a crystal) only certain standing-wave patterns fit, so energy comes in <b>discrete levels</b> and the lowest level is never zero. Where the wave meets a wall that is not infinitely high, it does not stop dead: it <b>decays exponentially</b> into the wall, and part of it may be <b>reflected</b> by a step even when a classical particle would pass. If the wall is thin, some of the wave gets out the other side: <b>tunnelling</b>.</p>
+<p>Nearly everything later in the course reuses these few ideas. Bands come from many coupled wells (02). The density of states comes from counting the waves that fit in a box (03). Gate leakage and tunnelling ohmic contacts come from tunnelling (08–10).</p>
+
+<div class="box examined"><div class="bt">How it's examined (most frequent first)</div>
+<ol>
+<li><b>Infinite well:</b> solve the TISE with boundary conditions, find \(A\) and \(k\) (or normalise), get \(E_n\), evaluate the ground-state energy for a given \(L\), sketch \(\psi_n\) and \(|\psi_n|^2\) and say how a classical particle differs (2017 Q2, 2018 Q1, 2024 Q3). A 2-D box with plane waves came in 2023 Q1.</li>
+<li><b>Uncertainty estimate:</b> use \(\Delta x\,\Delta p \ge \hbar/2\) with \(\Delta x = L\) to get a minimum kinetic energy and compare with the exact ground state (2016 Q1(c), 2018 Q1(a)(iii), 2024 Q3(b)(iii), Examples 1 Q4). The exact value is <b>\(4\pi^2 \approx 40\)</b> times larger.</li>
+<li><b>Finite well, tails and coupled wells:</b> write \(\psi\) in each region (oscillating inside, decaying outside), say what differs from classical mechanics, sketch the lowest three states, explain what happens when two wells are brought together (2018 Q1(b), 2016 Q1(d),(e)).</li>
+<li><b>Step potential and barrier:</b> find \(B/A\) and \(C/A\), then \(R\) and \(T\) for \(E>V_0\) (2021 Q3(a), the 2021 barrier of finite width in (b)); for \(E&lt;V_0\) show total reflection and a decaying wave, and the depth at which \(|\psi|^2\) has fallen by \(e^{-1}\) or by a factor 100 (2015 Q1, Examples 1 Q3). Link to gate leakage (2015 Q1(e)).</li>
+<li><b>Free particle:</b> show that a plane wave \(Ae^{j(kx-\omega t)}\) satisfies the Schrödinger equation and gives \(E = p^2/2m\) (2017 Q2(b), 2023 Q1(a)(i)).</li>
+<li><b>Given wavefunction:</b> substitute an unfamiliar \(\psi\) into the TDSE/TISE to find a constant or the energy (2016 Q1(a),(b)); the hydrogen 1s version is in 02.</li>
+<li><b>Evidence for waves:</b> the photoelectric effect, electron diffraction, de Broglie wavelength of an accelerated electron (Examples 1 Q1); "what is the experimental evidence" for \(E=h\nu\) and \(p=h/\lambda\) (2017 Q2(a)); and Bragg's law (derivation in 2022 Q4(a); see also 03).</li>
+</ol></div>
+
+<h2>1 · Wave–particle duality</h2>
+<div class="fbox"><div class="f">\[E = hf = \hbar\omega,\qquad p = \frac{h}{\lambda} = \hbar k,\qquad k = \frac{2\pi}{\lambda},\quad \hbar = \frac{h}{2\pi}\]</div>
+<div class="fnote"><span class="tag sheet">ON SHEET</span> Planck and de Broglie. \(k\) is the wavenumber. These two relations are the bridge between "particle" (\(E\), \(p\)) and "wave" (\(\omega\), \(k\)).</div></div>
+<p><b>Light behaves as particles</b> (photoelectric effect): an electron is emitted only if \(hf\) exceeds the work function \(\Phi\), whatever the intensity. Then:</p>
+<div class="fbox"><div class="f">\[KE_{max} = hf - \Phi\]</div>
+<div class="fnote"><span class="tag mem">MEMORISE</span> Not on the sheet. Brighter light gives more electrons, not faster ones; a wave picture can't explain that. A photon of energy \(E\) and wavelength \(\lambda\): \(E = hc/\lambda\) (Examples 1 Q2 counts photons per second this way).</div></div>
+<p><b>Electrons behave as waves</b> (Davisson–Germer, Thomson): a beam scattered off a crystal gives diffraction peaks obeying Bragg's law, and single electrons through a double slit build up an interference pattern.</p>
+<div class="fbox"><div class="f">\[n\lambda = 2d\sin\theta\]</div>
+<div class="fnote"><span class="tag sheet">ON SHEET</span> Bragg. <i>Derivation (2022 Q4(a)):</i> the extra path of ray 2 over ray 1 is \(2d\sin\theta\), so constructive interference needs \(2d\sin\theta = n\lambda\). With \(k = 2\pi/\lambda\) this reads \(k = n\pi/(d\sin\theta)\); at normal incidence \(k = n\pi/d\), the band-gap positions of 03.</div></div>
+<div class="fbox"><div class="f">\[E_K = \frac{p^2}{2m} = eV\quad\Rightarrow\quad \lambda = \frac{h}{\sqrt{2meV}}\]</div>
+<div class="fnote"><span class="tag mem">MEMORISE</span> Electron accelerated from rest through \(V\) (non-relativistic). It follows in one line by putting \(p = h/\lambda\) into \(p^2/2m = eV\). \(\lambda \approx 1.23\ \text{nm}/\sqrt{V\,[\text{volts}]}\), so at 100 V \(\lambda \approx 0.12\) nm, about the atomic spacing, which is why crystals diffract electrons.</div></div>
+<p>Check (Examples 1 Q1): fringe spacing \(\Delta x = D\lambda/a\) with \(\Delta x = 0.5\) mm, \(D = 0.1\) m, \(a = 10\) nm gives \(\lambda = 50\) pm, so \(k = 2\pi/\lambda = 1.26\times10^{11}\) m⁻¹ and \(V = h^2/(2me\lambda^2) \approx 602\) V.</p>
+
+<h2>2 · The Schrödinger equation</h2>
+<div class="fbox wide"><div class="f">\[-\frac{\hbar^2}{2m}\nabla^2\psi + V\psi = j\hbar\frac{\partial\psi}{\partial t}\ \ (\text{TDSE}),\qquad -\frac{\hbar^2}{2m}\nabla^2\Psi + V\Psi = E\Psi\ \ (\text{TISE})\]</div>
+<div class="fnote"><span class="tag sheet">ON SHEET</span> 3-D, with the Laplacian in Cartesian and spherical-polar form. In 1-D \(\nabla^2 \to \partial^2/\partial x^2\). Read it as <b>kinetic + potential = total energy</b>. In a semiconductor replace \(m\) by \(m^*\). The sheet writes \(\psi\) for both; the lecture uses \(\Psi(x)\) for the space part.</div></div>
+
+<div class="box intuition"><div class="bt">Rules the wavefunction must obey (use them as boundary conditions)</div>
+<ul>
+<li>\(|\psi|^2dx\) is the probability of finding the particle in \(dx\), so \(\int|\psi|^2dx = 1\) (<b>normalisation</b>).</li>
+<li>\(\psi\) is single-valued and finite, and both \(\psi\) and \(d\psi/dx\) are <b>continuous</b>. Reason for the second: the TISE gives \(\psi'' = -\frac{2m}{\hbar^2}(E-V)\psi\), which is finite if \(V\) is finite, so \(\psi'\) cannot jump. The single exception is an infinite wall, where \(\psi'\) may jump (\(\psi\) still goes to zero).</li>
+<li><b>Curvature tells you the regime.</b> Where \(E > V\), \(\psi\) oscillates with \(k = \sqrt{2m(E-V)}/\hbar\). Where \(E &lt; V\) (classically forbidden) it grows or decays with \(\kappa = \sqrt{2m(V-E)}/\hbar\). Higher kinetic energy means a shorter wavelength.</li>
+</ul></div>
+
+<div class="box skeleton"><div class="bt">Derivation skeleton: "show the free-particle wave is consistent with the Schrödinger equation" (2017 Q2(b))</div>
+<ol>
+<li>Take the travelling wave \(\psi = Ae^{j(kx-\omega t)}\).</li>
+<li>Time derivative: \(\partial\psi/\partial t = -j\omega\psi\), so \(j\hbar\,\partial\psi/\partial t = \hbar\omega\psi = E\psi\) (using \(E = \hbar\omega\)): the operator \(j\hbar\partial/\partial t\) returns the <b>total energy</b>.</li>
+<li>Space derivative: \(\partial^2\psi/\partial x^2 = -k^2\psi\), so \(-\dfrac{\hbar^2}{2m}\dfrac{\partial^2\psi}{\partial x^2} = \dfrac{\hbar^2k^2}{2m}\psi = \dfrac{p^2}{2m}\psi\) (using \(p = \hbar k\)): the <b>kinetic energy</b>.</li>
+<li>With \(V=0\) the equation reads \(p^2/2m = E\), the classical kinetic energy. ✓ (With \(V\neq0\) it is \(T + V = E\).)</li>
+<li>If \(V\) does not depend on time, write \(\psi(x,t) = \Psi(x)e^{-j\omega t}\). The time factor cancels and leaves the TISE. This separation is the only assumption.</li>
+<li>2-D/3-D (2023 Q1(a)): \(\psi = Ae^{j(k_xx+k_yy)}\) gives \(E = \hbar^2(k_x^2+k_y^2)/2m = \hbar^2k^2/2m\): the free-electron parabola \(E\)–\(k\).</li>
+</ol></div>
+
+<h2>3 · Particle in an infinitely deep well</h2>
+<figure><img src="figs/01_inf_well.svg" style="width:88%">
+<figcaption>Infinite well of width \(L\). <b>Left:</b> \(\psi_n\) drawn on its energy level. The energies go as \(E_n = n^2E_1\), so the levels sit at \(1:4:9\) and the gaps are \(E_{n+1}-E_n = (2n+1)E_1\), i.e. \(3E_1, 5E_1, \dots\) (the <i>spacing</i> grows linearly with \(n\), the <i>energy</i> as \(n^2\)). \(\psi_n\) has \(n\) half-wavelengths and \(n-1\) interior nodes. <b>Right:</b> \(|\psi_n|^2\) against the flat classical probability \(1/L\) (dashed). For \(n=2\) the particle is never found at the centre, which no classical picture allows.</figcaption></figure>
+
+<div class="box skeleton"><div class="bt">Derivation skeleton (very frequently asked)</div>
+<ol>
+<li>Outside the well \(V=\infty\), so \(\psi = 0\) there (\(\psi=\infty\) is not normalisable). Inside, \(V=0\): \(-\dfrac{\hbar^2}{2m}\psi'' = E\psi\), general solution \(\psi = A\cos kx + B\sin kx\) with \(k = \sqrt{2mE}/\hbar\).</li>
+<li>Continuity of \(\psi\) at \(x=0\): \(\psi(0)=0\) gives \(A = 0\). At \(x=L\): \(B\sin kL = 0\), so \(kL = n\pi\), i.e. \(k = n\pi/L\) with \(n = 1,2,3,\dots\) (\(n=0\) gives \(\psi\equiv0\): no particle; negative \(n\) repeats the same states). Equivalently, an integer number of half-wavelengths fits: \(L = n\lambda/2\).</li>
+<li>Normalise: \(\int_0^LB^2\sin^2(n\pi x/L)dx = B^2L/2 = 1\), so \(B = \sqrt{2/L}\).</li>
+<li>Energy: \(E = \hbar^2k^2/2m\) with \(k = n\pi/L\).</li>
+</ol></div>
+<div class="fbox wide"><div class="f">\[\psi_n = \sqrt{\frac{2}{L}}\sin\frac{n\pi x}{L},\qquad E_n = \frac{n^2\pi^2\hbar^2}{2mL^2} = \frac{n^2h^2}{8mL^2}\]</div>
+<div class="fnote"><span class="tag mem">MEMORISE</span><span class="tag derive">DERIVE</span> \(n=1,2,3,\dots\). The lowest state (\(n=1\)) has non-zero <b>zero-point energy</b>. \(E_n\propto 1/L^2\): a narrower well gives higher levels; a lighter particle gives more widely spaced levels. For an electron, \(E_1 = 0.376\ \text{eV}/(L/\text{nm})^2\) (check: \(L = 1\) nm gives 376 meV; 2 nm gives 94 meV, 5 nm gives 15 meV as in 2017 Q2(c)(ii)).</div></div>
+<p><b>2-D / 3-D box.</b> The TISE separates and the energies add (the 2023 box used periodic boundary conditions instead, which gives plane waves; see 03):</p>
+<div class="fbox"><div class="f">\[E = \frac{\hbar^2\pi^2}{2m}\left(\frac{n_x^2}{L_x^2}+\frac{n_y^2}{L_y^2}+\frac{n_z^2}{L_z^2}\right)\]</div>
+<div class="fnote"><span class="tag derive">DERIVE</span> If two sides are equal, different \((n_x,n_y)\) can give the same energy (degeneracy). A thin layer is a "quantum well": its lowest level is set by the thinnest dimension.</div></div>
+
+<h2>4 · The uncertainty principle</h2>
+<div class="fbox"><div class="f">\[\Delta x\,\Delta p \ge \frac{\hbar}{2}\qquad\left(\text{and}\ \ \Delta E\,\Delta t \ge \frac{\hbar}{2}\right)\]</div>
+<div class="fnote"><span class="tag sheet">ON SHEET</span> \(\Delta x\Delta p\ge\hbar/2\). The \(\Delta E\Delta t\) form is <span class="tag mem">MEMORISE</span>: a short-lived state has a spread of energies. <b>Notation trap:</b> the lecture slides print \(\Delta x\Delta p\ge\hbar\); the sheet and every past-paper solution use \(\hbar/2\). Use \(\hbar/2\).</div></div>
+<p>A sharply defined wavelength needs a long wave, so you can't pin down both position and momentum.</p>
+
+<div class="box skeleton"><div class="bt">Method: minimum energy from the uncertainty principle</div>
+<ol>
+<li>Set \(\Delta x = L\), the size of the region the particle is confined to (2 nm in 2024, 1 nm in Examples 1).</li>
+<li>\(\Delta p \ge \hbar/2\Delta x = \hbar/2L\). The mean momentum of a bound particle is zero, so \(p\) is at least of order \(\Delta p\).</li>
+<li>\(E_{min} = \dfrac{(\Delta p)^2}{2m} = \dfrac{\hbar^2}{8mL^2}\). Convert to eV by dividing by \(e\).</li>
+<li><b>Compare with the exact ground state \(E_1 = \hbar^2\pi^2/2mL^2\):</b> the ratio is \(E_1/E_{min} = 4\pi^2 \approx 39.5\), so the estimate is about <b>40 times smaller</b>, not "a few". It has the right \(1/mL^2\) scaling and is a lower bound; it is entirely compatible with the exact result because the actual momentum is well above the minimum.</li>
+</ol>
+Numbers: \(L = 1\) nm gives 9.5 meV vs 376 meV (Examples 1 Q4); \(L = 2\) nm gives 2.38 meV vs 93.95 meV (2024 crib).</div>
+<div class="box intuition"><div class="bt">Intuition</div>
+Squeezing the particle into a smaller region forces it to have a larger momentum. That is why confined electrons can never sit still at the bottom of a well, and why the energy rises when the box shrinks. The same physics gives quantum-well and 2DEG levels (11) and atomic sizes (02). Classically the minimum energy would be zero and every position equally likely.</div>
+
+<h2>5 · Finite wells</h2>
+<figure><img src="figs/01_finite_well.svg" style="width:78%">
+<figcaption>Finite well computed numerically from the matching conditions (\(\hbar^2/2m=1\), \(L=1\), \(V_0=100\); four bound states, three shown). Each level (solid) lies <b>below</b> its infinite-well value (dotted) because the wave leaks into the walls and is effectively in a wider well. The tails decay as \(e^{-\kappa x}\) and are longer for higher levels (closer to \(V_0\)). State \(n\) has \(n-1\) nodes and alternates even / odd about the centre.</figcaption></figure>
+<div class="fbox wide"><div class="f">\[k = \frac{\sqrt{2mE}}{\hbar}\ \text{(inside)},\qquad \kappa = \frac{\sqrt{2m(V_0-E)}}{\hbar}\ \text{(wall)},\qquad \psi\propto e^{\pm jkx}\ \text{or}\ \sin/\cos kx,\quad e^{\pm\kappa x}\]</div>
+<div class="fnote"><span class="tag derive">DERIVE</span> These come straight from the TISE. The decay length \(1/\kappa\) is short for a tall wall or a heavy particle. In the TISE for a wall region write \(\psi'' = \kappa^2\psi\), whose solutions are \(e^{\pm\kappa x}\).</div></div>
+<div class="box skeleton"><div class="bt">Building the finite-well solution (2018 Q1(b))</div>
+<ol>
+<li>Wall region \(x&lt;0\): \(\psi = Ce^{+\kappa x}\) (the \(e^{-\kappa x}\) term would blow up at \(-\infty\), so its coefficient is zero). Wall region \(x>L\): \(\psi = De^{-\kappa x}\). Inside: \(\psi = A\cos kx + B\sin kx\) with \(k\) and \(\kappa\) as above, and \(E&lt;V_0\).</li>
+<li>Match \(\psi\) and \(\psi'\) at both walls: four conditions, unknowns \(A,B,C,D\) plus the allowed \(E\). Only discrete \(E\) satisfy all four. (2018 says "do not determine the constants unless they are zero": the answer is the two decaying exponentials above.)</li>
+<li>For a well symmetric about its centre the solutions are even or odd, and matching \(\psi'/\psi\) at the wall gives the <b>transcendental equations</b> \(\kappa = k\tan(kL/2)\) (even) and \(\kappa = -k\cot(kL/2)\) (odd), with \(k^2+\kappa^2 = 2mV_0/\hbar^2\). They are solved graphically or numerically (as in the figure), not in closed form.</li>
+<li><b>Number of bound states:</b> \(N = \lceil L\sqrt{2mV_0}/\pi\hbar\rceil\), so there are only finitely many and there is <b>always at least one</b>.</li>
+</ol></div>
+<p><b>Classical comparison</b> (asked in 2018 Q1(b)(i)): classically \(E&lt;V_0\) confines the particle strictly to \(0\le x\le L\); quantum mechanically there is a non-zero probability of finding it inside the wall (\(|\psi|^2\propto e^{-2\kappa x}\)), though it decays quickly.</p>
+<p><b>Two wells brought together</b> (2016 Q1(e), 2018 Q1(b)(iii)): when the separation \(d\gg L\) each well has its own identical levels. As \(d\) shrinks towards \(L\) the tails overlap, the wavefunctions combine into symmetric and antisymmetric states, and each level <b>splits</b> into two; for a periodic array of \(N\) wells it splits into \(N\) closely spaced levels that form a band. This is the origin of bands, developed in 02.</p>
+
+<h2>6 · Potential step: reflection and transmission</h2>
+<p>A step of height \(V_0\) at \(x=0\) (\(V=0\) for \(x&lt;0\)). A particle of energy \(E\) arrives from the left. Matching \(\psi\) and \(\psi'\) at \(x=0\) is all that is needed.</p>
+<figure><img src="figs/01_step_barrier.svg" style="width:82%">
+<figcaption>\(\operatorname{Re}\psi\) computed from the matching conditions (\(\hbar^2/2m=1\)). <b>(a)</b> \(E=2V_0\): wavelength lengthens on the right (\(k_2&lt;k_1\)); the incident and reflected waves interfere on the left, so the oscillation is not a pure sinusoid. <b>(b)</b> \(E=V_0/2\): the left side is a pure standing wave (full reflection), and \(\psi\) decays into the step with amplitude envelope \(e^{-\kappa x}\) (dashed); the penetration depth is \(1/\kappa\). <b>(c)</b> A barrier of width \(a\) (\(E=V_0/2\), \(\kappa a=1.5\)): the decaying wave arrives at the far side with finite amplitude and emerges as a smaller travelling wave of the original wavelength. Here \(T = 0.18\).</figcaption></figure>
+
+<div class="box skeleton"><div class="bt">Case \(E>V_0\) (2021 Q3(a)): B/A, C/A, R, T</div>
+<ol>
+<li>Left: \(\psi_1 = Ae^{jk_1x}+Be^{-jk_1x}\), \(k_1 = \sqrt{2mE}/\hbar\) (incident + reflected). Right: only a transmitted wave \(\psi_2 = Ce^{jk_2x}\), \(k_2 = \sqrt{2m(E-V_0)}/\hbar&lt;k_1\). (Substituting each into the TISE for its region gives the \(k\)'s: this is "show it is a valid solution".)</li>
+<li>Continuity of \(\psi\): \(A + B = C\). Continuity of \(\psi'\): \(k_1(A - B) = k_2C\).</li>
+<li>Eliminate \(C\): \(k_1(A-B) = k_2(A+B)\), so</li>
+</ol>
+\[\frac{B}{A} = \frac{k_1-k_2}{k_1+k_2},\qquad \frac{C}{A} = \frac{2k_1}{k_1+k_2}\]
+<ol start="4">
+<li><b>Probabilities, not amplitudes.</b> Reflection \(R = |B/A|^2 = \left(\dfrac{k_1-k_2}{k_1+k_2}\right)^2\). Transmission uses the probability <i>flux</i>, which is \(\propto k|\psi|^2\) (velocity \(\hbar k/m\) times density), so \(T = \dfrac{k_2}{k_1}\left|\dfrac{C}{A}\right|^2 = \dfrac{4k_1k_2}{(k_1+k_2)^2}\). Check: \(R + T = 1\). Writing \(T = |C/A|^2\) is wrong (a classic slip).</li>
+</ol></div>
+<div class="fbox"><div class="f">\[R = \left(\frac{k_1-k_2}{k_1+k_2}\right)^2,\qquad T = \frac{4k_1k_2}{(k_1+k_2)^2},\qquad R+T=1\]</div>
+<div class="fnote"><span class="tag derive">DERIVE</span><span class="tag mem">MEMORISE</span> Classically \(R=0\) for \(E>V_0\); quantum mechanically part of the wave is always reflected unless \(k_1 = k_2\). \(R\to0\) as \(V_0\to0\); \(R\to1\) as \(E\to V_0^+\).</div></div>
+<div class="box skeleton"><div class="bt">Case \(E&lt;V_0\) (2015 Q1, Examples 1 Q3): total reflection and penetration</div>
+<ol>
+<li>Left: \(\psi_1 = Ae^{jkx}+Be^{-jkx}\), \(k = \sqrt{2mE}/\hbar\). Right: \(\psi_2 = Ce^{-\kappa x}+De^{+\kappa x}\), \(\kappa = \sqrt{2m(V_0-E)}/\hbar\). <b>\(D = 0\)</b>, otherwise \(\psi\to\infty\) as \(x\to\infty\) and cannot be normalised (2015 Q1(a)).</li>
+<li>Match: \(A+B = C\) and \(jk(A-B) = -\kappa C\). Eliminating \(C\):</li>
+</ol>
+\[\frac{B}{A} = \frac{jk+\kappa}{jk-\kappa} = \frac{k-j\kappa}{k+j\kappa},\qquad \frac{C}{A} = \frac{2jk}{jk-\kappa} = \frac{2k}{k+j\kappa}\]
+<p style="margin:2px 0 0 0">(This is the \(E>V_0\) result with \(k_2\to j\kappa\).) <b>Why \(|B|=|A|\)</b> (2015 Q1(c)): numerator and denominator of \(B/A\) are complex conjugates up to a sign, so \(|B/A|=1\), i.e. \(R = 1\): <b>total reflection</b>, no transmitted flux (the real \(\psi_2\) carries no current), though the wave penetrates a distance \(\sim1/\kappa\) with a phase shift on reflection. The probability density in the step is \(|\psi|^2 = |C|^2e^{-2\kappa x}\), i.e. it falls to \(1/e\) at \(x = 1/2\kappa\) and to a fraction \(\eta\) at \(x = \ln(1/\eta)/2\kappa\).</p></div>
+<div class="fbox"><div class="f">\[|\psi|^2\propto e^{-2\kappa x},\qquad x_{1/e} = \frac{1}{2\kappa},\qquad x_{1/100} = \frac{\ln100}{2\kappa}\]</div>
+<div class="fnote"><span class="tag derive">DERIVE</span> The probability decays twice as fast as the amplitude. Examples 1 Q3 (\(E=6\) eV, \(V_0=10\) eV): \(\kappa = 1.02\times10^{10}\) m⁻¹, giving \(x = 0.225\) nm.</div></div>
+
+<h2>7 · Barrier of finite width: tunnelling</h2>
+<p>For a barrier of width \(a\) there are three regions: incident + reflected (\(x&lt;0\)), \(Ce^{-\kappa x}+De^{\kappa x}\) inside (both terms kept now), and a transmitted wave \(Fe^{jkx}\) only for \(x>a\). Matching \(\psi,\psi'\) at \(x=0\) and \(x=a\) gives four equations for \(B,C,D,F\) in terms of \(A\) (the lecture says to derive the result below as an exercise).</p>
+<div class="fbox wide"><div class="f">\[T = \frac{|F|^2}{|A|^2} = \left[1+\frac{(k^2+\kappa^2)^2}{4k^2\kappa^2}\sinh^2\kappa a\right]^{-1},\qquad T \approx 16\frac{E}{V_0}\left(1-\frac{E}{V_0}\right)e^{-2\kappa a}\quad(\kappa a\gg1)\]</div>
+<div class="fnote"><span class="tag mem">MEMORISE</span> the approximate form and its meaning; the exact \(\sinh^2\) form is <span class="tag derive">DERIVE</span>. Note \((k^2+\kappa^2)^2/4k^2\kappa^2 = V_0^2/4E(V_0-E)\). With \(\sinh\kappa a\to e^{\kappa a}/2\) the exact form reduces to the approximate one.</div></div>
+<div class="box intuition"><div class="bt">What to remember</div>
+Remember <b>the exponential</b>, not the prefactor: \(T\propto e^{-2\kappa a}\). Transmission is extremely sensitive to the width \(a\), the barrier height and the mass. A classical particle with \(E&lt;V_0\) would have \(T=0\); here \(T\neq0\) because the decaying wave still has non-zero amplitude at \(x=a\) and re-emerges as a travelling wave.
+<ul style="margin:4px 0 0 0">
+<li><b>Gate leakage</b> (2015 Q1(e), L4 Worked Example 4.A): a thin gate oxide is a potential barrier between metal and semiconductor. As MOSFETs are scaled, the oxide gets thinner and the tunnelling current grows <b>exponentially</b> with the decrease in \(a\). Mitigation: a <b>high-\(\kappa\)</b> (high-permittivity) dielectric gives the same gate capacitance with a physically thicker layer (10).</li>
+<li>A thin, heavily doped Schottky barrier gives a tunnelling ohmic contact (08).</li>
+<li>A barrier of width \(d\) with \(E>V_1\) (2021 Q3(b)): inside it the wave is oscillatory with \(k_2\); there is partial reflection at <i>both</i> interfaces (classically there would be none), and transmission is perfect (\(T=1\)) when \(k_2d = m\pi\), a Fabry–Perot resonance.</li>
+<li>A periodic array of barriers with \(E>V_1\) (2021 Q3(c)): the general wavefunction is a Bloch form \(u(x)e^{jkx}\) with \(u\) periodic. At \(k=\pi/L\) the waves reflected from successive barriers add in phase (Bragg), forming a standing wave: the particle does not propagate, which is the origin of the energy gaps of 03.</li>
+</ul></div>
+
+<div class="box example"><div class="bt">Worked example (2015 Q1: step with \(E&lt;V_0\); numbers recomputed)</div>
+An electron has \(E = 0.62\) eV and meets a step of height \(V_0 = 1\) eV at \(x=0\) (region I \(x&lt;0\), region II \(x\ge0\)).<br>
+<b>(a)</b> \(D=0\): otherwise \(De^{\kappa x}\to\infty\) as \(x\to\infty\) (not normalisable).<br>
+<b>(b)</b> Continuity: \(A+B = C\), \(jk(A-B) = -\kappa C\), so \(B = A\dfrac{jk+\kappa}{jk-\kappa}\) and \(C = A\dfrac{2jk}{jk-\kappa}\).<br>
+<b>(c)</b> \(|jk+\kappa| = |jk-\kappa|\), so \(|B| = |A|\): total reflection (\(R=1\)), as no flux can propagate into region II.<br>
+<b>(d)</b> \(\kappa = \sqrt{2m(V_0-E)}/\hbar = \sqrt{2\times9.109\times10^{-31}\times0.38\times1.602\times10^{-19}}/1.0546\times10^{-34} = 3.16\times10^{9}\) m⁻¹. \(|\psi|^2\propto e^{-2\kappa x}\) falls by \(e^{-1}\) when \(2\kappa x = 1\):
+\(x = 1/2\kappa = \mathbf{0.158\ nm}\) (about one atomic spacing; \(1/\kappa = 0.32\) nm would be the <i>amplitude</i> depth: the trap below).<br>
+<b>(e)</b> The gate oxide of a MOSFET is such a barrier (see above): scaling it down thins \(a\) and \(T\propto e^{-2\kappa a}\) grows exponentially; fix with a high-\(\kappa\) dielectric.</div>
+
+<h2>8 · "Here is a wavefunction: find the energy or constant"</h2>
+<p>Differentiate the given \(\psi\) (once or twice in \(x\); once in \(t\) for the TDSE) and substitute into the equation. Collect terms with the same \(x\)-dependence (for the TDSE also the same \(t\)-dependence). Each coefficient must match separately: terms that depend on \(x\) fix the constant in the exponent, the leftover constant terms fix \(E\). The same routine works for the hydrogen 1s state (02) and for unfamiliar potentials such as the harmonic oscillator \(V = \tfrac12 kx^2\) (2016 Q1). For a bound state whose wavefunction is given, "minimum kinetic energy" then uses \(\Delta x\) from the problem together with \(\Delta p \ge \hbar/2\Delta x\).</p>
+
+<div class="box assume"><div class="bt">Standard assumptions to state</div>
+Non-relativistic particle · potential independent of time, so \(\psi\) separates into space × time and the TISE applies · 1-D (or separable) geometry · infinite walls mean \(\psi = 0\) outside and at the walls · for a step, an incident wave from the left with no wave coming back from \(+\infty\) · for the tunnelling approximation, \(E&lt;V_0\) and a wide barrier (\(\kappa a\gg1\)) · in a crystal, use \(m^*\) in place of \(m\).</div>
+
+<div class="box traps"><div class="bt">Common traps</div>
+<ul>
+<li><b>\(|\psi|^2\) decays as \(e^{-2\kappa x}\), not \(e^{-\kappa x}\).</b> The \(1/e\) depth <i>of the probability</i> is \(1/2\kappa\) (2015 Q1(d), Examples 1 Q3); \(1/\kappa\) is the decay length of \(\psi\) itself. Read the question: "probability" means \(|\psi|^2\).</li>
+<li>\(h\) vs \(\hbar\): \(E_n = n^2h^2/8mL^2 = n^2\pi^2\hbar^2/2mL^2\). Mixing them up gives an error of \(4\pi^2\).</li>
+<li>\(E_n\propto n^2\); the level <i>spacing</i> is \((2n+1)E_1\). Draw levels at 1 : 4 : 9, not equally spaced.</li>
+<li>Uncertainty estimate vs exact: \(E_1/E_{min} = 4\pi^2\approx40\), not "a few times". And use \(\hbar/2\) (sheet), not \(\hbar\) (lecture slide).</li>
+<li>Reflection and transmission are <b>probabilities</b>: \(R = |B/A|^2\) but \(T = (k_2/k_1)|C/A|^2\), not \(|C/A|^2\). In 2021 the wavefunction is written \(A[e^{jk_1x}+Be^{-jk_1x}]\) and \(ACe^{jk_2x}\), so the paper's \(B\) and \(C\) are the \(B/A\) and \(C/A\) above.</li>
+<li>Energies come out in joules. Divide by \(e = 1.602\times10^{-19}\) to get eV.</li>
+<li>Infinite well: \(n\) starts at 1. The free-electron periodic box (03) is different: there \(k = 2\pi n/L\) and \(n\) can be 0 or negative.</li>
+<li>Normalise over the region where \(\psi\ne0\) only. In 3-D use the volume element (spherical: \(4\pi r^2dr\)).</li>
+<li>Sketch \(\psi\) with the right number of nodes and the right symmetry (alternately even and odd about the well centre). In a finite well, show the exponential tails and put the levels <b>below</b> the infinite-well values.</li>
+</ul></div>
+
+<div class="box lowprio"><div class="bt">Lower priority</div>
+History slides (blackbody, Compton, biographies) · the algebra that turns the four barrier equations into the \(\sinh^2\) form (the result is still worth knowing) · solving the finite-well transcendental equations for actual energies (sketch and describe them instead; in an exam they would be given or graphical) · the energy–time relation beyond a one-line statement.</div>
+
+<h2>Formula summary</h2>
+<table class="summary">
+<tr><th>Formula</th><th>Source</th><th>Use</th></tr>
+<tr><td>\(E = \hbar\omega\), \(p = h/\lambda = \hbar k\)</td><td><span class="tag sheet">ON SHEET</span></td><td>Wave ↔ particle conversion</td></tr>
+<tr><td>\(n\lambda = 2d\sin\theta\)</td><td><span class="tag sheet">ON SHEET</span></td><td>Electron or X-ray diffraction</td></tr>
+<tr><td>\(KE_{max} = hf-\Phi\)</td><td><span class="tag mem">MEMORISE</span></td><td>Photoelectric effect</td></tr>
+<tr><td>\(\lambda = h/\sqrt{2meV}\)</td><td><span class="tag mem">MEMORISE</span></td><td>Wavelength of an accelerated electron</td></tr>
+<tr><td>TDSE, TISE, Laplacians</td><td><span class="tag sheet">ON SHEET</span></td><td>Starting point of every problem</td></tr>
+<tr><td>\(\psi_n = \sqrt{2/L}\sin(n\pi x/L)\), \(E_n = n^2\pi^2\hbar^2/2mL^2\)</td><td><span class="tag mem">MEMORISE</span> <span class="tag derive">DERIVE</span></td><td>Infinite well</td></tr>
+<tr><td>\(E = (\hbar^2\pi^2/2m)\sum n_i^2/L_i^2\)</td><td><span class="tag derive">DERIVE</span></td><td>2-D or 3-D box, quantum well</td></tr>
+<tr><td>\(\Delta x\Delta p\ge\hbar/2\); \(E_{min} = \hbar^2/8mL^2\); \(E_1/E_{min} = 4\pi^2\)</td><td><span class="tag sheet">ON SHEET</span> (first)</td><td>Minimum momentum or energy estimate</td></tr>
+<tr><td>\(\Delta E\Delta t\ge\hbar/2\)</td><td><span class="tag mem">MEMORISE</span></td><td>Lifetime and linewidth</td></tr>
+<tr><td>\(k = \sqrt{2m(E-V)}/\hbar\), \(\kappa = \sqrt{2m(V-E)}/\hbar\)</td><td><span class="tag derive">DERIVE</span></td><td>Oscillating vs decaying regions</td></tr>
+<tr><td>\(B/A = (k_1-k_2)/(k_1+k_2)\), \(C/A = 2k_1/(k_1+k_2)\), \(R = |B/A|^2\), \(T = 4k_1k_2/(k_1+k_2)^2\)</td><td><span class="tag derive">DERIVE</span> <span class="tag mem">MEMORISE</span></td><td>Step, \(E>V_0\)</td></tr>
+<tr><td>\(E&lt;V_0\): \(B/A = (jk+\kappa)/(jk-\kappa)\), \(|B|=|A|\); \(|\psi|^2\propto e^{-2\kappa x}\)</td><td><span class="tag derive">DERIVE</span></td><td>Total reflection and penetration depth</td></tr>
+<tr><td>\(T\approx16(E/V_0)(1-E/V_0)e^{-2\kappa a}\)</td><td><span class="tag mem">MEMORISE</span></td><td>Tunnelling through a barrier</td></tr>
+</table>
+<p class="small muted"><span class="tag sheet">ON SHEET</span> printed on the 3B5 Sheet of Formulae and Constants (or one rearrangement of a formula printed there) · <span class="tag mem">MEMORISE</span> needed from memory · <span class="tag derive">DERIVE</span> the derivation itself is examined; know the steps.</p>

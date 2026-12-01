@@ -1,0 +1,219 @@
+<!-- footer: MOSFET -->
+<h1 class="note-title">10 · The MOSFET</h1>
+<p class="subtitle">Lecture 14 (MOSFET II), built on Lecture 13 · channel current, pinch-off, saturation, transfer characteristics, p-channel, \(g_m\), \(g_d\), \(f_T\), CMOS · plus the past-paper topics: subthreshold swing, scaling and high-k, flash memory</p>
+<div class="badges"><span>Exam frequency: 6 of 11 papers (2015–2026)</span><span>Lectures: L14 (uses L13)</span><span>Priority: High</span></div>
+
+<h2>The big picture</h2>
+<p>Take the MOS capacitor of 09 and add a heavily doped <b>source</b> and <b>drain</b> at the two ends of the gate. Below threshold the two \(\mathrm{n^+}\) regions are separated by p-type silicon (two back-to-back p-n junctions) and no useful current flows. Above threshold the inversion layer forms an n-type <b>channel</b> joining them. The gate sets how much charge sits in the channel, \(Q'_n=-C'_{ox}(V_{GS}-V_T)\), and the drain voltage pulls that charge along. The transistor is a <b>gate-controlled resistor</b> that <b>saturates</b> once the drain end of the channel runs out of charge. The oxide blocks any steady gate current, so the gate controls \(I_D\) purely through its field: a <i>field-effect</i> transistor.</p>
+
+<figure><img src="figs/10_xsec.svg" style="width:78%">
+<figcaption>n-channel enhancement MOSFET, source and body grounded, \(V_{GS}>V_T\) and \(V_{DS}>V_{GS}-V_T\) (saturation). The inversion layer is thickest at the source and thins towards the drain (computed from \(Q'_n(x)\propto\sqrt{1-x/L'}\)): the local gate-to-channel voltage \(V_{GS}-V(x)\) falls along the channel. It reaches zero at the <b>pinch-off point</b>, a short distance \(\Delta L\) (exaggerated here) before the drain; the gap is depleted and the field there sweeps electrons into the drain. \(I_D\) is the conventional current entering the drain terminal, i.e. flowing drain → source under the gate.</figcaption></figure>
+
+<div class="box examined"><div class="bt">How it's examined (most frequent first)</div>
+<ol>
+<li><b>Sub-threshold conduction and why it matters</b> for switching (2015, 2017, 2021, 2024): off-state leakage, the swing in mV/decade, the minimum voltage for N decades of on/off ratio (2024: 4 decades), and what a thinner oxide does (2017).</li>
+<li><b>Sketch output and/or transfer characteristics</b> and explain them with \(V_T\) and pinch-off (2015 p-channel; 2019 output characteristics and the inversion layer beyond pinch-off; 2021 transfer sketch with \(V_T\) marked; 2024 transfer characteristic of the most energy-efficient configuration; Examples 4 Q6).</li>
+<li><b>Derive \(I_{DS}\)</b> from \(Q_f=-C_{ox}[V_{GS}-V_T-V(x)]\) for a p-channel device (2021 Q4(b), worth 30%). Then use it: saturation current (Examples 4 Q6: 13.8 mA), \(g_m\), \(f_T\).</li>
+<li><b>Constant-field scaling</b>, gate-oxide tunnelling and the replacement of SiO₂ by high-k (2015, 2021); why silicon dominates (2021); channel conductivity at strong inversion (2021).</li>
+<li><b>Flash memory</b> from MOS operation (2015, 2019): sketch the modified gate stack.</li>
+<li><b>Identify NMOS / PMOS, substrate and well; threshold voltages</b> of a CMOS pair (2026 Q4).</li>
+</ol></div>
+
+<h2>1 · Structure, conventions and the four types</h2>
+<p>An <b>n-channel</b> MOSFET (NMOS) has a p-type substrate and \(\mathrm{n^+}\) source and drain; the carriers in the channel are electrons. A <b>p-channel</b> MOSFET (PMOS) has an n-type substrate and \(\mathrm{p^+}\) source and drain; the carriers are holes. Gate length \(L\) is source to drain; gate width \(W\) goes into the page (here \(W\) is <i>not</i> the depletion width, which is \(x_d\)). The source and substrate are tied together at 0 V; \(V_{GS}\) and \(V_{DS}\) are measured relative to the source. The coordinate \(x\) runs along the surface from the source (\(x=0\)) to the drain (\(x=L\)).</p>
+<ul>
+<li>\(V_{GS}<V_T\): no strong inversion, so no channel. The drain junction is reverse biased and carries only a tiny leakage current, plus the sub-threshold current (Section 9). Take \(I_D\approx 0\): the transistor is <b>off</b>.</li>
+<li>\(V_{GS}>V_T\): an inversion channel connects source and drain: <b>on</b>.</li>
+</ul>
+<table class="summary">
+<tr><th></th><th>n-ch enhancement</th><th>n-ch depletion</th><th>p-ch enhancement</th><th>p-ch depletion</th></tr>
+<tr><td>Substrate / S, D</td><td>p / n⁺</td><td>p / n⁺</td><td>n / p⁺</td><td>n / p⁺</td></tr>
+<tr><td>Threshold \(V_T\)</td><td>\(>0\)</td><td>\(<0\)</td><td>\(<0\)</td><td>\(>0\)</td></tr>
+<tr><td>Channel at \(V_{GS}=0\)</td><td>absent (normally off)</td><td>present (normally on)</td><td>absent (normally off)</td><td>present (normally on)</td></tr>
+<tr><td>Channel present for</td><td>\(V_{GS}>V_T\)</td><td>\(V_{GS}>V_T\)</td><td>\(V_{SG}>-V_T\)</td><td>\(V_{SG}>-V_T\)</td></tr>
+<tr><td>Drain voltage</td><td>\(V_{DS}>0\)</td><td>\(V_{DS}>0\)</td><td>\(V_{SD}>0\)</td><td>\(V_{SD}>0\)</td></tr>
+</table>
+<p>For the p-channel columns L14 writes \(V_{SG}=-V_{GS}\), \(V_{SD}=-V_{DS}\), so that the voltages are positive in normal use, and defines \(I_D\) as positive when conventional current flows source → drain and leaves the drain terminal. A depletion-mode channel at \(V_{GS}=0\) arises either because \(V_T\) from (13.17) has that sign, or because a thin layer of the source/drain type is implanted at the surface.</p>
+<div class="fbox wide"><div class="f">\[V_T^{(\text{p-sub})}=V_{FB}+2\phi_{fp}+\frac{eN_ax_{dT}}{C'_{ox}},\qquad V_T^{(\text{n-sub})}=V_{FB}-2\phi_{fn}-\frac{eN_dx_{dT}}{C'_{ox}},\qquad V_{FB}=\phi_{ms}-\frac{Q'_{ss}}{C'_{ox}}\]</div>
+<div class="fnote"><span class="tag mem">MEMORISE</span> From the MOS capacitor (09; L13 eq. 13.17). \(x_{dT}=\sqrt{2\varepsilon_s(2\phi_f)/eN}\) is the maximum depletion width, \(C'_{ox}=\varepsilon_{ox}\varepsilon_0/t_{ox}\). The sign of the result decides enhancement or depletion; this is all 2026 Q4 asks for the two transistors of a CMOS pair (crib: NMOS \(V_T\approx+1.7\) V, PMOS \(\approx-2.4\) V).</div></div>
+
+<figure><img src="figs/10_four_types.svg" style="width:88%">
+<figcaption>Saturation transfer characteristics of the four types, \(|I_D|\) against \(V_{GS}\) (square law, \(|V_T|=1\) in arbitrary units). Open circle: off at \(V_{GS}=0\) (enhancement); filled circle: conducting at \(V_{GS}=0\) (depletion). n-channel devices conduct above \(V_T\); p-channel devices conduct below it (\(V_{SG}>-V_T\)). L14 Figure 8.</figcaption></figure>
+<p>Enhancement-mode devices are off at \(V_{GS}=0\), so (apart from leakage) they dissipate no power in the off state: this is why they are used in digital circuits.</p>
+
+<h2>2 · The channel as a gate-controlled resistor</h2>
+<p>Take \(V_{GS}>V_T\) and \(V_{DS}\) so small that the potential along the channel is negligible against \(V_{GS}-V_T\). Then the inversion charge per unit area is the same everywhere: \(Q'_n=-C'_{ox}(V_{GS}-V_T)\) (L13 eq. 13.14, which holds because above threshold \(\Phi_s\) is pinned at \(2\phi_{fp}\) and all extra gate voltage appears across the oxide). The field along the channel is \(V_{DS}/L\), so electrons drift at \(v_d=\bar\mu_nV_{DS}/L\). The charge per unit length is \(W|Q'_n|\) and \(I_D=W|Q'_n|v_d\):</p>
+<div class="fbox wide"><div class="f">\[I_D=W|Q'_n|\bar\mu_n\frac{V_{DS}}{L}=\frac{W\bar\mu_nC'_{ox}}{L}\,(V_{GS}-V_T)\,V_{DS},\qquad V_{DS}\ll V_{GS}-V_T\]</div>
+<div class="fnote"><span class="tag mem">MEMORISE</span><span class="tag derive">DERIVE</span> (14.1) A resistor whose conductance \((W\bar\mu_nC'_{ox}/L)(V_{GS}-V_T)\) is set by the gate. Current \(\propto W/L\) and \(\propto C'_{ox}\): a thinner oxide gives more channel charge for the same \(V_{GS}\).</div></div>
+<p><b>Surface mobility.</b> \(\bar\mu_n\) (L14 puts a bar on it; some papers write \(\mu_{hFE}\), "field-effect mobility") is lower than the bulk mobility, typically by about 2, and falls further as the gate field rises: the gate field squeezes electrons against the Si/SiO₂ interface, where interface scattering adds to the mechanisms of 04/05. L14 takes \(\bar\mu_n\) constant. The channel's local conductivity is \(\sigma=en\bar\mu_n\) (<span class="tag sheet">ON SHEET</span>, \(\sigma=ne\mu\)); at the onset of strong inversion \(n_s=N_a\), so \(\sigma\approx eN_a\bar\mu\) (2021 Q4(e): \(N=10^{22}\) m⁻³, \(\mu=0.025\) m²V⁻¹s⁻¹ gives 40 S/m).</p>
+
+<h2>3 · The current–voltage characteristic</h2>
+<div class="box skeleton"><div class="bt">Derivation skeleton: \(I_D(V_{GS},V_{DS})\) from the gradual-channel approximation</div>
+<ol>
+<li><b>Assumptions:</b> long channel (field along the channel \(\ll\) field across the oxide, so the MOS-capacitor results hold at each \(x\)); drift current only, constant \(\bar\mu_n\); no current through the oxide or substrate, so \(I_D\) is the same at every \(x\); depletion charge constant at its source value \(-eN_ax_{dT}\).</li>
+<li><b>Channel potential \(V(x)\):</b> \(V(0)=0\) at the source, \(V(L)=V_{DS}\). The channel at \(x\) and the substrate form an n–p junction reverse biased by \(V(x)\), so strong inversion needs extra band bending: \(\Phi_s(x)=2\phi_{fp}+V(x)\) (L14 14.2, like \(V_{bi}\to V_{bi}+V_R\) in 06).</li>
+<li><b>Charge:</b> gate voltage divides as \(V_{GS}-V_{FB}=V_{ox}+\Phi_s\), with \(V_{ox}=-[Q'_n+Q'_d]/C'_{ox}\). Substituting and using (13.17):
+\[Q'_n(x)=-C'_{ox}\,[V_{GS}-V_T-V(x)]\qquad(14.3)\]
+This is (13.14) with the gate voltage measured from the <i>local</i> channel potential. The charge falls from \(C'_{ox}(V_{GS}-V_T)\) at the source to \(C'_{ox}(V_{GS}-V_T-V_{DS})\) at the drain.</li>
+<li><b>Current:</b> \(J_x=en\bar\mu_n\mathcal{E}_x\) with \(\mathcal{E}_x=-dV/dx\). Integrate over the layer depth (\(-e\!\int n\,dy=Q'_n\)) and multiply by \(W\). With \(I_D\) positive into the drain:
+\[I_D=-W\bar\mu_nQ'_n(x)\frac{dV}{dx}=W\bar\mu_nC'_{ox}[V_{GS}-V_T-V]\frac{dV}{dx}\qquad(14.4)\]</li>
+<li><b>Integrate</b> \(I_D\,dx\) from \(0\) to \(L\) (\(I_D\) is constant) and the right-hand side from \(V=0\) to \(V_{DS}\):
+\[I_DL=W\bar\mu_nC'_{ox}\int_0^{V_{DS}}[V_{GS}-V_T-V]\,dV=W\bar\mu_nC'_{ox}\Big[(V_{GS}-V_T)V_{DS}-\tfrac{V_{DS}^2}{2}\Big]\qquad(14.5)\]</li>
+</ol></div>
+<div class="fbox wide"><div class="f">\[I_D=\frac{W\bar\mu_nC'_{ox}}{L}\Big[(V_{GS}-V_T)V_{DS}-\frac{V_{DS}^2}{2}\Big],\qquad V_{GS}\ge V_T,\ \ 0\le V_{DS}\le V_{DS}(\text{sat})\]</div>
+<div class="fnote"><span class="tag mem">MEMORISE</span><span class="tag derive">DERIVE</span> (14.6) The non-saturation ("linear" / "triode") region. For small \(V_{DS}\) the quadratic term drops out and it reduces to (14.1). Write \(k=W\bar\mu_nC'_{ox}/L\) to save effort.</div></div>
+<p>As \(V_{DS}\) rises, the charge at the drain end falls, the channel resistance rises, and \(I_D\) increases less than proportionally. Integrating (14.4) only up to \(x\) gives the channel potential \(V(x)=(V_{GS}-V_T)-\sqrt{(V_{GS}-V_T)^2-2I_Dx/(kL)}\), which is how the channel shapes in the figures below were computed.</p>
+
+<h2>4 · Pinch-off and saturation</h2>
+<div class="fbox wide"><div class="f">\[V_{DS}(\text{sat})=V_{GS}-V_T,\qquad I_D(\text{sat})=\frac{W\bar\mu_nC'_{ox}}{2L}\,(V_{GS}-V_T)^2\]</div>
+<div class="fnote"><span class="tag mem">MEMORISE</span><span class="tag derive">DERIVE</span> (14.7), (14.8). Pinch-off: \(Q'_n(L)=-C'_{ox}(V_{GS}-V_T-V_{DS})=0\). The same \(V_{DS}\) maximises (14.6), since \(\partial I_D/\partial V_{DS}=k(V_{GS}-V_T-V_{DS})=0\). Substitute into (14.6) for \(I_D(\text{sat})\).</div></div>
+<figure><img src="figs/10_channel.svg" style="width:88%">
+<figcaption>Channel (top) and \(I_D\)–\(V_{DS}\) curve (bottom) as \(V_{DS}\) rises at fixed \(V_{GS}>V_T\); charge profile computed from (14.3) with \(V(x)\) above, thickness \(\propto Q'_n\). (a) Uniform channel, linear \(I_D\). (b) Channel thins towards the drain, slope falls. (c) Charge just reaches zero at the drain: pinch-off, \(I_D\) at its maximum. (d) Beyond: the pinch-off point retreats by \(\Delta L\) (exaggerated; drawn as the channel of length \(L-\Delta L\)), the extra \(V_{DS}-V_{DS}(\text{sat})\) falls across the depleted gap, and \(I_D\) stays at \(I_D(\text{sat})\). L14 Figure 4.</figcaption></figure>
+<p><b>Beyond pinch-off</b> (\(V_{DS}>V_{DS}(\text{sat})\)): (14.6) would give a falling current, which is unphysical, because (14.3) would make \(Q'_n\) positive near the drain. Instead: (i) the point where \(Q'_n=0\) moves a distance \(\Delta L\) towards the source, still at channel potential \(V_{DS}(\text{sat})\); (ii) the extra voltage \(V_{DS}-V_{DS}(\text{sat})\) is dropped across the depleted gap \(\Delta L\), so the channel proper still has \(V_{DS}(\text{sat})\) across it and carries the same \(I_D(\text{sat})\) (for \(\Delta L\ll L\)); (iii) electrons reaching the pinch-off point are swept to the drain by the field in the gap, exactly like minority carriers crossing a reverse-biased depletion region (07). So the current is independent of \(V_{DS}\): a gate-controlled current source.</p>
+<figure><img src="figs/10_output.svg" style="width:92%">
+<figcaption>Output characteristics \(I_D\) against \(V_{DS}\), computed from (14.6) and (14.8) with the Example 14.A device (\(k=1.038\) mA/V², \(V_T=0.54\) V); dots mark \(V_{DS}(\text{sat})\) and the dashed red parabola \(I_D=\tfrac{k}{2}V_{DS}^2\) through them is the locus \(V_{DS}=V_{GS}-V_T\) separating non-saturation from saturation. The grey dotted continuation (14.6) beyond its maximum for \(V_{GS}=2.5\) V is the unphysical prediction. Equal steps in \(V_{GS}\) give growing steps in \(I_D(\text{sat})\) (square law). (b) The p-channel enhancement device in L14's convention (\(I_D\), \(V_{SD}\), \(V_{SG}\) all positive; \(\bar\mu_p\) a factor 2–3 below \(\bar\mu_n\)). In the exam's \((V_{DS},I_{DS})\) convention (2015) the same curves lie in the third quadrant.</figcaption></figure>
+<ul>
+<li><b>Channel-length modulation</b> (real device): \(L-\Delta L\) shrinks as \(V_{DS}\) rises, so \(I_D\) creeps up in saturation, more for short channels. This gives a small non-zero \(g_d=1/r_{ds}\) in saturation. L14 neglects it, along with sub-threshold current, variation of depletion charge along the channel, and velocity saturation.</li>
+<li>The same equations describe the n-channel <b>depletion</b> device, with \(V_T<0\): the channel exists at \(V_{GS}=0\), and \(V_{GS}<V_T\) (negative) turns it off.</li>
+</ul>
+
+<h2>5 · Transfer characteristics and extracting \(V_T\) and \(\bar\mu\)</h2>
+<p>The transfer characteristic is \(I_D\) against \(V_{GS}\) at fixed \(V_{DS}\). It is a straight line in either of two plots, and both give \(V_T\) from the axis intercept and \(\bar\mu_n\) from the slope (if \(W\), \(L\), \(C'_{ox}\) are known).</p>
+<div class="fbox wide"><div class="f">\[I_D=\frac{W\bar\mu_nC'_{ox}V_{DS}}{L}\Big[V_{GS}-V_T-\frac{V_{DS}}{2}\Big]\]</div>
+<div class="fnote"><span class="tag derive">DERIVE</span> (14.6) rearranged; valid for \(V_{GS}-V_T\ge V_{DS}\). Slope \(kV_{DS}\); the line meets the axis at <b>\(V_T+V_{DS}/2\)</b>, not \(V_T\).</div></div>
+<div class="fbox wide"><div class="f">\[\sqrt{I_D(\text{sat})}=\Big[\frac{W\bar\mu_nC'_{ox}}{2L}\Big]^{1/2}(V_{GS}-V_T)\]</div>
+<div class="fnote"><span class="tag mem">MEMORISE</span> (14.9) Slope \(\sqrt{k/2}\); meets the axis exactly at \(V_T\) (enhancement \(V_T>0\), depletion \(V_T<0\)).</div></div>
+<figure><img src="figs/10_transfer.svg" style="width:88%">
+<figcaption>(a) Small \(V_{DS}=0.1\) V: \(I_D\) is linear in \(V_{GS}\); the extrapolated line (grey dashed) hits the axis at \(V_T+V_{DS}/2\). For \(V_T<V_{GS}<V_T+V_{DS}\) the device is in saturation and follows (14.8). (b) \(\sqrt{I_D(\text{sat})}\) is linear with intercept \(V_T\); the left line (depletion mode, \(V_T<0\)) conducts at \(V_{GS}=0\), the right (enhancement, \(V_T>0\)) does not; same \(W\), \(L\), \(C'_{ox}\), \(\bar\mu_n\). L14 Figure 6.</figcaption></figure>
+<p>Example 14.B check: \(W=15\ \mu\)m, \(L=2\ \mu\)m, \(C'_{ox}=6.9\times10^{-8}\) F/cm², \(V_{DS}=0.10\) V, \(I_D=35\ \mu\)A at 1.5 V and 75 µA at 2.5 V. Slope \(=4.0\times10^{-5}\) A/V gives \(\bar\mu_n=(\text{slope})L/(WC'_{ox}V_{DS})=773\) cm²/V·s; the line meets the axis at \(1.5-35/40=0.625\) V, so \(V_T=0.625-0.05=0.575\) V (not 0.625 V).</p>
+
+<h2>6 · The p-channel MOSFET: two equivalent ways to write \(I_D\)</h2>
+<p>All signs reverse. Using L14's positive quantities, with \(V_T<0\) for an enhancement p-channel device (channel for \(V_{SG}>-V_T\)):</p>
+<div class="fbox wide"><div class="f">\[I_D=\frac{W\bar\mu_pC'_{ox}}{L}\Big[(V_{SG}+V_T)V_{SD}-\frac{V_{SD}^2}{2}\Big],\quad V_{SD}(\text{sat})=V_{SG}+V_T,\quad I_D(\text{sat})=\frac{W\bar\mu_pC'_{ox}}{2L}(V_{SG}+V_T)^2\]</div>
+<div class="fnote"><span class="tag mem">MEMORISE</span> (14.10), (14.11) with the <b>hole</b> surface mobility \(\bar\mu_p\), 2 to 3 times smaller than \(\bar\mu_n\): a PMOS needs 2 to 3 times larger \(W/L\) for the same current.</div></div>
+<p>The 2021 paper (Q4(b)) writes the same thing in terms of \(V_{GS}\), \(V_{DS}\), \(V_T\) directly, all negative for a conducting p-channel device, and with \(I_{DS}\) the current flowing drain → source (negative):</p>
+<div class="fbox wide"><div class="f">\[I_{DS}=-\frac{C_{ox}\mu_{hFE}W}{L}\Big[(V_{GS}-V_T)V_{DS}-\frac{V_{DS}^2}{2}\Big]\]</div>
+<div class="fnote"><span class="tag derive">DERIVE</span> The exam gives \(Q_f=-C_{ox}[V_{GS}-V_T-V(x)]\) (positive for holes, since \(V_{GS}-V_T<0\)); you must integrate it. Same result in saturation: \(I_{DS}=-\frac{k_p}{2}(V_{GS}-V_T)^2\).</div></div>
+<div class="box skeleton"><div class="bt">Proof that the two forms are the same</div>
+<ol>
+<li>Convert: \(V_{SG}=-V_{GS}\), \(V_{SD}=-V_{DS}\); \(V_T\) is the same (negative) number in both; \(I_D=-I_{DS}\).</li>
+<li>Then \(V_{SG}+V_T=-V_{GS}+V_T=-(V_{GS}-V_T)\) and \((V_{SG}+V_T)V_{SD}=[-(V_{GS}-V_T)][-V_{DS}]=(V_{GS}-V_T)V_{DS}\); \(V_{SD}^2=V_{DS}^2\).</li>
+<li>So \(I_D=k_p[(V_{GS}-V_T)V_{DS}-V_{DS}^2/2]\) and \(I_{DS}=-I_D\) is the 2021 form. ✓ Pinch-off \(V_{SD}=V_{SG}+V_T\) becomes \(V_{DS}=V_{GS}-V_T\); saturation \((V_{SG}+V_T)^2=(V_{GS}-V_T)^2\).</li>
+<li><b>Derivation of the 2021 form:</b> holes drift along \(+x\) (source → drain) with \(V(x)\) falling from 0 to \(V_{DS}<0\): \(I_x=-W\mu_{hFE}Q_f\,dV/dx\ (>0)\), and \(I_{DS}=-I_x=W\mu_{hFE}Q_f\,dV/dx=-W\mu_{hFE}C_{ox}[V_{GS}-V_T-V]\,dV/dx\). Integrate over \(0\to L\), \(0\to V_{DS}\): \(I_{DS}L=-W\mu_{hFE}C_{ox}[(V_{GS}-V_T)V_{DS}-V_{DS}^2/2]\). ✓</li>
+</ol></div>
+
+<h2>7 · Small-signal parameters and the cut-off frequency</h2>
+<p>At an operating point \((V_{GS},V_{DS},I_D)\) with small a.c. signals added, differentiate the characteristics:</p>
+<div class="fbox wide"><div class="f">\[g_d=\frac{\partial I_D}{\partial V_{DS}}\Big|_{V_{GS}}=\frac{W\bar\mu_nC'_{ox}}{L}(V_{GS}-V_T-V_{DS})\]</div>
+<div class="fnote"><span class="tag mem">MEMORISE</span><span class="tag derive">DERIVE</span> (14.12) Channel conductance, non-saturation. \(\to k(V_{GS}-V_T)\) at small \(V_{DS}\) (the channel conductance of 14.1); \(=0\) at \(V_{DS}(\text{sat})\) and in ideal saturation. Real: small \(g_d=1/r_{ds}\) from channel-length modulation.</div></div>
+<div class="fbox wide"><div class="f">\[g_m=\frac{\partial I_D}{\partial V_{GS}}\Big|_{V_{DS}}=\begin{cases}kV_{DS}&\text{non-sat.}\\ k\,(V_{GS}-V_T)&\text{saturation}\end{cases}\]</div>
+<div class="fnote"><span class="tag mem">MEMORISE</span><span class="tag derive">DERIVE</span> (14.13), (14.14), \(k=W\bar\mu_nC'_{ox}/L\). The two agree at \(V_{DS}(\text{sat})\). In saturation \(g_m\) is independent of \(V_{DS}\), linear in \(V_{GS}-V_T\); equivalently \(g_m=2I_D(\text{sat})/(V_{GS}-V_T)=\sqrt{2kI_D}\). Higher mobility, thinner oxide, larger \(W/L\) all raise it.</div></div>
+<p>Small-signal circuit (L14 Fig. 9): at low frequency the gate is open circuit and the drain current is a source \(g_mv_{gs}\) in parallel with \(r_{ds}=1/g_d\); at high frequency add \(C_{gs}\) (gate–source) and \(C_{gd}\) (gate–drain).</p>
+<div class="fbox wide"><div class="f">\[f_T\approx\frac{g_m}{2\pi C_G}=\frac{\bar\mu_n\,(V_{GS}-V_T)}{2\pi L^2},\qquad C_G\approx C'_{ox}WL\]</div>
+<div class="fnote"><span class="tag mem">MEMORISE</span><span class="tag derive">DERIVE</span> (14.15) \(f_T\) is where the current gain \(|I_d/I_i|\) falls to 1. Gate current charging the gate capacitance: \(|I_i|\approx2\pi fC_Gv_{gs}\) (neglecting the current through \(C_{gd}\)); output current \(|I_d|=g_mv_{gs}\) with the drain a.c.-shorted to the source. Set the ratio to 1 and use \(g_m\) from (14.14).</div></div>
+<ul>
+<li>\(1/(2\pi f_T)\approx L^2/[\bar\mu_n(V_{GS}-V_T)]\) is the time for an electron to drift length \(L\) in a field \((V_{GS}-V_T)/L\): <b>the cut-off frequency is set by the transit time</b>. With constant mobility \(f_T\propto 1/L^2\), so a shorter channel is faster.</li>
+<li>(14.15) is an estimate: a better model of saturation has \(C_{gs}\approx\frac23C'_{ox}WL\) (the charge thins towards the drain), changing the numerical factor.</li>
+<li>In short channels the field along the channel is high, drift velocity saturates (\(\approx10^7\) cm/s \(=10^5\) m/s in Si, 04/L9), and \(I_D\) and \(f_T\) fall below the long-channel prediction; then \(f_T\propto1/L\) and \(I_D\propto(V_{GS}-V_T)\) rather than its square.</li>
+</ul>
+
+<div class="box example"><div class="bt">Worked example (Examples 4 Q6: p-channel MOSFET current; recomputed)</div>
+MOS capacitor on n-type Si, \(N_d=10^{16}\) cm⁻³, \(t_{ox}=50\) nm (\(\varepsilon_{ox}=3.9\)), Al gate, \(n_i=1.5\times10^{10}\) cm⁻³, \(\varepsilon_{Si}=11.7\). The MOSFET has \(\mu=1300\) cm²/V·s, \(W=600\ \mu\)m, \(L=5\ \mu\)m, \(V_{SG}=3\) V (i.e. \(V_{GS}=-3\) V), \(V_{SD}=3\) V. Estimate \(V_T\) and the maximum current.<br>
+<b>1.</b> \(C'_{ox}=3.9\times8.854\times10^{-12}/50\times10^{-9}=6.91\times10^{-4}\) F/m² (\(6.9\times10^{-8}\) F/cm²).<br>
+<b>2.</b> \(\phi_{fn}=\tfrac{k_BT}{e}\ln\tfrac{N_d}{n_i}=0.0259\ln(6.67\times10^{5})=0.347\) V, so \(2\phi_{fn}=0.695\) V; \(x_{dT}=\sqrt{2\varepsilon_s(2\phi_{fn})/eN_d}=300\) nm.<br>
+<b>3.</b> Ideal capacitor (no \(\phi_{ms}\) or oxide charge given): \(V_T=-\big[2\phi_{fn}+eN_dx_{dT}/C'_{ox}\big]=-(0.695+0.696)=-1.39\approx-1.4\) V (n-substrate, so enhancement p-channel).<br>
+<b>4.</b> \(V_{GS}-V_T=-3+1.4=-1.6\) V; \(|V_{DS}|=3>1.6\) V, so the device is in <b>saturation</b>.<br>
+<b>5.</b> \(k=\dfrac{W}{L}\mu C'_{ox}=120\times0.13\ \text{m}^2/\text{Vs}\times6.91\times10^{-4}=1.077\times10^{-2}\) A/V², so \(I_D(\text{sat})=\tfrac{k}{2}(1.6)^2=\mathbf{13.8\ mA}\) (the examples sheet gives \(\approx-13.8\) mA, negative in the \(I_{DS}\) convention). Using the unrounded \(V_T=-1.39\) V gives 14.0 mA.<br>
+<b>Assumptions to state:</b> ideal MOS (\(\phi_{ms}=0\), \(Q'_{ss}=0\)); square law; the quoted mobility (a bulk electron value) is used as the channel mobility, although a real p-channel device would have a lower hole surface mobility, so this is an upper estimate; no channel-length modulation.</div>
+
+<h2>8 · The CMOS inverter</h2>
+<p>L14 introduces <b>CMOS</b>: an enhancement n-channel and p-channel transistor in series between the supply \(V_{DD}\) and ground, gates joined as the input, drains joined as the output. Low input: NMOS off, PMOS on, output high. High input: NMOS on, PMOS off, output low. In either state one transistor is off, so apart from leakage <b>no steady current flows</b> from supply to ground; power is drawn only while switching (charging or discharging the output capacitance, \(\sim CV_{DD}^2f\), plus a brief interval when both conduct). This is why CMOS is the most energy-efficient configuration (2024: "most energy efficient MOSFET").</p>
+<div class="cols">
+<figure style="flex:1"><img src="figs/10_cmos.svg" style="width:100%">
+<figcaption>Voltage transfer curve of an ideal CMOS inverter, computed by equating the square-law currents of matched NMOS and PMOS (\(V_{Tn}=-V_{Tp}=0.25V_{DD}\), \(k_n=k_p\)). Dashed: supply current, non-zero only in the narrow switching region where both devices conduct. The switching point is at \(V_{DD}/2\) for matched devices.</figcaption></figure>
+<div style="flex:1"><p style="margin-top:0"><b>Reading the CMOS figure of 2026 Q4.</b> A transistor with \(\mathrm{n^+}\) source/drain sitting directly in the p-type substrate is an NMOS; one with \(\mathrm{p^+}\) source/drain must sit in an <b>n-well</b> (so the well is n-type) and is a PMOS. Then use the table of Section 1: \(V_{FB}=\phi_{ms}\), \(V_T\) from the formulas there. NMOS \(V_T>0\), PMOS \(V_T<0\) is the check.</p>
+<p><b>Trap:</b> the 2026 question prints \(e\phi_m=4.1\) eV for Al but its crib uses 4.2 eV, shifting \(V_{FB}\) and \(V_T\) by 0.1 V. State the value you use.</p></div>
+</div>
+
+<h2>9 · Sub-threshold conduction and the 60 mV/decade limit <span class="small muted">(past papers 2015, 2017, 2021, 2024; not in L14, which neglects it)</span></h2>
+<p>For \(V_{GS}<V_T\) the current is small but not zero. The surface is in weak inversion, where the electron density is exponential in the surface potential (L13, eq. 13.3: \(n_s=n_ie^{e(\Phi_s-\phi_{fp})/k_BT}\), a factor 10 for every 60 mV of \(\Phi_s\)). Electrons cross the gate-lowered barrier from the source by <b>diffusion</b> (as in injection over a forward-biased junction barrier) and \(I_D\propto n_s\), so \(I_D\propto e^{e\Phi_s/k_BT}\), exponential in \(V_{GS}\).</p>
+<div class="box skeleton"><div class="bt">Derivation of the swing</div>
+<ol>
+<li>Below threshold the gate charge is balanced by depletion charge, so \(V_{GS}=V_{ox}+\Phi_s\) with \(dV_{ox}=-dQ'_d/C'_{ox}\) and \(dQ'_d/d\Phi_s=C'_d=\varepsilon_s/x_d\): a capacitor divider, \(d\Phi_s/dV_{GS}=C'_{ox}/(C'_{ox}+C'_d)=1/(1+C'_d/C'_{ox})\).</li>
+<li>\(\ln I_D=e\Phi_s/k_BT+\text{const}\), so \(d\ln I_D/dV_{GS}=\dfrac{e}{k_BT}\dfrac{1}{1+C'_d/C'_{ox}}\).</li>
+<li>The <b>swing</b> is the gate voltage needed per decade of current:</li>
+</ol></div>
+<div class="fbox wide"><div class="f">\[S=\frac{dV_{GS}}{d(\log_{10}I_D)}=\ln10\,\frac{k_BT}{e}\Big(1+\frac{C'_d}{C'_{ox}}\Big)\ \ge\ \ln10\,\frac{k_BT}{e}\approx 60\ \text{mV/decade}\]</div>
+<div class="fnote"><span class="tag mem">MEMORISE</span><span class="tag derive">DERIVE</span> \(59.5\) mV/dec at 300 K (59.1 at 298 K), reached for \(C'_d/C'_{ox}\to0\) (perfect gate control). Real devices: 80–100 mV/dec. To change \(I_D\) by \(N\) decades you need a gate swing \(\ge N\times59.5\) mV: <b>4 decades \(\Rightarrow\ \ge 0.24\) V</b> (2024).</div></div>
+<figure><img src="figs/10_subthreshold.svg" style="width:62%">
+<figcaption>\(\log I_D\) against \(V_{GS}\). Above \(V_T\) the square law (curved on this axis); below \(V_T\) a straight line whose inverse slope is the swing \(S\) (here \(1+C'_d/C'_{ox}=1.4\), \(S=83\) mV/dec). The red dashed curve is the ideal limit (59.5 mV/dec). The join near \(V_T\) is a smooth interpolation, not a derived result.</figcaption></figure>
+<ul>
+<li><b>Why it matters:</b> sub-threshold current is leakage in the "off" state (static power), and the swing sets how much gate voltage separates "off" from "on": every decade of on/off ratio costs at least 60 mV. This is the floor on supply voltage, and it stops \(V_T\) and \(V_{DD}\) scaling freely: off-current \(\sim10^{-V_T/S}\).</li>
+<li><b>Thinner oxide:</b> \(C'_{ox}\) up, \(C'_d/C'_{ox}\) down, so \(S\) falls towards 60 mV/dec: a better (steeper) switch. A higher substrate doping makes \(x_d\) smaller and \(C'_d\) larger, so \(S\) worse.</li>
+</ul>
+<div class="box traps"><div class="bt">Trap: "swing" versus "slope" (2017)</div>
+The <b>swing</b> \(S\) is in mV/decade and <b>smaller is better</b>. The <b>slope</b> of \(\log I_D\) against \(V_{GS}\) is \(1/S\) in decades/V, and <b>larger is better</b>. 2017 asks what happens to the "subthreshold slope" when \(t_{ox}\) decreases. In the usual sense (it means \(S\)) it <b>decreases</b>; read literally as the steepness of the plot, it <b>increases</b>. Say both: "the swing decreases, i.e. the characteristic becomes steeper".</div>
+
+<h2>10 · Scaling, gate leakage and high-k dielectrics <span class="small muted">(past papers 2015, 2021; not in L14)</span></h2>
+<p><b>Constant-field scaling.</b> Divide every dimension (\(L\), \(W\), \(t_{ox}\), junction depths) and every voltage (\(V_{DD}\), \(V_T\)) by \(\alpha>1\), and multiply the doping by \(\alpha\). The internal fields \(V/L\) are unchanged, and \(x_d\propto\sqrt{V/N}\) scales as \(1/\alpha\). Using \(C'_{ox}\propto1/t_{ox}\):</p>
+<ul>
+<li>\(I_D\propto(W/L)C'_{ox}V^2\to I_D/\alpha\); gate capacitance \(C_G=C'_{ox}WL\to C_G/\alpha\); gate delay \(\sim C_GV/I_D\to\) delay\(/\alpha\) (consistent with \(f_T\propto V_{ov}/L^2\to\alpha f_T\)).</li>
+<li>Packing density \(\to\alpha^2\); power per device \(I_DV\to1/\alpha^2\), so <b>power per unit area is constant</b>.</li>
+<li>Catch: the swing does not scale (\(\propto k_BT/e\)), so \(V_T\) and \(V_{DD}\) cannot keep falling without the off-current blowing up (Section 9).</li>
+</ul>
+<p><b>Why SiO₂ had to go.</b> \(t_{ox}\) must shrink with \(L\) to keep gate control, down to 1–2 nm. Then electrons tunnel through the oxide: transmission \(T\sim\exp(-2t_{ox}\sqrt{2m^*\Phi_B}/\hbar)\) (see 01), exponential in \(t_{ox}\). The gate leakage wastes power and defeats the "no gate current" ideal. The fix is a <b>high-k dielectric</b> (HfO₂-based, \(\varepsilon_r\approx20\)–25), which gives the same \(C'_{ox}\) from a physically thicker layer, so tunnelling is negligible:</p>
+<div class="fbox wide"><div class="f">\[\text{EOT}=t_{\text{high-}k}\times\frac{3.9}{\varepsilon_r}\]</div>
+<div class="fnote"><span class="tag mem">MEMORISE</span> The equivalent oxide thickness: the SiO₂ thickness giving the same \(C'_{ox}\). E.g. 5 nm of HfO₂ (\(\varepsilon_r\approx22\)) has EOT \(\approx0.9\) nm.</div></div>
+<p><b>Properties a replacement dielectric needs:</b> high \(\varepsilon_r\); a wide band gap with large band offsets (\(\gtrsim1\) eV) to the Si bands, so that tunnelling and thermionic emission are blocked (high-k materials tend to have smaller gaps, the trade-off); thermodynamic stability on Si (no reaction or interfacial SiO₂ growth); a clean interface with few traps and little fixed charge (otherwise \(V_T\) shifts by \(-Q'_{ss}/C'_{ox}\) and mobility drops); compatibility with processing temperatures.</p>
+<p><b>Why silicon dominates:</b> its native oxide SiO₂ is an excellent insulator with a clean, low-defect interface; silicon is abundant and grows as large, pure single crystals; its 1.12 eV gap is a good compromise between leakage and operating voltage.</p>
+
+<h2>11 · Flash memory: a floating-gate MOSFET <span class="small muted">(past papers 2015, 2019; not in L14)</span></h2>
+<p>An extra, electrically isolated <b>floating gate</b> (polysilicon or a charge-trap layer) is buried in the oxide between the control gate and the channel: stack from top to bottom is control gate / blocking oxide / floating gate / thin <b>tunnel oxide</b> / channel. <b>Program:</b> inject electrons onto the floating gate (hot-electron injection or Fowler–Nordheim tunnelling through the tunnel oxide at high field). <b>Erase:</b> a reverse high field tunnels them out. <b>Store:</b> the surrounding oxide is a near-perfect insulator, so the charge stays for years: <b>non-volatile</b>. <b>Read:</b> apply a gate voltage between the two possible \(V_T\) values; the transistor conducts (1) or not (0).</p>
+<div class="box skeleton"><div class="bt">Derivation: threshold shift from stored charge</div>
+<ol>
+<li>Capacitor divider (channel at 0 V): floating-gate potential \(V_{FG}=(C_{CG}V_{CG}+Q_{FG})/C_T\), with \(C_{CG}\) the control-gate to floating-gate capacitance, \(C_T\) the total capacitance of the floating gate, \(Q_{FG}\) its stored charge.</li>
+<li>The channel inverts when \(V_{FG}=V_{T0}\) (the threshold of the cell without charge, referred to \(V_{FG}\)).</li>
+<li>Solving for \(V_{CG}\): \(V_T=\dfrac{C_TV_{T0}}{C_{CG}}-\dfrac{Q_{FG}}{C_{CG}}\), so with the charge:</li>
+</ol></div>
+<div class="fbox wide"><div class="f">\[\Delta V_T=-\frac{Q_{FG}}{C_{CG}}\]</div>
+<div class="fnote"><span class="tag derive">DERIVE</span> Stored electrons (\(Q_{FG}<0\)) <b>raise</b> \(V_T\): the same physics as \(\Delta V_T=-Q'_{ss}/C'_{ox}\) in 09, now with a deliberately placed, mobile charge.</div></div>
+<figure><img src="figs/10_flash.svg" style="width:52%">
+<figcaption>Transfer curves of an n-channel flash cell on a log scale: erased (green) and programmed (red). The curve slides right by \(\Delta V_T\); a read voltage between the two thresholds distinguishes "conducts" from "does not".</figcaption></figure>
+
+<div class="box assume"><div class="bt">Standard assumptions to state</div>
+Long channel (gradual-channel approximation: field along the channel \(\ll\) field across the oxide, so the MOS-capacitor results hold at each \(x\) with the local \(V(x)\)) · current by drift only, constant surface mobility, no velocity saturation · no current through the oxide or into the substrate, so \(I_D\) is the same at every \(x\) · depletion charge under the channel constant and equal to its source value \(-eN_ax_{dT}\) · source and substrate grounded · neglected: sub-threshold current, channel-length modulation · ideal oxide unless told \(Q'_{ss}\) or \(\phi_{ms}\) · "on" current taken in saturation · room temperature for the 60 mV/dec figure.</div>
+
+<div class="box traps"><div class="bt">Common traps</div>
+<ul>
+<li><b>No MOSFET formula is on the datasheet.</b> \(I_D\), \(V_{DS}(\text{sat})\), \(g_m\), \(g_d\), \(f_T\), the swing: all from memory or derived.</li>
+<li><b>p-channel signs:</b> use \(V_{SG}\), \(V_{SD}\) (positive) with \(V_T<0\) for enhancement, <i>or</i> the \(-(V_{GS}-V_T)\) form of 2021; they are the same (Section 6). Use the <b>hole</b> surface mobility; sketch \(I_D\) against \(V_{SD}\) with both positive, or in the third quadrant if the question uses \(V_{DS}\), \(I_{DS}\).</li>
+<li>Notation: L14 writes \(\bar\mu_n\) and \(C'_{ox}\); 2021 writes \(\mu_{hFE}\) and \(C_{ox}\) (both per unit area); \(Q_f\) for the free carrier charge.</li>
+<li>The small-\(V_{DS}\) transfer line meets the axis at \(V_T+V_{DS}/2\); subtract \(V_{DS}/2\) to get \(V_T\). Only the \(\sqrt{I_{D,sat}}\) line meets it at \(V_T\).</li>
+<li>Saturation begins at \(V_{DS}=V_{GS}-V_T\), not at \(V_T\) or \(V_{GS}\). Check \(V_{DS}\) against \(V_{GS}-V_T\) before choosing the formula.</li>
+<li>\(W\) is the gate width, not the depletion width. \(C'_{ox}\) is per unit area: \(C_G=C'_{ox}WL\).</li>
+<li>The pinch-off point is where the channel <i>charge</i> vanishes, not where current stops: the current continues, carried across the depleted gap.</li>
+<li>Swing uses \(\ln10\,k_BT/e\), not \(k_BT/e\). Thinner oxide makes the swing <i>smaller</i> (better); see the swing/slope trap.</li>
+<li>Use the channel (field-effect) mobility if given, not the bulk value.</li>
+</ul></div>
+
+<div class="box lowprio"><div class="bt">Lower priority</div>
+Not in L14 and not seen in past papers: the body effect (source ≠ body: \(V_T\) shifts with \(V_{SB}\); L14 always ties them) · short-channel effects by name (DIBL, \(V_T\) roll-off) · the detailed mobility-degradation models (know only that \(\bar\mu\) falls as the gate field rises) · the exact sub-threshold current prefactor · circuit-level CMOS design (switching delay, noise margins).</div>
+
+<h2>Formula summary</h2>
+<table class="summary">
+<tr><th>Formula</th><th>Source</th><th>Use</th></tr>
+<tr><td>\(Q'_n(x)=-C'_{ox}[V_{GS}-V_T-V(x)]\)</td><td><span class="tag mem">MEMORISE</span></td><td>Channel charge (14.3); start of the \(I_D\) derivation</td></tr>
+<tr><td>\(I_D=(W\bar\mu_nC'_{ox}/L)(V_{GS}-V_T)V_{DS}\)</td><td><span class="tag mem">MEMORISE</span><span class="tag derive">DERIVE</span></td><td>Small \(V_{DS}\): resistor (14.1)</td></tr>
+<tr><td>\(I_D=(W\bar\mu_nC'_{ox}/L)[(V_{GS}-V_T)V_{DS}-V_{DS}^2/2]\)</td><td><span class="tag mem">MEMORISE</span><span class="tag derive">DERIVE</span></td><td>Non-saturation (14.6)</td></tr>
+<tr><td>\(V_{DS}(\text{sat})=V_{GS}-V_T\); \(I_D(\text{sat})=(W\bar\mu_nC'_{ox}/2L)(V_{GS}-V_T)^2\)</td><td><span class="tag mem">MEMORISE</span><span class="tag derive">DERIVE</span></td><td>Pinch-off and saturation (14.7, 14.8)</td></tr>
+<tr><td>p-ch: \(I_D=(W\bar\mu_pC'_{ox}/L)[(V_{SG}+V_T)V_{SD}-V_{SD}^2/2]\); \(I_{DS}=-k[(V_{GS}-V_T)V_{DS}-V_{DS}^2/2]\)</td><td><span class="tag mem">MEMORISE</span><span class="tag derive">DERIVE</span></td><td>p-channel, L14 and 2021 forms (equivalent)</td></tr>
+<tr><td>\(g_d=k(V_{GS}-V_T-V_{DS})\); \(g_m=kV_{DS}\) (non-sat.), \(k(V_{GS}-V_T)\) (sat.)</td><td><span class="tag mem">MEMORISE</span><span class="tag derive">DERIVE</span></td><td>Small-signal parameters (14.12–14.14)</td></tr>
+<tr><td>Intercepts: \(V_T+V_{DS}/2\) (small \(V_{DS}\)); \(V_T\) (\(\sqrt{I_{D,sat}}\))</td><td><span class="tag mem">MEMORISE</span></td><td>Extract \(V_T\), \(\bar\mu\) from data (14.9)</td></tr>
+<tr><td>\(f_T\approx g_m/2\pi C_G=\bar\mu_n(V_{GS}-V_T)/2\pi L^2\)</td><td><span class="tag mem">MEMORISE</span><span class="tag derive">DERIVE</span></td><td>Cut-off frequency, transit time (14.15)</td></tr>
+<tr><td>\(\sigma=en\bar\mu\) (\(\approx eN_a\bar\mu\) at strong inversion)</td><td><span class="tag sheet">ON SHEET</span></td><td>Channel conductivity</td></tr>
+<tr><td>\(S=\ln10\,(k_BT/e)(1+C'_d/C'_{ox})\ge60\) mV/dec</td><td><span class="tag mem">MEMORISE</span><span class="tag derive">DERIVE</span></td><td>Sub-threshold swing; \(N\) decades \(\Rightarrow N\cdot S\)</td></tr>
+<tr><td>\(\text{EOT}=t_{\text{high-}k}\cdot3.9/\varepsilon_r\)</td><td><span class="tag mem">MEMORISE</span></td><td>High-k equivalent oxide thickness</td></tr>
+<tr><td>\(\Delta V_T=-Q_{FG}/C_{CG}\)</td><td><span class="tag derive">DERIVE</span></td><td>Flash-cell threshold shift</td></tr>
+<tr><td>\(V_T=V_{FB}\pm[2\phi_f+eNx_{dT}/C'_{ox}]\), \(V_{FB}=\phi_{ms}-Q'_{ss}/C'_{ox}\)</td><td><span class="tag mem">MEMORISE</span></td><td>Inputs from 09 (+ for p-substrate, − for n)</td></tr>
+</table>
+<p class="small muted"><span class="tag sheet">ON SHEET</span> printed on the 3B5 Sheet of Formulae and Constants (or one rearrangement of a formula printed there) · <span class="tag mem">MEMORISE</span> needed from memory · <span class="tag derive">DERIVE</span> the derivation itself is examined; know the steps.</p>

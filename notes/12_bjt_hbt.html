@@ -1,0 +1,190 @@
+<!-- footer: BJT & HBT -->
+<h1 class="note-title">12 · Bipolar transistors: BJT and HBT</h1>
+<p class="subtitle">Lecture 16 · injection, base transport, current gain, modes of operation, Early effect, speed, heterojunction bipolar transistor, pnpn</p>
+<div class="badges"><span>Exam frequency: 4 of 11 papers (2015, 2018, 2022, 2023)</span><span>Lectures: L16 (with L10, L11)</span><span>Priority: High</span></div>
+
+<h2>The big picture</h2>
+<p>A reverse-biased p-n junction carries a current set by the <b>supply of minority carriers</b> near it, not by the reverse voltage (11). Light can supply them. The transistor supplies them <i>electrically</i>: a forward-biased n⁺p junction injects electrons into a p region; if that p region is much narrower than the electron diffusion length and is also the p side of a reverse-biased junction, nearly every injected electron diffuses across and is collected. This is the <b>npn bipolar junction transistor</b>:</p>
+<ul>
+<li><b>emitter</b> (n⁺): injects electrons;</li>
+<li><b>base</b> (p, narrow): common to both junctions, electrons are minority carriers here;</li>
+<li><b>collector</b> (n): collects electrons.</li>
+</ul>
+<p>It is "bipolar" because electrons and holes both take part. A small <b>base current</b> (the holes needed for recombination in the base and for injection into the emitter) controls a large <b>collector current</b>: current gain \(\beta=I_C/I_B\sim100\). This note uses the <b>Lecture 16 notation</b> for the npn transistor (\(n_B\), \(D_B\), \(L_B\), \(\tau_B\), \(W_B\), \(L_E\), \(I_{En}\), \(I_{Ep}\), \(V_{BE}\), \(V_{CB}\)); \(x\) runs from the emitter to the collector and the neutral base is \(0&lt;x&lt;W_B\). The pnp transistor is the same with electrons and holes swapped (Section 7).</p>
+
+<div class="box examined"><div class="bt">How it's examined (most frequent first)</div>
+<ol>
+<li><b>Define and explain</b> base transport factor and emitter injection efficiency; the principle of amplification (2015, 2018, 2023).</li>
+<li><b>Base transport:</b> diffusion length \(L=\sqrt{D\tau}\) (with \(D=\mu k_BT/e\), 2018 b(i)), the transit time across the base and \(\beta\approx\tau_B/\tau_t\) (2015, 2023 c(i,ii)).</li>
+<li><b>Excess minority density in the base:</b> \(\Delta p_n(0)=p_{n0}(e^{eV/k_BT}-1)\) at the emitter edge (2018 b(ii), 2023 c(iii)); "starting from the continuity equation show \(\Delta p_n(x)=\Delta p_n(0)\sinh[(W_b-x)/L]/\sinh(W_b/L)\)" (2018 c, 35%); sketch \(\Delta p(x)\) for given \(W_b/L\) and for both junctions forward biased (2023 c(iv)); how the three currents follow from the <b>gradient</b> of \(\Delta p(x)\) (2018 e).</li>
+<li><b>Band diagrams:</b> BJT in active mode, and the <b>HBT</b> in active mode with the argument for better emitter injection (2018 f, 2022 a(iii): npn with N-AlGaAs emitter on p-GaAs, GaAs collector).</li>
+<li>What limits the upper frequency and how to improve it (2023 c(v)); a pnpn (Shockley diode) forward-off band diagram (2015 c).</li>
+</ol></div>
+
+<h2>1 · From the p-n junction to the transistor: bands and notation</h2>
+<figure><img src="figs/12_npn_bands.svg" style="width:94%">
+<figcaption>Conduction and valence bands of the npn transistor (schematic, depletion regions drawn to the \(N_{d,E}\gg N_{a,B}&gt;N_{d,C}\) rule). (a) Equilibrium: one flat \(E_F\); barriers \(eV_{bi,E}\) (larger) and \(eV_{bi,C}\) (smaller, lighter collector doping). (b) Active mode: \(E_F\) of the base is <b>below</b> that of the emitter by \(eV_{BE}\), so the emitter barrier is <b>lowered</b> to \(e(V_{bi,E}-V_{BE})\); \(E_F\) of the collector is <b>below</b> that of the base by \(eV_{CB}\), so the collector barrier is <b>raised</b> to \(e(V_{bi,C}+V_{CB})\) (a bigger downhill step for an electron). Each depletion region extends mainly into the lighter side: the emitter's into the base, the collector's into the collector.</figcaption></figure>
+<ul>
+<li><b>Voltages:</b> \(V_{BE}\) = base relative to emitter, \(V_{CB}\) = collector relative to base, \(V_{CE}=V_{CB}+V_{BE}\). In the active mode both are positive (emitter junction forward, collector junction reverse).</li>
+<li><b>Built-in voltages</b> (Lecture 10): \(V_{bi,E}&gt;V_{bi,C}\) because the emitter is doped more heavily than the collector (0.81 V and 0.58 V in Example 16.A).</li>
+<li><b>Doping order</b> \(N_{d,E}\gg N_{a,B}&gt;N_{d,C}\): heavy emitter for injection efficiency; lighter base for gain; lighter collector so the collector depletion region lies mostly in the collector (little loss of base width, high breakdown voltage). Emitter and collector therefore <b>cannot be interchanged</b>.</li>
+<li><b>Minority quantities</b> carry the region's letter: holes in the emitter \(p_{0,E}=n_i^2/N_{d,E}\), \(D_E\), \(L_E\); electrons in the base \(n_{0,B}=n_i^2/N_{a,B}\), \(n_B(x)\), \(D_B\), \(\tau_B\), \(L_B=\sqrt{D_B\tau_B}\).</li>
+<li><b>Currents</b> (active mode directions): \(I_C\) into the collector, \(I_B\) into the base, \(I_E\) out of the emitter.</li>
+</ul>
+<div class="fbox"><div class="f">\[I_E=I_B+I_C\]</div>
+<div class="fnote"><span class="tag mem">MEMORISE</span> (16.1) Kirchhoff. All currents positive in the active mode.</div></div>
+
+<h2>2 · Active mode: three steps and four current components</h2>
+<p><b>Step 1, injection:</b> electrons cross the lowered emitter barrier; the electron density at the base edge rises by \(e^{eV_{BE}/k_BT}\) (11.3). <b>Step 2, diffusion:</b> in the neutral base the field is small, so the injected electrons diffuse; because \(W_B\ll L_B\) few recombine. <b>Step 3, collection:</b> every electron reaching the collector depletion region is swept into the collector by its field, <b>whatever the value of \(V_{CB}\)</b>.</p>
+<div class="fbox wide"><div class="f">\[I_E=I_{En}+I_{Ep},\qquad I_C=I_{Cn},\qquad I_B=I_{Ep}+I_{Br}=I_{Ep}+(I_{En}-I_{Cn})\]</div>
+<div class="fnote"><span class="tag mem">MEMORISE</span> (16.2) \(I_{En}\): electrons injected from emitter into base (\(x=0\)). \(I_{Cn}\): electrons arriving at the collector (\(x=W_B\)). \(I_{Br}=I_{En}-I_{Cn}\): recombination in the base, supplied by holes through the base contact. \(I_{Ep}\): holes injected from base into emitter. The reverse saturation current of the collector junction is neglected.</div></div>
+<figure><img src="figs/12_profiles.svg" style="width:80%">
+<figcaption>Minority-carrier densities across the npn transistor in the active mode (linear scale; depletion regions shaded). Emitter: injected holes decay over \(L_E\). Base: the electron density falls almost linearly from \(n_B(0)=n_{0,B}e^{eV_{BE}/k_BT}\) to about zero at \(x=W_B\) (reverse-biased collector edge). Collector: the hole density is below its equilibrium value \(p_{0,C}\) near the reverse-biased junction.</figcaption></figure>
+
+<h2>3 · Current gains</h2>
+<div class="cols">
+<div class="fbox"><div class="f">\[\gamma=\frac{I_{En}}{I_{En}+I_{Ep}}\]</div>
+<div class="fnote"><span class="tag mem">MEMORISE</span> (16.3) Emitter injection efficiency: fraction of the emitter current carried by electrons into the base.</div></div>
+<div class="fbox"><div class="f">\[\alpha_T=\frac{I_{Cn}}{I_{En}}\]</div>
+<div class="fnote"><span class="tag mem">MEMORISE</span> (16.4) Base transport factor: fraction of injected electrons that reach the collector.</div></div>
+</div>
+<div class="fbox wide"><div class="f">\[\alpha=\frac{I_C}{I_E}=\gamma\,\alpha_T,\qquad I_B=(1-\alpha)I_E,\qquad \beta=\frac{I_C}{I_B}=\frac{\alpha}{1-\alpha}\]</div>
+<div class="fnote"><span class="tag mem">MEMORISE</span> (16.5, 16.6) \(\alpha\) = common-base current gain (<1); \(\beta\) = common-emitter current gain. \(\gamma,\alpha_T\to1\) gives large \(\beta\): \(\alpha=0.99\Rightarrow\beta=99\).</div></div>
+
+<h2>4 · The electrons in the base</h2>
+<p>Assumptions: steady state, no generation in the base; <b>low-level injection</b> \(n_B\ll N_{a,B}\); the field in the neutral base is negligible, so the electron current is pure diffusion.</p>
+<div class="box skeleton"><div class="bt">Derivation: \(n_B(x)\), \(I_C\), \(I_{Br}\), \(\alpha_T\), \(\tau_t\)</div>
+<ol>
+<li><b>Diffusion equation</b> for the excess \(\Delta n_B=n_B-n_{0,B}\) (continuity, steady state, no drift, no generation): \(\dfrac{d^2\Delta n_B}{dx^2}=\dfrac{\Delta n_B}{L_B^2}\), \(L_B^2=D_B\tau_B\) (16.7).</li>
+<li><b>Boundary conditions</b> from the law of the junction (11.3), at the edge of each depletion region (emitter bias \(V_{BE}\); collector bias \(-V_{CB}\)):
+\[n_B(0)=n_{0,B}\,e^{eV_{BE}/k_BT},\qquad n_B(W_B)=n_{0,B}\,e^{-eV_{CB}/k_BT}\approx0\qquad(16.8)\]</li>
+<li><b>Narrow base</b> \(W_B\ll L_B\): neglect the right-hand side of the equation. Then \(d^2n_B/dx^2=0\): a straight line
+\[n_B(x)\approx n_B(0)\Big(1-\frac{x}{W_B}\Big)\qquad(16.9)\]</li>
+<li><b>Electron current</b> (diffusion, \(I=eAD_B\,dn_B/dx\) magnitude): the gradient is \(-n_B(0)/W_B\) everywhere, so
+\[I_{En}\approx I_{Cn}=\frac{eAD_Bn_B(0)}{W_B}=\frac{eAD_Bn_i^2}{N_{a,B}W_B}e^{eV_{BE}/k_BT}\qquad(16.10)\]
+This is the diode electron term (11.10) with \(L\) replaced by \(W_B\): larger by \(L_B/W_B\). Independent of \(V_{CB}\) here; exponential in \(V_{BE}\) (a factor 10 per 60 mV).</li>
+<li><b>Stored charge</b> of excess electrons (triangle area, for \(n_B(0)\gg n_{0,B}\)): \(Q_B=eA\int_0^{W_B}\Delta n_B\,dx\approx\tfrac12eAW_Bn_B(0)\) (16.11). An equal number of excess holes enters through the base contact, so the base stays neutral.</li>
+<li><b>Recombination current</b> (each excess electron recombines at rate \(1/\tau_B\)):
+\[I_{Br}=\frac{Q_B}{\tau_B}\approx\frac{eAW_Bn_B(0)}{2\tau_B}\qquad(16.12)\]</li>
+<li><b>Transport factor:</b> divide (16.12) by (16.10), \(\alpha_T=1-I_{Br}/I_{En}\):
+\[\alpha_T\approx1-\frac{W_B^2}{2D_B\tau_B}=1-\frac{W_B^2}{2L_B^2}\qquad(16.13)\]</li>
+<li><b>Transit time</b> = charge in the base ÷ current through it:
+\[\tau_t=\frac{Q_B}{I_{Cn}}\approx\frac{W_B^2}{2D_B}\qquad(16.14)\]
+so \(\alpha_T\approx1-\tau_t/\tau_B\): the fraction lost is transit time over lifetime.</li>
+</ol></div>
+<div class="fbox"><div class="f">\[\tau_t=\frac{W_B^2}{2D_B}\]</div>
+<div class="fnote"><span class="tag derive">DERIVE</span> (16.14) <b>Trap:</b> the 2023 crib used \(\tau=W^2/D\) (3 ns, \(\beta=3333\)); the lecture's \(W_B^2/2D_B\) follows from the linear profile (mean time ½ of the naive estimate). State which you use. \(D_B=\mu k_BT/e\) (Einstein, on sheet).</div></div>
+
+<div class="box skeleton"><div class="bt">Derivation: base of any width (the examined "starting from the continuity equation")</div>
+<ol>
+<li>Continuity for the excess minority carriers in the base, steady state, no drift: \(D\dfrac{d^2\Delta n}{dx^2}-\dfrac{\Delta n}{\tau}=0\) (the datasheet's continuity equation with \(\partial/\partial t=0\), no field term), i.e. \(\Delta n''=\Delta n/L^2\).</li>
+<li>General solution \(\Delta n=C_1e^{-x/L}+C_2e^{x/L}\), or equivalently \(A\sinh\frac{W_B-x}{L}+B\sinh\frac{x}{L}\).</li>
+<li>Boundary conditions: \(\Delta n(0)=\Delta n_B(0)\); \(\Delta n(W_B)=0\) (collector junction reverse biased, \(n_B(W_B)\approx0\), \(n_{0,B}\) neglected). Hence \(B=0\):
+\[\Delta n_B(x)=\Delta n_B(0)\,\frac{\sinh[(W_B-x)/L_B]}{\sinh(W_B/L_B)}\qquad(16.20)\]</li>
+<li>Collector electron current from the slope at \(x=W_B\): \(\alpha_T=\dfrac{I_{Cn}}{I_{En}}=\dfrac{1}{\cosh(W_B/L_B)}\approx1-\dfrac{W_B^2}{2L_B^2}\). For \(W_B\ll L_B\) \(\sinh u\approx u\) recovers the straight line (16.9). For \(W_B=L_B\), \(\alpha_T=0.65\).</li>
+<li>For a <b>pnp</b> (2018, 2023) the same with \(\Delta p_n\), \(L_h\), \(\tau_h\); the emitter-edge value is \(\Delta p_n(0)=p_{n0}(e^{eV_{EB}/k_BT}-1)\), \(p_{n0}=n_i^2/N_d\). The currents follow from the <b>gradients</b>: at \(x=0\) gives \(I_{En}\), at \(x=W_B\) gives \(I_{Cn}\), and the difference is the base recombination current.</li>
+</ol></div>
+
+<h2>5 · Emitter injection efficiency and the current gain</h2>
+<p>The emitter is long compared with \(L_E\) (assumption). The hole current injected from the base into the n⁺ emitter is the hole term of the diode equation (11.7):</p>
+<div class="fbox"><div class="f">\[I_{Ep}=\frac{eAD_Ep_{0,E}}{L_E}e^{eV_{BE}/k_BT}=\frac{eAD_En_i^2}{N_{d,E}L_E}e^{eV_{BE}/k_BT}\]</div>
+<div class="fnote"><span class="tag derive">DERIVE</span> (16.15) Same \(e^{eV_{BE}/k_BT}\) as \(I_{En}\), so the ratio is independent of bias. It is part of the base current.</div></div>
+<div class="fbox wide"><div class="f">\[\frac{I_{Ep}}{I_{En}}=\frac{D_E}{D_B}\,\frac{N_{a,B}}{N_{d,E}}\,\frac{W_B}{L_E},\qquad \gamma=\left[1+\frac{D_EN_{a,B}W_B}{D_BN_{d,E}L_E}\right]^{-1}\]</div>
+<div class="fnote"><span class="tag derive">DERIVE</span><span class="tag mem">MEMORISE</span> (16.16) Divide (16.15) by (16.10). <b>Long emitter</b> (\(L_E\)), not \(W_E\). Good \(\gamma\): heavy emitter, light base, narrow base.</div></div>
+<div class="fbox wide"><div class="f">\[\frac{1}{\beta}=\frac{I_B}{I_C}\approx\underbrace{\frac{D_EN_{a,B}W_B}{D_BN_{d,E}L_E}}_{\text{injection into emitter, }\approx1-\gamma}+\underbrace{\frac{W_B^2}{2L_B^2}}_{\text{recombination in base, }1-\alpha_T}\]</div>
+<div class="fnote"><span class="tag derive">DERIVE</span><span class="tag mem">MEMORISE</span> (16.17) From \(I_B=I_{Ep}+I_{Br}\) with \(I_{Cn}\approx I_{En}\) in each small term. Both terms shrink as \(W_B\) falls. When \(\gamma\approx1\): \(\beta\approx2L_B^2/W_B^2=\tau_B/\tau_t\) (the formula behind "estimate \(\beta\) from the time characteristics", 2015 and 2023).</div></div>
+<p><b>Control by the base current.</b> \(I_{Ep}\), \(I_{Br}\) and \(I_C\) are all proportional to \(e^{eV_{BE}/k_BT}\). If the circuit fixes \(I_B\), \(V_{BE}\) adjusts until \(I_{Ep}+I_{Br}=I_B\), and then \(I_C=\beta I_B\) with \(\beta\) independent of current in this model.</p>
+
+<div class="box example"><div class="bt">Worked example (Lecture 16 Example 16.A, recomputed)</div>
+Si npn, 300 K: \(N_{d,E}=10^{18}\), \(N_{a,B}=10^{16}\), \(N_{d,C}=10^{14}\) cm⁻³, \(A=10^{-4}\) cm², \(W_B=1.0\) µm at \(V_{CB}=5\) V. Base: \(D_B=25\) cm²/s, \(\tau_B=4.0\times10^{-8}\) s. Emitter: \(D_E=4.0\) cm²/s, \(\tau_E=1.6\times10^{-9}\) s. \(n_i=1.5\times10^{10}\) cm⁻³, \(k_BT/e=0.0259\) V. (The doping exponents are decoded from the garbled lecture text; they reproduce every quoted result, e.g. \(V_{bi,E}=0.81\) V, \(V_{bi,C}=0.58\) V, \(n_B(0)/N_{a,B}=2.6\%\).)<br>
+<b>Diffusion lengths:</b> \(L_B=\sqrt{25\times4.0\times10^{-8}}=10^{-3}\) cm \(=10\) µm; \(L_E=\sqrt{4.0\times1.6\times10^{-9}}=0.80\) µm. So \(W_B/L_B=0.10\).<br>
+<b>Injection:</b> \(I_{Ep}/I_{En}=\dfrac{4.0}{25}\cdot\dfrac{10^{16}}{10^{18}}\cdot\dfrac{1.0}{0.80}=2.0\times10^{-3}\), \(\gamma=0.9980\).<br>
+<b>Transport:</b> \(1-\alpha_T=W_B^2/2L_B^2=0.10^2/2=5.0\times10^{-3}\), \(\alpha_T=0.9950\) (exact \(1/\cosh0.1=0.99502\)).<br>
+<b>Gain:</b> \(1/\beta\approx2.0\times10^{-3}+5.0\times10^{-3}=7.0\times10^{-3}\), \(\beta\approx143\), \(\alpha=\beta/(1+\beta)=0.993\) (check: \(\gamma\alpha_T=0.9930\)). Recombination in the base is 5/7 of \(I_B\), injection into the emitter 2/7.<br>
+<b>Currents at \(V_{BE}=0.60\) V:</b> \(n_{0,B}=n_i^2/N_{a,B}=2.25\times10^{20}/10^{16}=2.25\times10^4\) cm⁻³, \(n_B(0)=2.25\times10^4\,e^{0.60/0.0259}=2.25\times10^4\times1.15\times10^{10}=2.59\times10^{14}\) cm⁻³, which is 2.6% of \(N_{a,B}\): low-level injection holds. \(I_C=eAD_Bn_B(0)/W_B=1.602\times10^{-19}\times10^{-4}\times25\times2.59\times10^{14}/10^{-4}=1.04\) mA; \(I_B=I_C/\beta=7.3\ \mu\)A (\(I_{Ep}=2.1\ \mu\)A, \(I_{Br}=5.2\ \mu\)A); \(I_E=1.044\) mA.<br>
+<b>Transit time:</b> \(\tau_t=W_B^2/2D_B=(10^{-4})^2/50=0.20\) ns; \(\tau_B/\tau_t=200\), so 1 electron in 200 recombines (consistent with \(1-\alpha_T=5\times10^{-3}\)).</div>
+
+<h2>6 · Modes of operation and the output characteristics</h2>
+<figure><img src="figs/12_modes.svg" style="width:96%">
+<figcaption>The four modes of the npn transistor: band diagrams (F = forward-biased junction, R = reverse-biased) and the electron density \(n_B(x)\) in the base. A forward-biased junction raises \(n_B\) at its edge of the base above \(n_{0,B}\); a reverse-biased junction pulls it to about zero. Active: emitter F, collector R, linear profile falling to zero. Saturation: both F, profile high at both ends. Cut-off: both R, profile near zero. Inverse active: roles exchanged.</figcaption></figure>
+<table class="summary">
+<tr><th>Mode</th><th>Emitter junction</th><th>Collector junction</th><th>Behaviour</th></tr>
+<tr><td>Active</td><td>forward</td><td>reverse</td><td>\(I_C=\beta I_B\); amplifier</td></tr>
+<tr><td>Saturation</td><td>forward</td><td>forward</td><td>\(I_C&lt;\beta I_B\), \(V_{CE}\) small: closed switch</td></tr>
+<tr><td>Cut-off</td><td>reverse</td><td>reverse</td><td>only leakage: open switch</td></tr>
+<tr><td>Inverse active</td><td>reverse</td><td>forward</td><td>collector injects, emitter collects; low gain (light collector doping)</td></tr>
+</table>
+<figure><img src="figs/12_ce_chars.svg" style="width:70%">
+<figcaption>Common-emitter output characteristics \(I_C\) against \(V_{CE}\) for several base currents (Example 16.A transistor, Ebers–Moll plus Early effect). Active region: \(I_C\approx\beta I_B\), nearly flat with a small upward slope. Saturation: for \(V_{CE}&lt;V_{BE}\) both junctions are forward biased, the collector junction's own forward (hole) current opposes \(I_C\), and \(I_C\) falls steeply (only below about 0.3 V). Cut-off: \(I_B=0\).</figcaption></figure>
+<p>In the common-emitter circuit the base current is the input and the collector current the output, \(V_{CE}=V_{CB}+V_{BE}\). The collector junction is reverse biased while \(V_{CE}&gt;V_{BE}\) (0.6–0.7 V for silicon). The BJT's "saturation" means the <b>on state of a switch</b> (both junctions forward, \(V_{CE}\) small); this is <i>not</i> the FET's "saturation" (current independent of \(V_{DS}\)), which corresponds to the BJT's <b>active</b> mode.</p>
+<h3>Early effect (base-width modulation)</h3>
+<figure><img src="figs/12_early.svg" style="width:82%">
+<figcaption>(a) A larger \(V_{CB}\) widens the collector depletion region, which eats into the base (lightly shaded strip): \(W_B\) decreases. (b) The straight parts of the output characteristics extended backwards meet the voltage axis at \(V_{CE}=-V_A\).</figcaption></figure>
+<p>A larger \(V_{CB}\) widens the collector depletion region (\(W\propto(V_{bi}+V_R)^{1/2}\), 06) and reduces \(W_B\). At fixed \(V_{BE}\), \(n_B(0)\) is unchanged but the profile gets steeper, so \(I_C\propto1/W_B\) rises (16.10); at fixed \(I_B\) it rises further because \(\beta\) increases as \(W_B\) falls.</p>
+<div class="fbox"><div class="f">\[I_C\approx\beta_0I_B\left(1+\frac{V_{CE}}{V_A}\right)\]</div>
+<div class="fnote"><span class="tag mem">MEMORISE</span> (16.18) \(\beta_0\): gain extrapolated to \(V_{CE}=0\); \(V_A\): Early voltage (≈80 V for Example 16.A, where \(V_{CB}\): 5 to 10 V reduces \(W_B\) by 3% and raises \(\beta\) from 143 to 151). To first order \(V_A\approx W_B/|dW_B/dV_{CB}|\): a <b>lightly doped collector</b> and a <b>wide, heavily doped base</b> give a large \(V_A\) (small output conductance). If the collector depletion region reaches across the whole base (\(W_B\to0\)): <b>punch-through</b>; this, or avalanche breakdown (11), limits \(V_{CE}\).</div></div>
+
+<h2>7 · The pnp transistor and BJT vs FET</h2>
+<p>In the pnp the emitter is p⁺, base n, collector p. Holes are injected, diffuse across the n base and are collected; a hole loses energy moving <i>up</i> the band diagram, so the base bands are the <b>lowest</b>, opposite to the npn. All equations hold with electrons and holes exchanged (\(N_{d,B}\) for \(N_{a,B}\), \(N_{a,E}\) for \(N_{d,E}\), \(D_h,L_h,\tau_h\) in the base), all voltages (\(V_{EB}\), \(V_{BC}\)) and currents reversed. Most silicon BJTs are npn: \(D_n\) is 2–3 times \(D_p\), so the same \(W_B\) gives a shorter \(\tau_t\).</p>
+<ul>
+<li><b>Carriers and control:</b> BJT: both carrier types, the current is injected minority carriers, input is a forward-biased junction drawing \(I_B=I_C/\beta\); exponential control \(I_C\propto e^{eV_{BE}/k_BT}\). FETs: one carrier type in a channel, input draws almost no current, power-law control \((V_{GS}-V_T)^2\).</li>
+<li><b>Transport:</b> BJT diffusion across the base then drift across the collector depletion region; FET drift along the channel.</li>
+<li><b>Speed:</b> set by the base width (\(\tau_t=W_B^2/2D_B\)) in the BJT; by the lithographic channel length in the FET.</li>
+</ul>
+
+<h2>8 · Speed</h2>
+<p>The base transit time \(\tau_t=W_B^2/2D_B\propto W_B^2\) sets the main limit on the upper frequency (together with the charging of the junction capacitances and the base resistance). To improve it: (i) a <b>thinner base</b> (quadratic gain in \(\tau_t\)), which needs a doped base to avoid high base resistance and punch-through; (ii) a <b>graded base</b>, doping falling from emitter to collector, whose built-in field (05) adds <b>drift</b> to the diffusion; (iii) a faster minority carrier (npn rather than pnp; higher-mobility material such as GaAs or SiGe base); (iv) the <b>HBT</b> (next section), which allows a thinner, heavier-doped base.</p>
+
+<h2>9 · The heterojunction bipolar transistor (HBT)</h2>
+<p>Equation (16.17) puts <b>conflicting requirements</b> on the base: a high \(\beta\) wants a base doped much more lightly than the emitter, but a lightly doped, narrow base has a high resistance and is prone to punch-through. The HBT removes the conflict with a <b>wide-gap emitter</b>, \(E_{gE}=E_{gB}+\Delta E_g\), so the emitter junction is a heterojunction (11).</p>
+<figure><img src="figs/12_hbt_bands.svg" style="width:94%">
+<figcaption>npn HBT in active mode: N-AlGaAs emitter, p⁺-GaAs base, n-GaAs collector. At the emitter–base heterojunction \(E_C\) has a step/spike \(\Delta E_C\approx\tfrac23\Delta E_g\) and \(E_V\) a step \(\Delta E_V\approx\tfrac13\Delta E_g\) (AlGaAs/GaAs); the extra hole barrier stops holes leaking from base to emitter. The base–collector junction is a homojunction under <b>reverse</b> bias: the collector \(E_F\) is below the base \(E_F\) by \(eV_{CB}\) and the step is <b>larger</b> than at equilibrium. \(E_F\) of the base is below that of the emitter by \(eV_{BE}\).</figcaption></figure>
+<p><b>The mechanism</b> (Lecture 16 model, same bias \(V_{BE}\)): the electron barrier is essentially unchanged, but the hole current injected into the emitter, (16.15), is proportional to \(p_{0,E}=n_i^2/N_{d,E}\) of the <b>emitter material</b>, and \(n_i^2\propto e^{-E_g/k_BT}\) (11). The wider gap therefore reduces \(I_{Ep}\) by \(e^{-\Delta E_g/k_BT}\), i.e. the barrier for holes is higher by \(\Delta E_g\):</p>
+<div class="fbox wide"><div class="f">\[\frac{I_{Ep}}{I_{En}}=\frac{D_E}{D_B}\,\frac{N_{a,B}}{N_{d,E}}\,\frac{W_B}{L_E}\;e^{-\Delta E_g/k_BT}\]</div>
+<div class="fnote"><span class="tag derive">DERIVE</span><span class="tag mem">MEMORISE</span> (16.19) <b>\(\Delta E_g\), not \(\Delta E_V\), in the exponent.</b> \(\Delta E_g=0.2\) eV gives \(e^{\Delta E_g/k_BT}\approx2\times10^3\); 0.3 eV gives \(10^5\); AlGaAs/GaAs (0.38 eV) gives \(2\times10^6\). The electron current (16.10) is unchanged.</div></div>
+<ul>
+<li><b>Only the injection term is removed.</b> Recombination in the base remains: \(1/\beta\approx W_B^2/2L_B^2\) at best. In Example 16.A with \(\Delta E_g=0.20\) eV: \(I_{Ep}/I_{En}\) falls from \(2.0\times10^{-3}\) to \(8.9\times10^{-7}\), so \(\beta\approx2L_B^2/W_B^2=200\) (from 143): the gain rises only modestly <i>at fixed base doping</i>.</li>
+<li><b>The real gain</b> is the freedom to dope the base heavily: with \(\gamma\) held near 1 by the exponential factor, \(N_{a,B}\) can exceed \(N_{d,E}\). A heavily doped base has low resistance and, because the collector depletion region extends less far into it, a thinner base with the same punch-through margin, hence a shorter \(\tau_t\) and higher speed.</li>
+<li><b>Examples:</b> AlGaAs emitter on GaAs base (\(\Delta E_g=0.38\) eV for 30% Al); Si emitter on SiGe base. Both npn.</li>
+</ul>
+
+<h2>10 · The pnpn structure (Shockley diode) in one paragraph</h2>
+<p>Four layers p₁n₁p₂n₂ with three junctions J1, J2, J3 in series. In the <b>forward-off</b> state (anode, the p₁ end, positive) J1 and J3 are forward biased (small band steps) and J2 is reverse biased and carries almost all the voltage (one large step, wide depletion region). To draw it: start from the equilibrium diagram with a flat \(E_F\), shrink the J1 and J3 steps, enlarge the J2 step, and split \(E_F\) between regions: the applied voltage \(V\) puts \(E_F\) of the p₁ (anode) end <b>below</b> that of the n₂ end by \(eV\), with almost all of it as the J2 step. Think of it as a pnp and an npn transistor feeding each other's bases: when the loop gain \(\alpha_1+\alpha_2\) reaches 1 the feedback regenerates, J2 becomes forward biased and the device latches on.</p>
+
+<div class="box assume"><div class="bt">Standard assumptions to state</div>
+Steady state, 1-D · low-level injection (\(n_B\ll N_{a,B}\)) · neutral base: negligible field, so minority-carrier transport in the base is by <b>diffusion</b> · narrow base \(W_B\ll L_B\) (linear profile) · long emitter (\(W_E\gg L_E\), hole current \(eAD_Ep_{0,E}/L_E\)) · collector edge \(n_B(W_B)\approx0\) (reverse biased collector) · the collector reverse saturation current is negligible · uniformly doped regions, abrupt junctions · \(V_{BE}\gg k_BT/e\) so the "−1" in \(e^{eV/k_BT}-1\) is dropped.</div>
+
+<div class="box traps"><div class="bt">Common traps</div>
+<ul>
+<li><b>BC junction is REVERSE biased</b> in the active mode: in the npn the collector \(E_F\) lies <b>below</b> the base \(E_F\) by \(eV_{CB}\) and the BC step is bigger than at equilibrium. For a pnp it is the other way up (collector \(E_F\) above base \(E_F\)).</li>
+<li>HBT: the exponent is <b>\(\Delta E_g\)</b> (via \(n_i^2\)), not \(\Delta E_V\); the offsets are about ⅔ \(\Delta E_g\) in \(E_C\) and ⅓ in \(E_V\) for AlGaAs/GaAs. The HBT removes only the <b>injection</b> term of \(1/\beta\), not recombination in the base.</li>
+<li>\(\gamma\) uses the long-emitter length \(L_E\), not \(W_E\) (the crib's choices differ only if the question gives a short emitter).</li>
+<li>\(\tau_t=W_B^2/2D_B\) (lecture, linear profile) versus the \(W^2/D\) in the 2023 crib: both appear; state yours. Don't confuse \(\tau_t\) with the lifetime \(\tau_B\).</li>
+<li>\(\beta\approx\tau_B/\tau_t\) only when \(\gamma\approx1\); in general use (16.17).</li>
+<li>"Saturation" in a BJT (both junctions forward) is not "saturation" in a FET (active-mode equivalent).</li>
+<li>Papers use \(W_b\), \(L_h\), \(\Delta p_n\) for a <b>pnp</b> base; the lecture uses \(W_B\), \(L_B\), \(\Delta n_B\) for an npn. Same equations, swap electrons and holes (and \(N_a\leftrightarrow N_d\)). \(I_E\) is <i>out of</i> the emitter in the npn and <i>into</i> it in the pnp.</li>
+<li>\(L=\sqrt{D\tau}\) with \(D=\mu k_BT/e\) (e.g. \(400\times0.0259=10.4\) cm²/s); convert cm to m consistently. \(p_{n0}=n_i^2/N_d\) before applying \(e^{eV/k_BT}\).</li>
+</ul></div>
+
+<div class="box lowprio"><div class="bt">Lower priority</div>
+Ebers–Moll large-signal model and the exact curve fitting of Figure 6 · the graded-base derivation (only the idea that the built-in field adds drift is needed) · the thyristor triggering circuit · avalanche multiplication factors · hybrid-\(\pi\) parameters beyond \(g_m\propto I_C\).</div>
+
+<h2>Formula summary</h2>
+<table class="summary">
+<tr><th>Formula</th><th>Source</th><th>Use</th></tr>
+<tr><td>\(I_E=I_B+I_C\); \(I_E=I_{En}+I_{Ep}\), \(I_C=I_{Cn}\), \(I_B=I_{Ep}+I_{En}-I_{Cn}\)</td><td><span class="tag mem">MEMORISE</span></td><td>Current components (16.1, 16.2)</td></tr>
+<tr><td>\(\gamma=I_{En}/(I_{En}+I_{Ep})\); \(\alpha_T=I_{Cn}/I_{En}\); \(\alpha=\gamma\alpha_T\); \(\beta=\alpha/(1-\alpha)\)</td><td><span class="tag mem">MEMORISE</span></td><td>Gains (16.3–16.6)</td></tr>
+<tr><td>\(n_B(0)=n_{0,B}e^{eV_{BE}/k_BT}\), \(n_B(W_B)\approx0\)</td><td><span class="tag derive">DERIVE</span></td><td>Boundary conditions (16.8)</td></tr>
+<tr><td>\(n_B(x)\approx n_B(0)(1-x/W_B)\)</td><td><span class="tag derive">DERIVE</span></td><td>Narrow-base profile (16.9)</td></tr>
+<tr><td>\(\Delta n_B(x)=\Delta n_B(0)\sinh[(W_B-x)/L_B]/\sinh(W_B/L_B)\); \(\alpha_T=1/\cosh(W_B/L_B)\)</td><td><span class="tag derive">DERIVE</span></td><td>Any base width (16.20)</td></tr>
+<tr><td>\(I_{Cn}=eAD_Bn_i^2e^{eV_{BE}/k_BT}/(N_{a,B}W_B)\)</td><td><span class="tag derive">DERIVE</span></td><td>Collector current (16.10)</td></tr>
+<tr><td>\(Q_B\approx eAW_Bn_B(0)/2\); \(I_{Br}=Q_B/\tau_B\)</td><td><span class="tag derive">DERIVE</span></td><td>Stored charge; recombination (16.11, 16.12)</td></tr>
+<tr><td>\(\alpha_T\approx1-W_B^2/2L_B^2\); \(\tau_t=W_B^2/2D_B\); \(\alpha_T\approx1-\tau_t/\tau_B\)</td><td><span class="tag derive">DERIVE</span></td><td>Transport factor and transit time (16.13, 16.14)</td></tr>
+<tr><td>\(I_{Ep}=eAD_En_i^2e^{eV_{BE}/k_BT}/(N_{d,E}L_E)\)</td><td><span class="tag derive">DERIVE</span></td><td>Hole injection into emitter (16.15)</td></tr>
+<tr><td>\(\gamma=[1+D_EN_{a,B}W_B/(D_BN_{d,E}L_E)]^{-1}\)</td><td><span class="tag mem">MEMORISE</span></td><td>Injection efficiency (16.16)</td></tr>
+<tr><td>\(1/\beta\approx D_EN_{a,B}W_B/(D_BN_{d,E}L_E)+W_B^2/2L_B^2\); \(\beta\approx\tau_B/\tau_t\) if \(\gamma\approx1\)</td><td><span class="tag mem">MEMORISE</span></td><td>Current gain (16.17)</td></tr>
+<tr><td>\(I_C\approx\beta_0I_B(1+V_{CE}/V_A)\)</td><td><span class="tag mem">MEMORISE</span></td><td>Early effect (16.18)</td></tr>
+<tr><td>\(I_{Ep}/I_{En}=(D_E/D_B)(N_{a,B}/N_{d,E})(W_B/L_E)e^{-\Delta E_g/k_BT}\)</td><td><span class="tag derive">DERIVE</span></td><td>HBT (16.19)</td></tr>
+<tr><td>\(L=\sqrt{D\tau}\); \(D=\mu k_BT/e\); \(np=n_i^2\); continuity equation</td><td><span class="tag sheet">ON SHEET</span></td><td>Diffusion length, \(p_{n0}\), derivation of \(\Delta n(x)\)</td></tr>
+</table>
+<p class="small muted"><span class="tag sheet">ON SHEET</span> printed on the 3B5 Sheet of Formulae and Constants (or one rearrangement of a formula printed there) · <span class="tag mem">MEMORISE</span> needed from memory · <span class="tag derive">DERIVE</span> the derivation itself is examined; know the steps.</p>

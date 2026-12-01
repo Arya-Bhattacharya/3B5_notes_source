@@ -1,0 +1,153 @@
+<!-- footer: p-n junction electrostatics -->
+<h1 class="note-title">06 · The p-n junction: electrostatics</h1>
+<p class="subtitle">Lecture 10 · built-in potential, depletion region, field, width and junction capacitance</p>
+<div class="badges"><span>Exam frequency: 7 of 11 papers (2015–2026)</span><span>Lectures: L10</span><span>Priority: High</span></div>
+
+<h2>The big picture</h2>
+<p>Put p-type next to n-type. Holes diffuse into the n side and electrons into the p side. Each carrier that leaves uncovers a <b>fixed ion</b>: negative acceptors on the p side, positive donors on the n side. These ions set up a field pointing from n to p that pushes carriers back. Equilibrium is reached when, for each carrier type, drift exactly cancels diffusion. At that point there is <b>one flat Fermi level</b> through the whole structure.</p>
+<p>Far from the junction each side still looks like its isolated self (\(E_F\) near \(E_V\) on the p side, near \(E_C\) on the n side). The only way to keep \(E_F\) flat is for the bands to <b>bend</b> by \(eV_{bi}\) across the junction. Everything else in this topic is one idea: <b>Poisson's equation applied to a box of fixed charge</b>. The same calculation comes back for the Schottky barrier (08), the MOS capacitor (09) and the JFET/MESFET gate (11).</p>
+
+<figure><img src="figs/06_band_eq.svg" style="width:82%">
+<figcaption>Equilibrium band diagram, drawn to scale for \(N_a = 2N_d\) (the depletion region is twice as wide on the lighter n side). \(E_F\) is flat; the bands are higher on the p side (lower electrostatic potential) and bend by \(eV_{bi}\) only inside the depletion region. The gap is the same everywhere (homojunction).</figcaption></figure>
+
+<div class="box examined"><div class="bt">How it's examined (most frequent first)</div>
+<ol>
+<li>Find \(E_F\) on each side, draw the equilibrium band diagram and get \(V_{bi}\) (or show the formula for \(V_{bi}\)).</li>
+<li>"Starting from Poisson's equation" derive \(\mathcal{E}(x)\), the peak field \(\mathcal{E}_{max}\) and/or the depletion width; say which side the depletion region is mostly in. Both the one-sided form and the <b>symmetric</b> form (\(N_a = N_d\), 2026 Q1) have been asked.</li>
+<li>Apply bias: how \(W\), \(\mathcal{E}_{max}\) and the capacitance change; find the bias that changes \(C\) by a given factor.</li>
+<li>Use a \(1/C^2\) vs \(V\) plot to get the doping of the lighter side and \(V_{bi}\); explain why \(V_{bi}\) can't be read off a voltmeter.</li>
+<li>Variants on the same method: a linearly graded junction (\(\rho \propto x\)), a high–low (p⁺p or n⁺n) junction, the upper limit on \(V_{bi}\) (it can't exceed \(E_g/e\)).</li>
+</ol></div>
+
+<h2>1 · Where is the Fermi level on each side?</h2>
+<p>All dopants are ionised, so the majority density equals the doping. Rearranging the datasheet expressions for \(n\) and \(p\):</p>
+<div class="fbox"><div class="f">\[E_C - E_F = k_BT\ln\frac{N_C}{N_d}\ \ (\text{n side}),\qquad E_F - E_V = k_BT\ln\frac{N_V}{N_a}\ \ (\text{p side})\]</div>
+<div class="fnote"><span class="tag sheet">ON SHEET</span> \(n = N_Ce^{-(E_C-E_F)/k_BT}\), \(p = N_Ve^{(E_V-E_F)/k_BT}\), rearranged with \(n = N_d\), \(p = N_a\). Use when \(N_C\), \(N_V\) are given (or found from \(n_i\), \(E_g\)).</div></div>
+<div class="fbox"><div class="f">\[E_F - E_{Fi} = k_BT\ln\frac{N_d}{n_i}\ \ (\text{n side}),\qquad E_{Fi} - E_F = k_BT\ln\frac{N_a}{n_i}\ \ (\text{p side})\]</div>
+<div class="fnote"><span class="tag mem">MEMORISE</span> Use when \(n_i\) is given. \(E_{Fi}\) is within a few \(k_BT\) of mid-gap. Each factor of 10 in doping moves \(E_F\) by \(k_BT\ln 10 \approx 60\) meV.</div></div>
+<p>If only \(n_i\), \(E_g\) and one of \(N_C\), \(N_V\) are given, get the other from \(n_i^2 = N_CN_Ve^{-E_g/k_BT}\) (this is exactly what 2026 Q1(a)(ii) required).</p>
+
+<h2>2 · The built-in potential</h2>
+<div class="fbox"><div class="f">\[V_{bi} = \frac{k_BT}{e}\ln\frac{N_aN_d}{n_i^2}\]</div>
+<div class="fnote"><span class="tag mem">MEMORISE</span><span class="tag derive">DERIVE</span> Papers call it \(V_{bi}\), \(V_0\) or the "contact potential" (2025 and 2026 both write \(V_0\)). Grows only logarithmically: ×10 in one doping adds 60 mV.</div></div>
+<div class="box skeleton"><div class="bt">Derivation: three quick routes</div>
+<ol>
+<li><b>Band-diagram route:</b> \(eV_{bi}\) = total band bending \(= (E_{Fi}-E_F)_p + (E_F-E_{Fi})_n = k_BT\ln(N_a/n_i) + k_BT\ln(N_d/n_i)\). Done.</li>
+<li><b>Equivalent, with \(N_C, N_V\):</b> \(eV_{bi} = E_g - (E_C-E_F)_n - (E_F-E_V)_p = E_g - k_BT\ln\dfrac{N_CN_V}{N_aN_d}\), then use \(n_i^2 = N_CN_Ve^{-E_g/k_BT}\).</li>
+<li><b>Carrier-ratio route</b> (if asked "from the carrier densities"): set \(J_n = 0\) (drift = diffusion) and use the Einstein relation. This gives \(n_{n0}/n_{p0} = e^{eV_{bi}/k_BT}\), with \(n_{n0} = N_d\) and \(n_{p0} = n_i^2/N_a\).</li>
+</ol></div>
+<div class="box intuition"><div class="bt">Intuition</div>
+\(V_{bi}\) is exactly the barrier needed to hold a huge density ratio between the two sides. The majority electrons on the n side must climb \(eV_{bi}\) to reach the p side, and only a Boltzmann fraction \(e^{-eV_{bi}/k_BT}\) make it, which is exactly the tiny minority density there.</div>
+<ul>
+<li><b>Upper limit:</b> \(E_F\) can't go beyond the band edges, so \(eV_{bi}\) approaches but cannot exceed \(E_g\) (reached only with degenerate doping on both sides). A wider-gap material gives a larger \(V_{bi}\) (Ge &lt; Si &lt; GaAs).</li>
+<li><b>Can't measure it with a voltmeter:</b> the metal contacts add their own contact potentials, which cancel \(V_{bi}\) exactly round the circuit (no current flows in equilibrium). Measure it instead from the C–V intercept (Section 5) or infer it from the doping.</li>
+<li><b>Temperature:</b> \(V_{bi}\) falls as \(T\) rises, because \(n_i^2\) grows much faster than the \(k_BT\) prefactor.</li>
+</ul>
+
+<h2>3 · Charge, field and potential: Poisson on a box of charge</h2>
+<figure><img src="figs/06_rho_E_V.svg" style="width:72%">
+<figcaption>Abrupt junction drawn to scale for \(N_a = 2N_d\). <b>ρ:</b> equal charge areas, so the depletion region is twice as wide on the lighter n side. <b>𝓔:</b> a triangle, negative (pointing from n to p), peaking in magnitude at the metallurgical junction \(x=0\). <b>V:</b> two joined parabolas; steepest at \(x=0\) where \(|\mathcal{E}|\) is largest. Here \(V(0) = V_{bi}N_ax_p^2/(N_ax_p^2+N_dx_n^2) = V_{bi}/3\): most of the drop is on the lightly doped side. The bands are \(-eV(x)\), i.e. this curve upside down.</figcaption></figure>
+
+<div class="fbox"><div class="f">\[\frac{d^2V}{dx^2} = -\frac{\rho}{\varepsilon_s},\qquad \frac{d\mathcal{E}}{dx} = \frac{\rho}{\varepsilon_s},\qquad \varepsilon_s = \varepsilon_r\varepsilon_0\]</div>
+<div class="fnote"><span class="tag sheet">ON SHEET</span> Poisson \(\nabla^2V = -\rho/\varepsilon_0\varepsilon_r\) is on the sheet; Gauss's form follows with \(\mathcal{E} = -dV/dx\). \(\varepsilon_r\) is the <b>semiconductor's</b> (Si ≈ 11.7–12), not the oxide's.</div></div>
+<div class="fbox"><div class="f">\[N_ax_p = N_dx_n\]</div>
+<div class="fnote"><span class="tag mem">MEMORISE</span> Charge neutrality of the depletion region ⇒ it extends mostly into the <b>lightly doped</b> side.</div></div>
+<div class="fbox"><div class="f">\[|\mathcal{E}_{max}| = \frac{eN_dx_n}{\varepsilon_s} = \frac{eN_ax_p}{\varepsilon_s} = \frac{2(V_{bi}-V_a)}{W}\]</div>
+<div class="fnote"><span class="tag derive">DERIVE</span> Peak field at \(x=0\), pointing from n to p. Breakdown happens when it reaches the critical field (Si ≈ 3×10⁷ V/m).</div></div>
+<div class="fbox"><div class="f">\[V_{bi} - V_a = \tfrac{1}{2}\,|\mathcal{E}_{max}|\,W = \frac{e}{2\varepsilon_s}\left(N_ax_p^2 + N_dx_n^2\right)\]</div>
+<div class="fnote"><span class="tag derive">DERIVE</span> The voltage across the junction is the area of the field triangle. A quick check on any answer.</div></div>
+
+<div class="box skeleton"><div class="bt">Derivation skeleton: "starting from Poisson, find 𝓔(x), 𝓔<sub>max</sub> and W"</div>
+<ol>
+<li>State the depletion approximation and sketch \(\rho(x)\): \(-eN_a\) on \(-x_p&lt;x&lt;0\), \(+eN_d\) on \(0&lt;x&lt;x_n\), zero outside.</li>
+<li>Integrate \(d\mathcal{E}/dx = \rho/\varepsilon_s\) on each side with \(\mathcal{E}=0\) at \(-x_p\) and at \(x_n\):<br>
+\(\mathcal{E} = -\dfrac{eN_a}{\varepsilon_s}(x+x_p)\) for \(-x_p&lt;x&lt;0\); \(\quad\mathcal{E} = -\dfrac{eN_d}{\varepsilon_s}(x_n-x)\) for \(0&lt;x&lt;x_n\).</li>
+<li>Continuity of \(\mathcal{E}\) at \(x=0\) ⇒ \(N_ax_p = N_dx_n\), and \(\mathcal{E}_{max} = -eN_dx_n/\varepsilon_s\).</li>
+<li>Integrate once more (or take the triangle area): \(V_{bi}-V_a = \dfrac{e}{2\varepsilon_s}(N_ax_p^2+N_dx_n^2)\).</li>
+<li>Substitute \(x_p = x_nN_d/N_a\), solve for \(x_n\), then \(x_p\) and \(W = x_n+x_p\) (Section 4).</li>
+</ol>
+<p style="margin:4px 0 0 0"><b>Symmetric junction</b> (\(N_a = N_d = N\)): \(x_n = x_p = W/2\), and \(V_{bi} = 2\cdot\dfrac{eN}{2\varepsilon_s}\left(\dfrac{W}{2}\right)^2\) ⇒ \(W = 2\sqrt{\varepsilon_sV_{bi}/eN}\).<br>
+<b>One-sided junction</b>: put all the charge on the light side, \(V = eNx_n^2/2\varepsilon_s\) ⇒ \(x_n = \sqrt{2\varepsilon_sV/eN}\). The same algebra as the Schottky barrier (08) and the MOS depletion layer (09).</p></div>
+
+<p>The potential itself, if asked (\(V=0\) deep in the p side, \(V = V_{bi}-V_a\) deep in the n side):</p>
+<div class="fbox"><div class="f">\[V(x) = \frac{eN_a}{2\varepsilon_s}(x+x_p)^2\ \ (-x_p&lt;x&lt;0),\qquad V(x) = (V_{bi}-V_a) - \frac{eN_d}{2\varepsilon_s}(x_n-x)^2\ \ (0&lt;x&lt;x_n)\]</div>
+<div class="fnote"><span class="tag derive">DERIVE</span> Two parabolas meeting with equal slope at \(x=0\). Each side's drop is \(eN x^2/2\varepsilon_s\) for its own \(N\) and width.</div></div>
+
+<h2>4 · Depletion width and bias</h2>
+<div class="fbox"><div class="f">\[W = x_n + x_p = \sqrt{\frac{2\varepsilon_s(V_{bi}-V_a)}{e}\,\frac{N_a+N_d}{N_aN_d}}\]</div>
+<div class="fnote"><span class="tag mem">MEMORISE</span><span class="tag derive">DERIVE</span> \(V_a&gt;0\) forward (p side positive) shrinks \(W\); reverse bias \(V_a = -V_R\) grows it. \(W\propto\sqrt{\text{voltage across the junction}}\).</div></div>
+<div class="fbox"><div class="f">\[x_n = W\frac{N_a}{N_a+N_d},\qquad x_p = W\frac{N_d}{N_a+N_d}\]</div>
+<div class="fnote"><span class="tag derive">DERIVE</span> From \(N_ax_p = N_dx_n\). Some papers quote \(x_n = \sqrt{\dfrac{2\varepsilon_sV}{e}\dfrac{N_a}{N_d(N_a+N_d)}}\), which is the same thing.</div></div>
+<div class="cols">
+<div class="fbox"><div class="f">\[W \approx \sqrt{\frac{2\varepsilon_s(V_{bi}-V_a)}{eN_{light}}}\]</div>
+<div class="fnote"><span class="tag mem">MEMORISE</span> One-sided (p⁺n or n⁺p). Use whenever one doping is ≳100× the other.</div></div>
+<div class="fbox"><div class="f">\[W = 2\sqrt{\frac{\varepsilon_s(V_{bi}-V_a)}{eN}}\]</div>
+<div class="fnote"><span class="tag derive">DERIVE</span> Symmetric, \(N_a = N_d = N\) (2026 Q1(b)).</div></div>
+</div>
+<div class="box intuition"><div class="bt">Intuition</div>
+The junction must uncover equal + and − charge. A lightly doped side has few ions per metre, so it must give up a long stretch to match. More voltage across the junction needs more charge, and since charge ∝ width while voltage ∝ width², \(W\propto\sqrt{V}\).</div>
+
+<h2>5 · Junction (depletion) capacitance and C–V profiling</h2>
+<p>The depletion region is an insulator between two conducting neutral regions: a parallel-plate capacitor whose plate gap \(W\) changes with bias. A small extra voltage only adds or removes charge at the two depletion edges, so:</p>
+<div class="fbox"><div class="f">\[C' = \frac{C}{A} = \frac{\varepsilon_s}{W} = \sqrt{\frac{e\varepsilon_s}{2(V_{bi}+V_R)}\,\frac{N_aN_d}{N_a+N_d}}\]</div>
+<div class="fnote"><span class="tag mem">MEMORISE</span> Per unit area. \(C'\propto(V_{bi}+V_R)^{-1/2}\): more reverse bias, smaller \(C\). This is a <i>small-signal</i> capacitance \(dQ/dV\), not \(Q/V\).</div></div>
+<div class="fbox"><div class="f">\[\frac{1}{C'^2} = \frac{2(V_{bi}+V_R)}{e\varepsilon_sN_{light}}\]</div>
+<div class="fnote"><span class="tag mem">MEMORISE</span> One-sided. A straight line vs \(V_R\) ⇒ abrupt junction, uniform doping. The <b>slope</b> gives the light-side doping; the <b>intercept</b> on the voltage axis is \(V_R = -V_{bi}\).</div></div>
+<figure><img src="figs/06_cv.svg" style="width:48%">
+<figcaption>C–V profiling plot for a one-sided abrupt junction. Extrapolate the line to \(1/C'^2 = 0\) to read \(V_{bi}\); a curved line means non-uniform doping.</figcaption></figure>
+<ul>
+<li><b>Ratio questions:</b> \(C\propto(V_{bi}-V_a)^{-1/2}\), so to scale \(C\) by a factor \(k\) the voltage <i>across the junction</i> \((V_{bi}-V_a)\) must scale by \(1/k^2\). Increasing \(C\) needs forward bias; decreasing it needs reverse bias. Doping also enters: \(C'\propto\sqrt{N_{light}}\).</li>
+<li><b>Requirements for C–V doping profiling:</b> abrupt, one-sided junction (so only one doping matters); reverse bias (no conduction, depletion approximation valid); known area and \(\varepsilon_r\); small a.c. signal.</li>
+<li><b>Varactor:</b> a reverse-biased diode used as a voltage-tuned capacitor (e.g. in oscillators).</li>
+<li>This depletion capacitance dominates in reverse bias. In forward bias the stored injected minority charge gives a larger <b>diffusion (charge-storage) capacitance</b>; see 07.</li>
+</ul>
+
+<h2>6 · Variants that reuse the same method</h2>
+<p><b>Linearly graded junction</b> (implanted or diffused, where the two dopings compensate): net charge \(\rho = eax\) over \(-W/2&lt;x&lt;W/2\), with \(a\) the net doping gradient (m⁻⁴). Integrate Poisson with \(\mathcal{E}=0\) at \(\pm W/2\):</p>
+<div class="cols">
+<figure style="flex:0.8"><img src="figs/06_graded.svg" style="width:100%"></figure>
+<div class="fbox wide" style="flex:1.2"><div class="f">\[\begin{aligned}\mathcal{E}(x) &= \frac{ea}{2\varepsilon_s}\left(x^2 - \frac{W^2}{4}\right)\\ |\mathcal{E}_{max}| &= \frac{eaW^2}{8\varepsilon_s},\qquad V_{bi}-V_a = \frac{eaW^3}{12\varepsilon_s}\end{aligned}\]</div>
+<div class="fnote"><span class="tag derive">DERIVE</span> The field is now a parabola (not a triangle), still peaking at the junction. \(W\propto V^{1/3}\) and \(C\propto V^{-1/3}\), so a \(1/C^3\) plot is the straight one.</div></div>
+</div>
+<p><b>High–low junction</b> (e.g. p⁺–p or n⁺–n): the same Fermi-level bookkeeping gives \(eV_{bi} = k_BT\ln(N_{high}/N_{low})\). It is usually small (tens of meV), the bands bend gently, and there is no rectification. It is used as a "back-surface field" to repel minority carriers from a contact.</p>
+<p><b>Graded doping in a single region</b> gives a built-in field \(\mathcal{E} = -(k_BT/e)(1/N)(dN/dx)\) without any junction; see 05.</p>
+
+<div class="box example"><div class="bt">Worked example (2026 Q1, numbers from the crib)</div>
+A semiconductor has \(E_g = 1.10\) eV, \(n_i = 10^{16}\) m⁻³, \(N_V = 8\times10^{24}\) m⁻³, \(T = 298\) K (\(k_BT = 0.02568\) eV), \(\varepsilon_r = 12\).<br>
+<b>(a)</b> For \(E_F - E_V = 0.06\) eV: \(N_a = N_Ve^{-0.06/k_BT} = 8\times10^{24}\times e^{-2.336} = 7.7\times10^{23}\) m⁻³ (all acceptors ionised, non-degenerate).<br>
+<b>(b)</b> Same density of donors: \(N_C = \dfrac{n_i^2}{N_V}e^{E_g/k_BT} = 5.0\times10^{25}\) m⁻³, so \(E_C - E_F = k_BT\ln(N_C/N_d) = 0.107\) eV.<br>
+<b>(c)</b> Junction of the two: \(eV_0 = E_g - 0.06 - 0.107 = 0.933\) eV (check: \(k_BT\ln(N_aN_d/n_i^2) = 0.933\) eV ✓).<br>
+Symmetric, so \(W = 2\sqrt{\varepsilon_0\varepsilon_rV_0/eN} = 2\sqrt{\dfrac{12\times8.854\times10^{-12}\times0.933}{1.602\times10^{-19}\times7.7\times10^{23}}} = \mathbf{56.7\ nm}\).</div>
+
+<div class="box assume"><div class="bt">Standard assumptions to state</div>
+Abrupt (step) junction · all dopants ionised (non-degenerate, room temperature) · depletion approximation: no free carriers inside \(-x_p&lt;x&lt;x_n\), neutral and field-free outside, sharp edges · all applied voltage drops across the depletion region (no series resistance) · low-level injection when biased · 1-D geometry.</div>
+
+<div class="box traps"><div class="bt">Common traps</div>
+<ul>
+<li><b>Units.</b> Work in SI: \(N\) in m⁻³, \(\varepsilon_0 = 8.854\times10^{-12}\) F/m, so \(W\) comes out in m. Papers increasingly give data in cm⁻³ (2018, 2021, 2024, 2026): convert first (×10⁶).</li>
+<li>Use \(k_BT/e = 0.0259\) V (300 K) inside \(\ln\) formulas for volts; use \(k_BT\) in eV for energies. Check the temperature the question states (2026 used 298 K).</li>
+<li>One-sided formulas use the <b>lighter</b> doping. The depletion is mostly on the lighter side, but the field peak is at the metallurgical junction, not at the edge.</li>
+<li>Sign of bias: forward = p side positive = <b>subtract</b> from \(V_{bi}\). Reverse adds.</li>
+<li>Band diagrams: \(E_F\) flat in equilibrium, bands higher on the p side, the gap the same everywhere (homojunction), bending only inside the depletion region. Bands are \(-eV(x)\): where the potential rises, the bands fall.</li>
+<li>Don't put \(V_{bi}\) into a formula where the question gives \(V_0\): it is the same quantity.</li>
+</ul></div>
+
+<div class="box lowprio"><div class="bt">Lower priority</div>
+The formal proof that \(n(x)p(x) = n_i^2\) through the junction in equilibrium · varactor circuit design · the lecture's worked numbers (but do work through them as practice).</div>
+
+<h2>Formula summary</h2>
+<table class="summary">
+<tr><th>Formula</th><th>Source</th><th>Use</th></tr>
+<tr><td>\(E_C-E_F = k_BT\ln(N_C/N_d)\), \(E_F-E_V = k_BT\ln(N_V/N_a)\)</td><td><span class="tag sheet">ON SHEET</span></td><td>Fermi level each side (rearranged)</td></tr>
+<tr><td>\(E_F - E_{Fi} = \pm k_BT\ln(N/n_i)\)</td><td><span class="tag mem">MEMORISE</span></td><td>Fermi level from \(n_i\)</td></tr>
+<tr><td>\(V_{bi} = (k_BT/e)\ln(N_aN_d/n_i^2)\)</td><td><span class="tag mem">MEMORISE</span></td><td>Built-in potential</td></tr>
+<tr><td>\(\nabla^2V = -\rho/\varepsilon_r\varepsilon_0\)</td><td><span class="tag sheet">ON SHEET</span></td><td>Start of every electrostatics derivation</td></tr>
+<tr><td>\(N_ax_p = N_dx_n\)</td><td><span class="tag mem">MEMORISE</span></td><td>Which side depletes</td></tr>
+<tr><td>\(|\mathcal{E}_{max}| = eN_dx_n/\varepsilon_s = 2(V_{bi}-V_a)/W\)</td><td><span class="tag derive">DERIVE</span></td><td>Peak field; compare with breakdown field</td></tr>
+<tr><td>\(W = \sqrt{2\varepsilon_s(V_{bi}-V_a)(N_a+N_d)/(eN_aN_d)}\)</td><td><span class="tag mem">MEMORISE</span></td><td>Depletion width, any bias</td></tr>
+<tr><td>\(W \approx \sqrt{2\varepsilon_s(V_{bi}-V_a)/(eN_{light})}\); symmetric \(W = 2\sqrt{\varepsilon_sV/eN}\)</td><td><span class="tag mem">MEMORISE</span></td><td>One-sided / symmetric junction</td></tr>
+<tr><td>\(C' = \varepsilon_s/W\); \(1/C'^2 = 2(V_{bi}+V_R)/(e\varepsilon_sN)\)</td><td><span class="tag mem">MEMORISE</span></td><td>Capacitance; doping and \(V_{bi}\) from C–V</td></tr>
+<tr><td>Graded: \(|\mathcal{E}_{max}| = eaW^2/8\varepsilon_s\), \(V = eaW^3/12\varepsilon_s\)</td><td><span class="tag derive">DERIVE</span></td><td>Graded-junction variant</td></tr>
+<tr><td>High–low: \(eV_{bi} = k_BT\ln(N_{high}/N_{low})\)</td><td><span class="tag derive">DERIVE</span></td><td>p⁺p / n⁺n junction</td></tr>
+</table>
+<p class="small muted"><span class="tag sheet">ON SHEET</span> printed on the 3B5 Sheet of Formulae and Constants (or one rearrangement of a formula printed there) · <span class="tag mem">MEMORISE</span> needed from memory · <span class="tag derive">DERIVE</span> the derivation itself is examined; know the steps.</p>

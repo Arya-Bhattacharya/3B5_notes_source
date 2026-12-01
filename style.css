@@ -1,0 +1,80 @@
+/* 3B5 exam notes — shared style. Matches the look of the original notes. */
+:root{
+  --ink:#1f2937; --muted:#6b7280; --blue:#1e4e8c; --rule:#1e4e8c;
+  --green:#15803d; --green-bg:#f0f9f4; --green-bd:#86c9a0;
+  --red:#c2410c; --red-bg:#fff4ef; --red-bd:#f4b49a;
+  --purple:#6d3fb0; --purple-bg:#f6f2fd; --purple-bd:#c9b6ea;
+  --lblue:#1d5fa8; --lblue-bg:#eef5fd; --lblue-bd:#a9c8ec;
+  --amber:#8a5a00; --amber-bg:#fff8e6; --amber-bd:#e8c76a;
+  --teal:#0f6f6a; --teal-bg:#eefaf8; --teal-bd:#8fd3cb;
+  --grey-bg:#f6f7f8; --grey-bd:#c7cbd1; --fbox-bg:#f5f6f8;
+}
+@page{ size:A4; margin:16mm 15mm 18mm 15mm; }
+*{ box-sizing:border-box; }
+html,body{ margin:0; padding:0; background:#fff; }
+body{ font-family:"Liberation Sans",Arial,Helvetica,sans-serif; font-size:10.4pt; line-height:1.5; color:var(--ink); }
+p{ margin:0 0 7px 0; }
+ul,ol{ margin:0 0 8px 0; padding-left:22px; }
+li{ margin:2px 0; }
+b,strong{ font-weight:700; }
+
+/* title block */
+h1.note-title{ font-size:21pt; color:var(--blue); margin:0 0 4px 0; line-height:1.2; }
+p.subtitle{ color:var(--muted); font-size:10pt; margin:0 0 10px 0; }
+.badges{ display:flex; flex-wrap:wrap; gap:8px; margin:0 0 12px 0; }
+.badges span{ border:1px solid #d5d9df; background:#f8f9fb; border-radius:5px; padding:3px 9px; font-size:9pt; }
+
+/* section headings */
+h2{ font-size:14pt; color:var(--blue); margin:16px 0 8px 0; padding-bottom:3px; border-bottom:1.6px solid var(--rule); break-after:avoid; }
+h3{ font-size:11pt; color:var(--ink); margin:12px 0 5px 0; break-after:avoid; }
+
+/* formula box: formula left, tags + note right */
+.fbox{ display:flex; gap:14px; align-items:center; background:var(--fbox-bg); border-left:4px solid var(--blue);
+       padding:7px 12px; margin:8px 0 10px 0; break-inside:avoid; }
+.fbox .f{ flex:1.25; min-width:0; }
+.fbox .f .katex-display{ margin:4px 0; text-align:left; }
+.fbox .f .katex-display > .katex{ text-align:left; }
+.fbox .fnote{ flex:1; font-size:9pt; line-height:1.45; }
+.fbox.wide{ display:block; }
+.fbox.wide .fnote{ margin-top:2px; }
+
+/* source tags */
+.tag{ display:inline-block; font-size:7.6pt; font-weight:700; letter-spacing:.04em; border:1.3px solid; border-radius:4px;
+      padding:0 6px; margin-right:5px; line-height:1.55; vertical-align:1px; }
+.tag.sheet{ color:var(--green); border-color:var(--green); background:#eaf7ef; }
+.tag.mem{ color:var(--red); border-color:var(--red); background:#fdeee7; }
+.tag.derive{ color:var(--purple); border-color:var(--purple); background:#f1ebfb; }
+
+/* labelled boxes */
+.box{ border:1px solid; border-radius:6px; padding:8px 13px 7px 13px; margin:10px 0 12px 0; break-inside:avoid; font-size:9.9pt; }
+.box > .bt{ font-size:8.6pt; font-weight:700; letter-spacing:.05em; text-transform:uppercase; margin-bottom:3px; }
+.box ol, .box ul{ margin-bottom:2px; }
+.box.examined{ background:var(--green-bg); border-color:var(--green-bd); } .box.examined > .bt{ color:var(--green); }
+.box.assume{ background:var(--green-bg); border-color:var(--green-bd); } .box.assume > .bt{ color:var(--green); }
+.box.skeleton{ background:var(--purple-bg); border-color:var(--purple-bd); } .box.skeleton > .bt{ color:var(--purple); }
+.box.intuition{ background:var(--lblue-bg); border-color:var(--lblue-bd); } .box.intuition > .bt{ color:var(--lblue); }
+.box.traps{ background:var(--red-bg); border-color:var(--red-bd); } .box.traps > .bt{ color:var(--red); }
+.box.example{ background:var(--teal-bg); border-color:var(--teal-bd); } .box.example > .bt{ color:var(--teal); }
+.box.note{ background:var(--amber-bg); border-color:var(--amber-bd); } .box.note > .bt{ color:var(--amber); }
+.box.lowprio{ background:var(--grey-bg); border-color:var(--grey-bd); border-style:dashed; } .box.lowprio > .bt{ color:#555; }
+.box.allow-break{ break-inside:auto; }
+
+/* two-column helper */
+.cols{ display:flex; gap:14px; align-items:flex-start; } .cols > *{ flex:1; min-width:0; }
+
+/* figures */
+figure{ margin:10px 0 12px 0; text-align:center; break-inside:avoid; }
+figure img{ max-width:100%; }
+figcaption{ color:var(--muted); font-size:8.9pt; line-height:1.45; margin-top:4px; text-align:center; padding:0 16px; }
+
+/* tables */
+table{ border-collapse:collapse; width:100%; margin:8px 0 12px 0; font-size:9.3pt; }
+th,td{ border:1px solid #dfe3e8; padding:5px 8px; text-align:left; vertical-align:top; }
+th{ background:#eef1f5; font-weight:700; }
+tr{ break-inside:avoid; }
+table.summary td:nth-child(2){ white-space:nowrap; }
+
+.katex{ font-size:1.07em; }
+.pb{ break-before:page; }
+.muted{ color:var(--muted); }
+.small{ font-size:9pt; }

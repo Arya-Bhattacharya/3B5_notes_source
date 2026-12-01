@@ -1,0 +1,207 @@
+<!-- footer: Metal–semiconductor contacts -->
+<h1 class="note-title">08 · Metal–semiconductor contacts: Schottky and ohmic</h1>
+<p class="subtitle">Lecture 12 · work function and electron affinity, Schottky barrier on n- and p-type, depletion, C–V, thermionic emission, pinning, ohmic contacts</p>
+<div class="badges"><span>Exam frequency: 10 of 11 papers (2015–2026)</span><span>Lectures: L12</span><span>Priority: Very high</span></div>
+
+<h2>The big picture</h2>
+<p>Bring a metal and a semiconductor together. Electrons flow from the side with the higher Fermi level (smaller work function) to the side with the lower one, until \(E_F\) is flat. The metal has so many electrons (10²²–10²³ cm⁻³) that its compensating charge is a sheet within a fraction of a nanometre of the surface, so <b>all the band bending is in the semiconductor</b>.</p>
+<p>If the semiconductor surface is emptied of its majority carriers you get a depletion region and a barrier: a rectifying <b>Schottky contact</b>. If majority carriers pile up at the surface, nothing blocks them: an <b>ohmic contact</b>. The electrostatics are exactly those of the lightly doped side of a one-sided p⁺n junction (06), with the metal playing the heavily doped side. The current is different: <b>majority</b> carriers climb over a barrier (thermionic emission), instead of minority carriers diffusing (07).</p>
+
+<figure><img src="figs/08_schottky_np.svg" style="width:80%">
+<figcaption>Equilibrium Schottky contacts drawn to scale (Si, \(\chi = 4.01\) V, \(E_g = 1.12\) eV). <b>(a) n-type, \(\phi_m &gt; \phi_s\):</b> bands bend <i>up</i> towards the metal; \(e\phi_{B0}\) is measured from the metal \(E_F\) <i>up</i> to \(E_C(0)\). <b>(b) p-type, \(\phi_m &lt; \phi_s\):</b> bands bend <i>down</i>; \(e\phi_{Bp0}\) is measured from the metal \(E_F\) <i>down</i> to \(E_V(0)\). In both, \(E_F\) is flat, the vacuum level is continuous at the interface and stays \(e\chi\) above \(E_C\) at every \(x\), and the bending is \(eV_{bi}\).</figcaption></figure>
+
+<div class="box examined"><div class="bt">How it's examined (most frequent first)</div>
+<ol>
+<li>Decide Schottky or ohmic from \(\phi_m\), \(\phi_s\) and the doping type (2019 Q4, 2024 Q4(d)(i), 2025 Q4(b)); find the metal work function needed for a given contact (2024: "what \(\phi_m\) is required to form a Schottky contact?"; 2019: "how much should \(\phi_m\) change to flip the type?"). <b>Check n or p from the dopant</b>: Al or B in Si/Ge is p-type (2019, 2024).</li>
+<li>Draw the equilibrium band diagram with the vacuum level; mark \(\phi_m\), \(\chi\), \(\phi_s\), \(\phi_{B0}\), \(V_{bi}\); calculate \(V_{bi}\) (2016, 2018, 2019, 2025) and the doping that tunes \(V_{bi}\) to a given value (2016).</li>
+<li>"Starting from Poisson" find \(\mathcal{E}(x)\), \(\mathcal{E}_{max}\) and \(W\) (2024, 2025 Q4(b)(ii)); work <b>backwards from a field sketch</b>: slope sign gives the charge sign, hence n or p-type (2018 Q4(a)).</li>
+<li>Biased band diagrams showing both Fermi levels (2016 Q3(b)); which barrier changes with bias and which does not; C–V and the effect of doping on capacitance (2024).</li>
+<li>Current: thermionic emission, \(J_{sT}\), ideality factor \(\eta\), and comparison with the p-n diode including the <b>temperature dependence</b> of both saturation currents (2026 Q4(b)). Examples 4 Q7 asks for the four transport mechanisms and why \(\eta\) departs from 1.</li>
+<li>Real barriers: Fermi-level pinning (2024 Q4(d)(iii), 2025 Q4(b)(iii)); the n-InAs case where \(E_F\) is pinned above \(E_C\) (2025 Q4(c)); tunnelling ohmic contacts.</li>
+</ol></div>
+
+<h2>1 · The three energies you line up</h2>
+<p>All three are measured down from the vacuum level (an electron at rest just outside the material) and quoted in volts; multiply by \(e\) for energy.</p>
+<table class="summary">
+<tr><th>Symbol</th><th>Meaning</th><th>Depends on doping?</th></tr>
+<tr><td>\(\phi_m\)</td><td>Metal work function: \(E_F\) (metal) to vacuum</td><td>No (material constant)</td></tr>
+<tr><td>\(\chi\)</td><td>Electron affinity: \(E_C\) to vacuum (Si 4.01 V in L12, L13 and 2026; 4.05 V in 2016–2024 papers)</td><td>No (material constant)</td></tr>
+<tr><td>\(\phi_s\)</td><td>Semiconductor work function: \(E_F\) to vacuum</td><td><b>Yes</b>, through where \(E_F\) sits</td></tr>
+</table>
+<div class="fbox wide"><div class="f">\[\phi_n = \frac{E_C-E_F}{e} = \frac{k_BT}{e}\ln\frac{N_C}{N_d},\qquad \phi_s = \chi + \phi_n\]</div>
+<div class="fnote"><span class="tag sheet">ON SHEET</span> (the ln part) <span class="tag mem">MEMORISE</span> (\(\phi_s\)). n-type. From \(n = N_Ce^{-(E_C-E_F)/k_BT}\) with \(n = N_d\).</div></div>
+<div class="fbox wide"><div class="f">\[\phi_p = \frac{E_F-E_V}{e} = \frac{k_BT}{e}\ln\frac{N_V}{N_a},\qquad \phi_s = \chi + \frac{E_g}{e} - \phi_p\]</div>
+<div class="fnote"><span class="tag sheet">ON SHEET</span> (the ln part) <span class="tag mem">MEMORISE</span> (\(\phi_s\)). p-type: \(E_V\) sits \(e\chi + E_g\) below vacuum, and \(E_F\) is \(e\phi_p\) above \(E_V\).</div></div>
+<div class="box intuition"><div class="bt">Intuition</div>
+Electrons flow "downhill" to the side with the <b>bigger work function</b> (lower \(E_F\)). Ask whether that empties or fills the semiconductor surface of its <i>majority</i> carriers. On n-type, \(\phi_m &gt; \phi_s\) pulls electrons out: depletion. On p-type, \(\phi_m &lt; \phi_s\) pushes electrons in and fills holes: depletion of holes.</div>
+
+<h2>2 · Schottky or ohmic? (ideal contacts, no interface states)</h2>
+<table class="summary">
+<tr><th></th><th>n-type</th><th>p-type</th></tr>
+<tr><td>\(\phi_m &gt; \phi_s\)</td><td><b>Schottky</b>: electrons leave, bands bend <i>up</i>, depletion</td><td><b>Ohmic</b>: electrons leave, holes accumulate, bands bend <i>up</i></td></tr>
+<tr><td>\(\phi_m &lt; \phi_s\)</td><td><b>Ohmic</b>: electrons accumulate, bands bend <i>down</i></td><td><b>Schottky</b>: electrons enter and fill holes, holes depleted, bands bend <i>down</i></td></tr>
+</table>
+<p>To <b>design</b> a contact, compare \(\phi_m\) with \(\phi_s\) (which depends on doping). Worked check, 2019 Q4(a): p-Si, \(N_a = 10^{24}\) m⁻³, \(\chi = 4.05\), \(E_g = 1.12\), \(N_V = 1.04\times10^{25}\): \(\phi_p = 0.0259\ln 10.4 = 0.061\) V, \(\phi_s = 4.05 + 1.12 - 0.061 = 5.11\) V. A metal with \(\phi_m = 4.6\) V has \(\phi_m &lt; \phi_s\) on p-type: <b>Schottky</b>. To make it ohmic, \(\phi_m\) must rise above 5.11 V (by ≳ 0.51 V).</p>
+
+<h2>3 · Barrier heights and built-in potential</h2>
+<p>The barrier height is defined <b>at the interface</b>, with the vacuum level continuous there. The metal \(E_F\) is \(e\phi_m\) below vacuum; \(E_C(0)\) is \(e\chi\) below vacuum, so for n-type:</p>
+<div class="fbox wide"><div class="f">\[\phi_{B0} = \phi_m - \chi\ \ (\text{n-type, electrons}),\qquad V_{bi} = \phi_{B0}-\phi_n = \phi_m - \phi_s\]</div>
+<div class="fnote"><span class="tag mem">MEMORISE</span><span class="tag derive">DERIVE</span> \(e\phi_{B0}\) = barrier for an electron <i>in the metal</i>, set by the two materials only: independent of doping and bias. \(eV_{bi}\) = barrier for an electron <i>in the semiconductor</i> = band bending. Papers also call it \(V_0\) (2025 and 2026).</div></div>
+<div class="fbox wide"><div class="f">\[\phi_{Bp0} = \chi + \frac{E_g}{e} - \phi_m\ \ (\text{p-type, holes}),\qquad V_{bi} = \phi_{Bp0}-\phi_p = \phi_s - \phi_m\]</div>
+<div class="fnote"><span class="tag mem">MEMORISE</span><span class="tag derive">DERIVE</span> <b>Not on the sheet.</b> Derive from the diagram: \(E_V(0)\) is \(e\chi + E_g\) below vacuum and the metal \(E_F\) is \(e\phi_m\) below vacuum, so \(E_F^{m}-E_V(0) = e(\chi + E_g/e - \phi_m)\). The hole barrier is measured <i>down</i> from the metal \(E_F\).</div></div>
+<div class="fbox wide"><div class="f">\[\phi_{B0} + \phi_{Bp0} = \frac{E_g}{e}\qquad(\text{same metal, same semiconductor})\]</div>
+<div class="fnote"><span class="tag derive">DERIVE</span> The two band edges are \(E_g\) apart. Tungsten on Si (\(\phi_m = 4.55\) V): 0.54 V for electrons and 0.58 V for holes, sum 1.12 V. A quick check on any answer.</div></div>
+
+<div class="box skeleton"><div class="bt">Drawing the band diagram (do it in this order)</div>
+<ol>
+<li>Draw the metal and the semiconductor on one <b>flat \(E_F\)</b> line.</li>
+<li>Far from the interface place \(E_C\) at \(e\phi_n\) above \(E_F\) (n-type) or \(E_V\) at \(e\phi_p\) below \(E_F\) (p-type); the other edge \(E_g\) away; vacuum level \(e\chi\) above \(E_C\).</li>
+<li>At the interface place \(E_C(0)\) (n-type) at \(e\phi_{B0}\) above the metal \(E_F\), or \(E_V(0)\) (p-type) at \(e\phi_{Bp0}\) below it.</li>
+<li>Join with a smooth parabola over the depletion width \(W\); the vacuum level follows in parallel (so \(\chi\) is constant at every \(x\)). Label \(V_{bi}\) as the vertical gap between the interface and neutral band edges.</li>
+</ol></div>
+<ul>
+<li><b>Sign of the bend.</b> n-type Schottky: bands up towards the metal. p-type Schottky: bands down. Ohmic: the opposite bend, with majority carriers sitting at or past the band edge near the interface.</li>
+<li>Equal and opposite sheets: ionised donors (or acceptors) in the semiconductor, and a thin sheet of electrons (or holes) on the metal.</li>
+</ul>
+
+<h2>4 · The depletion region: one-sided junction electrostatics</h2>
+<figure><img src="figs/08_rho_E_V.svg" style="width:68%">
+<figcaption>Poisson on a box of charge, interface at \(x = 0\), metal at \(x &lt; 0\) with \(V = 0\). <b>n-type (left):</b> \(\rho = +eN_d\) for \(0 &lt; x &lt; W\), balanced by a negative sheet on the metal. The field is a triangle, negative (along \(-x\), semiconductor to metal), largest in magnitude at \(x=0\). \(V\) rises parabolically from 0 to \(V_{bi}\), with zero slope at \(x = W\). <b>p-type (right):</b> every sign flips: \(\rho = -eN_a\), field along \(+x\), neutral semiconductor at \(V = -V_{bi}\).</figcaption></figure>
+
+<div class="fbox wide"><div class="f">\[\frac{d\mathcal{E}}{dx} = \frac{eN_d}{\varepsilon_s},\qquad \mathcal{E}(x) = -\frac{eN_d}{\varepsilon_s}(W-x),\qquad \mathcal{E}_{max} = \mathcal{E}(0) = -\frac{eN_dW}{\varepsilon_s} = -\frac{2(V_{bi}-V_a)}{W}\]</div>
+<div class="fnote"><span class="tag sheet">ON SHEET</span> Poisson (rearranged; \(\varepsilon_s = \varepsilon_r\varepsilon_0\), \(\varepsilon_r\) of the semiconductor) <span class="tag derive">DERIVE</span> the field and \(\mathcal{E}_{max}\). Lecture notation: \(x_n = W\).</div></div>
+<div class="fbox wide"><div class="f">\[V(x) = \frac{eN_d}{2\varepsilon_s}\left[W^2-(W-x)^2\right],\qquad V_{bi}-V_a = \frac{eN_dW^2}{2\varepsilon_s} = \tfrac12|\mathcal{E}_{max}|W\]</div>
+<div class="fnote"><span class="tag derive">DERIVE</span> Voltage = area of the field triangle. With \(V=0\) in the metal and \(V = V_{bi}-V_a\) in the neutral semiconductor.</div></div>
+<div class="box skeleton"><div class="bt">Derivation skeleton: "starting from Poisson, find the depletion width" (2025 Q4(b)(ii), 2024 Q4(d)(ii))</div>
+<ol>
+<li>Depletion approximation: \(\rho = +eN_d\) for \(0&lt;x&lt;W\), zero for \(x&gt;W\) (all donors ionised, no free electrons in the depleted region, sharp edge).</li>
+<li>\(d\mathcal{E}/dx = eN_d/\varepsilon_s\). Integrate once, with \(\mathcal{E}(W) = 0\): \(\mathcal{E} = -(eN_d/\varepsilon_s)(W-x)\).</li>
+<li>\(dV/dx = -\mathcal{E}\). Integrate again with \(V(0) = 0\): \(V(x) = (eN_d/2\varepsilon_s)[W^2-(W-x)^2]\).</li>
+<li>At \(x = W\), \(V = V_{bi}\) (or \(V_{bi}-V_a\) under bias): this fixes the width.</li>
+</ol></div>
+<div class="fbox wide"><div class="f">\[W = \left[\frac{2\varepsilon_s(V_{bi}-V_a)}{eN_d}\right]^{1/2}\]</div>
+<div class="fnote"><span class="tag mem">MEMORISE</span><span class="tag derive">DERIVE</span> n-type. Identical to the one-sided p-n result (06). <b>p-type:</b> replace \(N_d\) by \(N_a\); \(V_a\) is now the semiconductor's voltage relative to the metal.</div></div>
+<div class="fbox wide"><div class="f">\[\frac{1}{C'^2} = \frac{2(V_{bi}+V_R)}{e\varepsilon_sN_d},\quad C' = \frac{\varepsilon_s}{W}\]</div>
+<div class="fnote"><span class="tag mem">MEMORISE</span> Per unit area, \(C' = dQ'/dV_R\): charge changes at the depletion edge, so a parallel plate of gap \(W\).</div></div>
+<div class="box intuition"><div class="bt">Reading a field sketch backwards (2018 Q4(a))</div>
+Given \(\mathcal{E}(x)\): if it is a straight line falling to zero at the depletion edge, the space charge is uniform. The sign of the <b>slope</b> \(d\mathcal{E}/dx = \rho/\varepsilon_s\) gives the sign of the charge: positive slope means \(\rho &gt; 0\), donors, <b>n-type</b>. The slope magnitude gives \(N_d\), and the area of the triangle gives \(V_{bi}\). Then \(\phi_m = \phi_s + V_{bi}\) with \(\phi_s = \chi + \phi_n\) from \(N_C\), \(N_d\).</div>
+<ul>
+<li><b>Measuring \(\phi_B\) from C–V:</b> plot \(1/C'^2\) against \(V_R\): a straight line (uniform doping) whose <b>slope</b> gives \(N_d\) (slope \(= 2/e\varepsilon_sN_d\)) and whose <b>intercept on the voltage axis is \(-V_{bi}\)</b>. Then \(\phi_n\) follows from \(N_d\) via \(\phi_n = (k_BT/e)\ln(N_C/N_d)\) and \(\phi_{B} = V_{bi} + \phi_n\) (p-type: \(\phi_{Bp} = V_{bi}+\phi_p\)). This is the capacitance method for the measured barrier; the other is from \(J_{sT}\) (Section 6).</li>
+<li><b>Depletion width scale:</b> \(W \propto N^{-1/2}\). Higher doping means a thinner depletion region and larger \(C'\) (2024 Q4(d)(iii)).</li>
+</ul>
+
+<h2>5 · Bias: which barrier moves?</h2>
+<figure><img src="figs/08_biased.svg" style="width:90%">
+<figcaption>n-type Schottky diode, \(V_a\) = metal relative to semiconductor. The two Fermi levels are separated by \(eV_a\) (metal \(E_F\) <b>down</b> by \(eV_a\) in forward bias). The metal-side barrier \(e\phi_{B0}\) is the same in all three panels. The semiconductor-side barrier \(e(V_{bi}-V_a)\) falls in forward bias and rises in reverse. Green: metal to semiconductor flux (constant). Red: semiconductor to metal flux (changes with bias). Arrow lengths show relative flux.</figcaption></figure>
+<table class="summary">
+<tr><th>Bias</th><th>\(E_{F,m}\)</th><th>Semiconductor-side barrier</th><th>\(W\)</th><th>Current</th></tr>
+<tr><td>Forward, \(V_a&gt;0\) (metal +)</td><td>down by \(eV_a\)</td><td>\(e(V_{bi}-V_a)\), lowered</td><td>smaller</td><td>large: \(s\to m\) flux grows as \(e^{eV_a/k_BT}\)</td></tr>
+<tr><td>Reverse, \(V_a=-V_R\) (metal −)</td><td>up by \(eV_R\)</td><td>\(e(V_{bi}+V_R)\), raised</td><td>larger</td><td>small: only the fixed \(m\to s\) flux over \(e\phi_{B0}\)</td></tr>
+</table>
+<p>Everything in Section 4 holds with \(V_{bi}\to V_{bi}-V_a\). <b>\(V_{bi}\) itself is fixed</b> by the materials and doping; it is the <i>barrier</i> \(e(V_{bi}-V_a)\) that the bias changes. For <b>p-type</b>, forward bias makes the <i>semiconductor</i> positive and the hole barrier is \(e(V_{bi}-V_a)\); the forward current flows from semiconductor to metal.</p>
+
+<h2>6 · Current: thermionic emission</h2>
+<p>Two opposing electron fluxes cross the interface (on n-type):</p>
+<ul>
+<li><b>Semiconductor → metal:</b> conduction-band electrons with enough energy to climb \(e(V_{bi}-V_a)\). Grows as \(e^{eV_a/k_BT}\).</li>
+<li><b>Metal → semiconductor:</b> metal electrons climbing \(e\phi_{B0}\). This barrier never changes, so the flux is constant, and it must equal the other flux at \(V_a = 0\) (net current zero).</li>
+</ul>
+<div class="box skeleton"><div class="bt">Derivation sketch (shows where \(A^*T^2\) comes from)</div>
+<ol>
+<li>Boltzmann factor to the interface: \(n(0) = N_de^{-e(V_{bi}-V_a)/k_BT}\). With \(N_d = N_Ce^{-e\phi_n/k_BT}\) and \(V_{bi}+\phi_n = \phi_{B0}\): \(n(0) = N_Ce^{-e\phi_{B0}/k_BT}e^{eV_a/k_BT}\).</li>
+<li>Kinetic theory: flux onto a plane \(= n\bar v/4\), with mean speed \(\bar v = (8k_BT/\pi m^*)^{1/2}\). Every electron reaching the interface enters the metal: \(J_{s\to m} = en(0)\bar v/4\).</li>
+<li>With \(N_C = 2(2\pi m^*k_BT/h^2)^{3/2}\): \(eN_C\bar v/4 = A^*T^2\).</li>
+<li>\(J_{m\to s}\) is bias-independent and equals \(J_{s\to m}\) at \(V_a=0\), so \(J_{m\to s} = A^*T^2e^{-e\phi_{B0}/k_BT}\). Net \(J = J_{s\to m}-J_{m\to s}\).</li>
+</ol></div>
+<div class="fbox wide"><div class="f">\[J = J_{sT}\left[\exp\!\left(\frac{eV_a}{\eta k_BT}\right)-1\right],\qquad J_{sT} = A^*T^2\exp\!\left(-\frac{e\phi_B}{k_BT}\right),\qquad A^* = \frac{4\pi em^*k_B^2}{h^3} = 1.2\times10^{6}\,\frac{m^*}{m_e}\ \text{A m}^{-2}\text{K}^{-2}\]</div>
+<div class="fnote"><span class="tag mem">MEMORISE</span> <b>Neither the diode equation nor \(A^*\) is on the sheet</b> (2026 Q3(b)(i) wanted a diode equation from memory). \(\eta = 1\) for ideal thermionic emission; \(\phi_B = \phi_{B0}\) for the ideal contact or the <i>measured</i> value \(\phi_{Bn}\) when given. \(A^* = 120\ (m^*/m_e)\) A cm⁻² K⁻² = \(1.2\times10^6\) A m⁻² K⁻² (Si n-type: 114 A cm⁻² K⁻², 1.1×10⁶ A m⁻² K⁻² as quoted in Examples 4 Q7(d)). <b>p-type:</b> \(\phi_B\to\phi_{Bp0}\) with the hole \(A^*\).</div></div>
+<p>The same shape as the p-n diode, but \(J_{sT}\) depends only on the barrier height and \(T\), <b>not</b> on doping, lifetime or \(L\).</p>
+
+<h3>Why the ideality factor rises above 1 (Examples 4 Q7)</h3>
+<p>\(\eta = 1\) needs pure thermionic emission over a fixed barrier. The lecture/lab picture (Fig. 7 of Examples 4) lists four forward-bias transport mechanisms; every one except the first adds current that does not scale as \(e^{eV_a/k_BT}\) or makes the barrier depend on bias, and so raises \(\eta\):</p>
+<ol>
+<li><b>Thermionic emission</b> of majority electrons over the top of the barrier: \(\eta = 1\). Dominates in moderately doped material at room temperature and bias well above \(k_BT/e\).</li>
+<li><b>Tunnelling</b> (thermionic-field or field emission) through the thin upper part of the barrier: more important with heavier doping (\(W\propto N^{-1/2}\)) and at lower \(T\), where fewer electrons reach the top. Raises \(\eta\); at very heavy doping the contact becomes ohmic.</li>
+<li><b>Recombination in the depletion region</b>: electrons and holes recombine through mid-gap states in the barrier region. Current \(\propto e^{eV_a/2k_BT}\), i.e. \(\eta\to2\); matters at low forward bias, in wide-gap material and in poor-quality interfaces.</li>
+<li><b>Minority-carrier (hole) injection</b> into the neutral semiconductor: only significant at high bias in a Schottky diode with a high barrier; it adds a diffusion component with its own stored charge and degrades the fast-switching advantage.</li>
+</ol>
+<p>Further bias dependence: the interface field <b>lowers the barrier</b> slightly (image force, the "Schottky effect" of Fig. 7), more so in reverse, so the real reverse current does not saturate, and interface layers or states also add to \(\eta\). A lightly doped, wide-barrier junction is closer to ideal; a heavily doped one (thin \(W\), tunnelling) is not (2024 Q4(d)(iii): the \(10^{25}\) m⁻³ diode is less ideal than the \(10^{23}\) m⁻³ one). For a p-n diode, \(\eta\) lies between 1 (diffusion current, low-level injection) and 2 (recombination in the depletion region, or high-level injection), see 07.</p>
+
+<h2>7 · Real barriers: Fermi-level pinning</h2>
+<p>Measured barrier heights depend only weakly on the metal (typically 0.6–0.9 V on n-Si and n-GaAs). A real interface has a high density of charged <b>interface (surface) states</b> in the gap, which hold charge and fix, or "pin", the Fermi level at the interface at roughly the same energy whatever the metal. Then \(\phi_B\) is set by the pinning level, not by \(\phi_m - \chi\), and the barrier is obtained by measurement (C–V or I–V). Tungsten on n-Si: ideal 0.54 V, measured 0.67 V.</p>
+<ul>
+<li><b>Two metals, same barrier (2025 Q4(b)(iii)):</b> pinning by interface states. A metal with \(\phi_m = 4.8\) V gives the same \(\phi_B\) as one with 5 V on GaAs.</li>
+<li><b>Pinned at a given value (2024 Q4(d)(iii)):</b> draw the junction with \(E_C(0)\) at that \(\phi_B\) above the metal \(E_F\) (the barrier is now a measured number, not \(\phi_m - \chi\)); \(V_{bi} = \phi_B - \phi_n\) still.</li>
+<li><b>InAs (2025 Q4(c)):</b> the pinning level lies <b>above \(E_C\)</b> for almost any metal. The bands bend <i>down</i> at the interface, \(E_C\) falls below \(E_F\), electrons accumulate in a surface layer, and there is no depletion region: every metal gives an <b>ohmic</b> contact on n-InAs. Draw \(E_F\) flat and above \(E_C(0)\), with n-type bulk (\(E_F\) just under \(E_C\) far away).</li>
+</ul>
+
+<h2>8 · Ohmic contacts</h2>
+<p>An ohmic contact passes current both ways with a small, linear voltage drop. Two routes:</p>
+<figure><img src="figs/08_ohmic.svg" style="width:74%">
+<figcaption>Ohmic contacts to n-type material. <b>(a)</b> \(\phi_m&lt;\phi_s\) (here \(\phi_{B0}&lt;\phi_n\)): the bands bend down, \(E_C\) dips below \(E_F\) at the surface, electrons accumulate and cross freely both ways. <b>(b)</b> A Schottky barrier on heavily doped n⁺ material: the barrier \(e\phi_{B0}\) is still there but only a few nm wide, so electrons tunnel through in both directions.</figcaption></figure>
+<ol>
+<li><b>No depletion region.</b> Choose \(\phi_m &lt; \phi_s\) on n-type or \(\phi_m &gt; \phi_s\) on p-type (table in Section 2). Pinning (Section 7) often defeats this.</li>
+<li><b>Tunnelling contact</b> (what is used in practice, e.g. metal on n⁺ or p⁺ regions): dope very heavily under the metal. Since \(W\propto N^{-1/2}\), for \(V_{bi} = 0.6\) V (lecture numbers): \(W = 0.28\ \mu\)m at \(N_d = 10^{16}\) cm⁻³, 8.8 nm at \(10^{19}\) cm⁻³ and 2.8 nm at \(10^{20}\) cm⁻³. Carriers tunnel through a barrier a few nm thick, so the resistance is low although the barrier is still present: thinner is lower resistance. Same for p-type with holes.</li>
+</ol>
+<p>Uses of ohmic contacts: base, emitter, collector, source and drain contacts, where current must be controlled by the device and not the contact.</p>
+
+<h2>9 · Schottky diode vs p-n diode</h2>
+<table class="summary">
+<tr><th></th><th>Schottky diode</th><th>p-n diode</th></tr>
+<tr><td>Current carried by</td><td>majority carriers over the barrier (thermionic emission)</td><td>minority carriers injected, then diffusing and recombining</td></tr>
+<tr><td>Saturation current</td><td>\(J_{sT} = A^*T^2e^{-e\phi_B/k_BT}\), typ. 10⁻⁵ A/cm² in Si</td><td>\(J_s\) from (07), typ. 10⁻¹⁰ A/cm² in Si</td></tr>
+<tr><td>\(T\) dependence of \(J_s\)</td><td>\(J_{sT}\propto T^2e^{-e\phi_B/k_BT}\)</td><td>\(J_s\propto n_i^2\propto T^3e^{-E_g/k_BT}\)</td></tr>
+<tr><td>Forward turn-on</td><td>0.2–0.3 V at typical currents</td><td>0.6–0.7 V</td></tr>
+<tr><td>Reverse leakage</td><td>larger, by \(J_{sT}/J_s\) (~10⁵ in the lecture example)</td><td>smaller</td></tr>
+<tr><td>Switching</td><td>fast: no injected minority charge, no diffusion capacitance</td><td>slower: stored charge must recombine or be extracted</td></tr>
+</table>
+<figure><img src="figs/08_iv_compare.svg" style="width:46%">
+<figcaption>Ideal forward characteristics (semilog) for the lecture's W–Si Schottky diode (\(\phi_{Bn} = 0.67\) V, \(J_{sT} = 6\times10^{-6}\) A/cm²) and the p-n junction of Example 11.A (\(J_s = 1.3\times10^{-10}\) A/cm²). Same slope \(e/k_BT\); the Schottky curve is shifted left, carrying the same current at a forward bias \((k_BT/e)\ln(J_{sT}/J_s) \approx 0.34\) V lower.</figcaption></figure>
+<ul>
+<li>Uses of Schottky diodes: fast, low-drop rectifiers; clamps that stop bipolar transistors saturating; microwave detectors and mixers; the <b>MESFET gate</b> (11).</li>
+<li><b>Temperature (2026 Q4(b)(ii)):</b> use the scalings \(J_{s}^{pn}\propto T^3e^{-E_g/k_BT}\) and \(J_{sT}\propto T^2e^{-e\phi_B/k_BT}\), and remember the diode exponent \(e^{eV/k_BT}\) also changes with \(T\). The p-n saturation current has the larger activation energy (\(E_g\) vs \(e\phi_B\)) so it grows faster with \(T\).</li>
+</ul>
+
+<div class="box example"><div class="bt">Worked example (2025 Q4(b),(c); 2026 Q4(b); numbers recomputed)</div>
+<b>2025 Q4(b).</b> Metal \(\phi_m = 5\) V on n-GaAs: \(N_d = 10^{22}\) m⁻³ (Te donors), \(\chi = 4.07\) V, \(E_g = 1.43\) eV, \(\varepsilon_r = 13.1\), \(N_C = 4.7\times10^{23}\) m⁻³, \(T = 300\) K.<br>
+(i) Donors ⇒ n-type; \(\phi_m = 5 &gt; \phi_s\), so Schottky. \(\phi_n = 0.02585\ln(4.7\times10^{23}/10^{22}) = 0.0995\) V; \(\phi_s = 4.07 + 0.0995 = 4.17\) V; \(V_0 = \phi_m - \phi_s = \mathbf{0.83\ V}\) (so \(\phi_{B0} = 0.93\) V). Check: the bands bend up by 0.83 eV; \(E_C(0)\) is 0.93 eV above \(E_F\).<br>
+(ii) Poisson: \(W = \left[\dfrac{2\varepsilon_0\varepsilon_rV_0}{eN_d}\right]^{1/2} = \left[\dfrac{2\times8.854\times10^{-12}\times13.1\times0.83}{1.602\times10^{-19}\times10^{22}}\right]^{1/2} = \mathbf{347\ nm}\).<br>
+(iii) Same \(\phi_B\) for \(\phi_m = 4.8\) V: Fermi-level pinning by interface states. (c) n-InAs: pinning above \(E_C\), accumulation, ohmic.<br>
+<b>2026 Q4(b).</b> Schottky: \(J_{sT} = 4\times10^{-8}\), p-n: \(J_s = 3\times10^{-12}\) A/cm² at 300 K, area \(7\times10^{-4}\) cm², \(I = 0.8\) mA.<br>
+(i) \(J = 0.8\text{ mA}/7\times10^{-4}\text{ cm}^2 = 1.14\) A/cm². \(V_a = (k_BT/e)\ln(J/J_s)\): Schottky \(0.02585\ln(2.86\times10^7) = \mathbf{0.444\ V}\); p-n \(0.02585\ln(3.8\times10^{11}) = \mathbf{0.689\ V}\).<br>
+(ii) At 400 K, \(k_BT = 0.03447\) eV: \(J_{sT}\to4\times10^{-8}\,(4/3)^2\exp\!\left[-0.82\left(\tfrac{1}{0.03447}-\tfrac{1}{0.02585}\right)\right] = 2.0\times10^{-4}\) A/cm²; \(J_s\to3\times10^{-12}(4/3)^3\exp\!\left[-1.12\left(\tfrac{1}{0.03447}-\tfrac{1}{0.02585}\right)\right] = 3.6\times10^{-7}\) A/cm². Holding each \(V_a\): \(I_{Sch}\approx2.0\times10^{-4}\,(e^{0.444/0.03447}-1)\times7\times10^{-4} \approx \mathbf{54\ mA}\) (×68), \(I_{pn}\approx\mathbf{0.12\ A}\) (×152). The p-n current rises faster.</div>
+
+<div class="box assume"><div class="bt">Standard assumptions to state</div>
+Ideal clean interface: no interface states or interfacial layer (so \(\phi_{B0} = \phi_m - \chi\)) · all donors (acceptors) ionised · non-degenerate doping (Boltzmann statistics) · depletion approximation with an abrupt edge · metal charge is a surface sheet, so all band bending is in the semiconductor · all applied voltage drops across the depletion region · current by thermionic emission only (no tunnelling, no image-force lowering, no recombination), \(\eta = 1\) · room temperature (state \(T\) used).</div>
+
+<div class="box traps"><div class="bt">Common traps</div>
+<ul>
+<li><b>n or p?</b> Read the dopant. Al, B, Ga are acceptors in Si or Ge (p-type): 2019 and 2024 both did this. For p-type, use \(\phi_s = \chi + E_g/e - \phi_p\), and the contact is Schottky when \(\phi_m &lt; \phi_s\).</li>
+<li>\(\phi_s\) depends on doping, \(\phi_{B0}\) does not. Compare \(\phi_m\) with \(\phi_s\) (not with \(\chi\)) to decide Schottky vs ohmic; use \(\phi_m - \chi\) only for the barrier.</li>
+<li>\(e\phi_{B0}\) is measured from the <b>metal</b> \(E_F\) to the interface band edge; \(eV_{bi}\) is the band bending. \(V_{bi} = \phi_{B0}-\phi_n\) is the n-type form; for p-type it is \(\phi_{Bp0}-\phi_p = \phi_s - \phi_m\).</li>
+<li>Bias sign: for n-type forward = metal positive; for p-type forward = semiconductor positive. Positive voltage lowers that side's energy levels in the band diagram.</li>
+<li>Only the semiconductor-side barrier \(e(V_{bi}-V_a)\) changes with bias; \(e\phi_{B0}\) stays the same, and so does \(V_{bi}\).</li>
+<li>Units: \(A^*\) is quoted in A cm⁻² K⁻² (×10⁴ for A m⁻² K⁻²); \(N\) in m⁻³ for SI formulas.</li>
+<li>Electron affinity of Si is 4.01 V in the lecture, 4.05 V in 2016–2024 papers: use what the question gives.</li>
+<li>The p-n saturation current scales as \(T^3e^{-E_g/k_BT}\), not \(T^2e^{-e\phi_B/k_BT}\); do not mix the two.</li>
+</ul></div>
+
+<div class="box lowprio"><div class="bt">Lower priority</div>
+The explicit image-force barrier-lowering formula (know the idea) · tables of metal work functions (values are given in questions) · full thermionic-field-emission theory · the Cheung/Norde extraction of \(\eta\) from the lab data.</div>
+
+<h2>Formula summary</h2>
+<table class="summary">
+<tr><th>Formula</th><th>Source</th><th>Use</th></tr>
+<tr><td>\(\phi_n = (k_BT/e)\ln(N_C/N_d)\); \(\phi_p = (k_BT/e)\ln(N_V/N_a)\)</td><td><span class="tag sheet">ON SHEET</span></td><td>Fermi level below \(E_C\) / above \(E_V\)</td></tr>
+<tr><td>\(\phi_s = \chi + \phi_n\) (n); \(\phi_s = \chi + E_g/e - \phi_p\) (p)</td><td><span class="tag mem">MEMORISE</span></td><td>Semiconductor work function</td></tr>
+<tr><td>\(\phi_{B0} = \phi_m - \chi\) (n); \(\phi_{Bp0} = \chi + E_g/e - \phi_m\) (p)</td><td><span class="tag mem">MEMORISE</span></td><td>Ideal barrier heights; \(\phi_{B0}+\phi_{Bp0} = E_g/e\)</td></tr>
+<tr><td>\(V_{bi} = \phi_{B0} - \phi_n = \phi_m - \phi_s\) (n); \(\phi_s - \phi_m\) (p)</td><td><span class="tag mem">MEMORISE</span></td><td>Built-in potential (= \(V_0\))</td></tr>
+<tr><td>\(\nabla^2V = -\rho/\varepsilon_0\varepsilon_r\)</td><td><span class="tag sheet">ON SHEET</span></td><td>Start of the \(\mathcal{E}\), \(W\) derivation</td></tr>
+<tr><td>\(\mathcal{E}_{max} = -eN_dW/\varepsilon_s = -2(V_{bi}-V_a)/W\)</td><td><span class="tag derive">DERIVE</span></td><td>Peak field at the interface</td></tr>
+<tr><td>\(W = [2\varepsilon_s(V_{bi}-V_a)/eN]^{1/2}\)</td><td><span class="tag mem">MEMORISE</span> <span class="tag derive">DERIVE</span></td><td>Depletion width (\(N_d\) or \(N_a\))</td></tr>
+<tr><td>\(C' = \varepsilon_s/W\); \(1/C'^2 = 2(V_{bi}+V_R)/e\varepsilon_sN\)</td><td><span class="tag mem">MEMORISE</span></td><td>Slope gives \(N\); intercept gives \(-V_{bi}\) (hence \(\phi_B\))</td></tr>
+<tr><td>\(J = J_{sT}[e^{eV_a/\eta k_BT}-1]\), \(J_{sT} = A^*T^2e^{-e\phi_B/k_BT}\)</td><td><span class="tag mem">MEMORISE</span></td><td>Thermionic emission current</td></tr>
+<tr><td>\(A^* = 4\pi em^*k_B^2/h^3 = 1.2\times10^6\,(m^*/m_e)\) A m⁻² K⁻²</td><td><span class="tag mem">MEMORISE</span></td><td>Richardson constant</td></tr>
+<tr><td>\(J_s^{pn}\propto T^3e^{-E_g/k_BT}\) vs \(J_{sT}\propto T^2e^{-e\phi_B/k_BT}\)</td><td><span class="tag mem">MEMORISE</span></td><td>Temperature scaling (2026 Q4(b))</td></tr>
+</table>
+<p class="small muted"><span class="tag sheet">ON SHEET</span> printed on the 3B5 Sheet of Formulae and Constants (or one rearrangement of a formula printed there) · <span class="tag mem">MEMORISE</span> needed from memory · <span class="tag derive">DERIVE</span> the derivation itself is examined; know the steps.</p>

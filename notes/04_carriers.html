@@ -1,0 +1,184 @@
+<!-- footer: Carriers, doping and the Hall effect -->
+<h1 class="note-title">04 · Electrons, holes, doping and the Hall effect</h1>
+<p class="subtitle">Lectures 7–8 and L9 §1 · how many carriers there are, where \(E_F\) sits, how they freeze out and drift, and how the Hall effect measures them</p>
+<div class="badges"><span>Exam frequency: 11 of 11 papers (2015–2026)</span><span>Lectures: L7, L8, L9 §1 · Examples 2</span><span>Priority: Very high</span></div>
+
+<h2>The big picture</h2>
+<p>A semiconductor has a full valence band (VB) and an empty conduction band (CB) separated by a gap \(E_g\). Only two thin regions matter: the bottom of the CB, where excited electrons sit, and the top of the VB, where the missing electrons (<b>holes</b>) sit. A hole behaves like a particle of charge \(+e\) and <i>positive</i> mass (03).</p>
+<p>Counting carriers is always one recipe: <b>number of states × probability each is occupied</b>. Because \(E_F\) is many \(k_BT\) from both band edges, the Fermi–Dirac tail is a Boltzmann exponential, so \(n\) and \(p\) are each "a big constant × \(e^{-\text{distance to }E_F/k_BT}\)". Multiply them and \(E_F\) cancels: \(np = n_i^2\). <b>Doping moves \(E_F\); it never changes \(np\).</b></p>
+<p>Once \(n\) and \(p\) are known, the conductivity is \(\sigma = e(n\mu_e + p\mu_h)\), and the Hall effect measures the sign and density of the majority carrier. (The datasheet writes the electric field as ε; here it is \(\mathcal{E}\), to avoid confusion with permittivity.)</p>
+
+<div class="box examined"><div class="bt">How it's examined (most frequent first)</div>
+<ol>
+<li><b>Fermi level from doping:</b> given \(N_C\) or \(N_V\) (or \(m^*\), or \(n_i\) and \(E_g\)) and a doping, find \(n\), \(p\) (majority and minority) and \(E_F\) relative to \(E_C\), \(E_V\) or \(E_{Fi}\) (2018 Q2(d), 2019 Q1(c), 2023 Q1(a) and Q2(a), 2026 Q1(a)). State: all dopants ionised, non-degenerate.</li>
+<li><b>Derive \(N_C\)</b> (or \(N_V\)) from DOS × Boltzmann, show \(np = n_i^2\), and find \(E_{Fi}\): show it is mid-gap plus \((k_BT/2)\ln(N_V/N_C)\) (2021 Q2(b), 2022 Q1(a)(ii)). The 2-D version, \(N_{C,2D}\) with its units, was 2023 Q1(b)(iii).</li>
+<li><b>Hall effect:</b> explain how it gives sign and density; derive \(V_H = IB/(pet)\) or \(R_H = 1/(qn)\); polarity of \(V_H\) from the geometry; get the doping, then \(E_F\), then \(\mu\) (2019 Q1, 2023 Q1(a), 2025, Examples 2 Q7).</li>
+<li><b>Conductivity, mobility, collision time:</b> \(\mu = J/(ne\mathcal{E})\), \(\tau = \mu m^*/e\), mean free path (2023 Q1(a)(ii)); how \(\mu\) varies with \(T\) and doping.</li>
+<li><b>Temperature dependence:</b> sketch \(\ln n\) (or \(\ln p\)) against \(1/T\), label freeze-out / extrinsic / intrinsic regions and <b>compare the three slopes</b> (2018 Q2(d)(ii)); \(n_i\) or \(\sigma\) at another temperature (Examples 2 Q6); compensated doping.</li>
+<li><b>Dopants:</b> which element, on which lattice site, gives a donor or acceptor, also in III–Vs such as InP (2023 Q2(a)(i)).</li>
+</ol></div>
+
+<h2>1 · Holes and the simplified band diagram</h2>
+<p>A completely full (or empty) band carries no current: the sum of all the \(\mathbf{k}\) vectors in it is zero. So only the VB top and CB bottom matter, and \(E_V\) is usually set to 0 so that \(E_g = E_C - E_V\). An electron reaches the CB by <b>thermal excitation</b>, by <b>doping</b> (atomic substitution) or by <b>photoexcitation</b>.</p>
+<p>Near the VB top \(d^2E/dk^2 &lt; 0\), so the electrons there have negative effective mass. It is easier to track the empty state, the <b>hole</b>:</p>
+<div class="fbox wide"><div class="f">\[k_h =-k_e,\qquad E_h = -E_e,\qquad v_h = v_e,\qquad m_h^* = -m_e^*(\mathrm{VB}) &gt; 0,\qquad \text{charge} = +e\]</div>
+<div class="fnote"><span class="tag mem">MEMORISE</span> Lecture eqs 7.2–7.6. The hole moves with the velocity of the missing electron but responds to fields as a positive, positive-mass particle: \(F = +e\mathcal{E} = m_h^*\,dv/dt\). Hole energy increases <i>downwards</i> on a band diagram.</div></div>
+
+<h2>2 · Counting carriers: \(n\), \(p\), \(N_C\), \(N_V\)</h2>
+<figure><img src="figs/04_carriers.svg" style="width:96%">
+<figcaption>Carrier counting, drawn from the real Fermi function and \(\sqrt{\ }\) density of states (equal masses; \(E_g\) and the DOS range are not to scale). <b>Left:</b> \(g(E)\propto\sqrt{E-E_C}\) in the CB and \(\sqrt{E_V-E}\) in the VB. <b>Middle:</b> \(f(E)\), equal to ½ at \(E_F\). <b>Right:</b> the product \(g f\) is a <b>hump</b>: zero at the edge (no states), then a rising \(\sqrt{\ }\) beaten by the falling exponential, peaking at \(E_C + k_BT/2\) and gone within a few \(k_BT\) (zoom, bottom right). The areas are \(n\) and \(p\). Intrinsic: equal areas. n-type: \(E_F\) closer to \(E_C\), so the electron area is exponentially larger and the hole area exponentially smaller, with the product unchanged.</figcaption></figure>
+
+<p>In the CB the density of states (the datasheet's total DOS for volume \(V\), with the energy measured from the band edge, \(E \to E - E_C\)) is \(g(E)\,dE = \dfrac{V}{2\pi^2\hbar^3}(2m_e^*)^{3/2}(E-E_C)^{1/2}dE\); in the VB it is \(\propto (E_V-E)^{1/2}\) with \(m_h^*\). The hole occupation is \(1 - f(E)\).</p>
+<div class="fbox wide"><div class="f">\[n = \frac{1}{V}\int_{E_C}^{\infty} g(E)f(E)\,dE = N_C\,e^{-(E_C-E_F)/k_BT},\qquad p = \frac{1}{V}\int_{-\infty}^{E_V} g(E)[1-f(E)]\,dE = N_V\,e^{-(E_F-E_V)/k_BT}\]</div>
+<div class="fnote"><span class="tag sheet">ON SHEET</span> Valid when \(E_C - E_F\) and \(E_F - E_V\) exceed about \(3k_BT\) (non-degenerate), so that \(f \approx e^{-(E-E_F)/k_BT}\). The datasheet prints the DOS and these two results; the integral below is what is examined.</div></div>
+<div class="fbox wide"><div class="f">\[N_C = 2\left(\frac{m_e^*k_BT}{2\pi\hbar^2}\right)^{3/2},\qquad N_V = 2\left(\frac{m_h^*k_BT}{2\pi\hbar^2}\right)^{3/2}\]</div>
+<div class="fnote"><span class="tag mem">MEMORISE</span><span class="tag derive">DERIVE</span> The "effective density of states": all the band states squashed into one level at the edge. Typical values \(N_C, N_V \sim 10^{23}\)–\(10^{25}\,\mathrm{m^{-3}}\) (Si: \(N_C = 2.8\times10^{25}\), \(N_V = 1.04\times10^{25}\); GaAs: \(N_C = 4.5\times10^{23}\), \(N_V = 9\times10^{24}\)). A heavier mass means more states. \(N\propto T^{3/2}\).</div></div>
+
+<div class="box skeleton"><div class="bt">Derivation: \(N_C\) from DOS × Boltzmann</div>
+<ol>
+<li>Write \(n = \frac{1}{V}\int_{E_C}^\infty g(E) f(E)\,dE\) with the CB DOS above, measured from \(E_C\).</li>
+<li>Since \(E - E_F \gg k_BT\) for every \(E \ge E_C\): \(f \approx e^{-(E-E_F)/k_BT} = e^{-(E-E_C)/k_BT}\,e^{-(E_C-E_F)/k_BT}\).</li>
+<li>Pull out the constant \(e^{-(E_C-E_F)/k_BT}\) and let \(u = (E-E_C)/k_BT\):<br>
+\(n = \dfrac{(2m_e^*)^{3/2}}{2\pi^2\hbar^3}\,e^{-(E_C-E_F)/k_BT}\,(k_BT)^{3/2}\displaystyle\int_0^\infty u^{1/2}e^{-u}\,du\).</li>
+<li>The standard integral is \(\Gamma(3/2) = \sqrt\pi/2\). (If the question writes \(x = \sqrt{E-E_C}\) it gives \(\int_0^\infty x^2e^{-\alpha x^2}dx = \tfrac14\sqrt{\pi/\alpha^3}\); same result.)</li>
+<li>Tidy: \(\dfrac{(2m^*)^{3/2}}{2\pi^2\hbar^3}\dfrac{\sqrt\pi}{2}(k_BT)^{3/2} = 2\left(\dfrac{m^*k_BT}{2\pi\hbar^2}\right)^{3/2} = N_C\).</li>
+<li>For holes use \(g_V \propto (E_V - E)^{1/2}\) with \(m_h^*\), \(1-f \approx e^{-(E_F-E)/k_BT}\), and integrate from \(-\infty\) to \(E_V\): the same steps give \(N_V\).</li>
+</ol></div>
+
+<h3 style="margin:10px 0 4px 0">The same idea in two dimensions (2023 Q1(b)(iii))</h3>
+<p>In a quantum well or 2-DEG the DOS per unit area is a <b>constant</b> above each sub-band edge (a step). Count states in an annulus of k-space, with spin: \(2\cdot\dfrac{A}{(2\pi)^2}\,2\pi k\,dk = \dfrac{A}{\pi}k\,dk\), and \(E - E_C = \hbar^2k^2/2m^*\) gives \(k\,dk = m^*dE/\hbar^2\), so \(g_{2D}\,dE = \dfrac{m^*A}{\pi\hbar^2}dE\). Then</p>
+<div class="fbox wide"><div class="f">\[n = \frac{g_{2D}}{A}\int_{E_C}^\infty e^{-(E-E_F)/k_BT}dE = N_{C,2D}\,e^{-(E_C-E_F)/k_BT},\qquad N_{C,2D} = \frac{m^*k_BT}{\pi\hbar^2}\ \ [\mathrm{m^{-2}}]\]</div>
+<div class="fnote"><span class="tag derive">DERIVE</span> Units are <b>m⁻²</b> (a sheet density; 2023 asked for them). Linear in \(T\), not \(T^{3/2}\). GaAs (\(m^* = 0.067m_e\), 300 K): \(N_{C,2D}\approx 7\times10^{15}\,\mathrm{m^{-2}}\).</div></div>
+
+<h2>3 · The law of mass action, \(n_i\) and the intrinsic Fermi level</h2>
+<div class="fbox wide"><div class="f">\[np = N_CN_V\,e^{-E_g/k_BT} = n_i^2\qquad\Rightarrow\qquad n_i = \sqrt{N_CN_V}\;e^{-E_g/2k_BT}\propto T^{3/2}e^{-E_g/2k_BT}\]</div>
+<div class="fnote"><span class="tag sheet">ON SHEET</span> \(np = n_i^2\) is printed. <span class="tag mem">MEMORISE</span> \(n_i\) in terms of \(N_C\), \(N_V\), \(E_g\) (multiply the two lines above; \(E_F\) cancels). Holds for <i>any</i> doping in equilibrium: \(p = n_i^2/n\). It fails out of equilibrium (light, injection; 05).</div></div>
+<p><b>Why \(np\) is fixed.</b> Raising \(E_F\) by \(\delta\) multiplies \(n\) by \(e^{\delta/k_BT}\) and divides \(p\) by the same factor. Physically it is a balance of thermal generation (set by the material and \(T\)) against recombination (\(\propto np\)).</p>
+<p><b>Ratio method for \(T\)-dependence</b> (Examples 2 Q6; \(n_i\) at a second temperature when \(N_C\), \(N_V\) are not given):</p>
+<div class="fbox wide"><div class="f">\[\frac{n_i(T_2)}{n_i(T_1)} = \left(\frac{T_2}{T_1}\right)^{3/2}\exp\left[-\frac{E_g}{2k_B}\left(\frac{1}{T_2}-\frac{1}{T_1}\right)\right]\]</div>
+<div class="fnote"><span class="tag derive">DERIVE</span> Divide the two \(n_i\); \(\sqrt{N_CN_V}\propto T^{3/2}\) gives the power law, the exponential gives the rest. Examples 2 Q6 (intrinsic Si, \(E_g = 1.12\) eV, \(\mu\propto T^{-5/2}\)): \(\sigma\propto T^{3/2-5/2}e^{-E_g/2k_BT} = T^{-1}e^{-E_g/2k_BT}\), so from 473 K to 573 K \(\sigma_2/\sigma_1 = (473/573)\,e^{2.40} = 9.1\). The exponential dominates.</div></div>
+
+<h3 style="margin:10px 0 4px 0">Intrinsic Fermi level \(E_{Fi}\)</h3>
+<p>Undoped: \(n = p\) (each electron in the CB leaves a hole). Equate \(N_Ce^{-(E_C-E_{Fi})/k_BT} = N_Ve^{-(E_{Fi}-E_V)/k_BT}\):</p>
+<div class="fbox wide"><div class="f">\[E_{Fi} = \frac{E_C+E_V}{2} + \frac{k_BT}{2}\ln\frac{N_V}{N_C} = \frac{E_C+E_V}{2} + \frac{3k_BT}{4}\ln\frac{m_h^*}{m_e^*}\]</div>
+<div class="fnote"><span class="tag mem">MEMORISE</span><span class="tag derive">DERIVE</span> <b>Examined</b> (2021 Q2(b), 2022 Q1(a)(ii)). Take logs of the equality: \(2E_{Fi} - E_C - E_V = k_BT\ln(N_V/N_C)\); then \(N_V/N_C = (m_h^*/m_e^*)^{3/2}\) gives the second form. Mid-gap to a good approximation because \(E_g \gg k_BT\); the shift is only \(\approx\)10–40 meV: Si \(-13\) meV (DOS hole mass lighter than electron mass), InP \(+39\) meV (heavy holes). The level moves <b>towards the band with the lighter mass</b> (fewer states there, so \(E_F\) must sit closer to it to balance \(n\) and \(p\)).</div></div>
+<p>Any doping, in equilibrium, referred to \(E_{Fi}\) (handy when \(n_i\) is given and \(N_C\), \(N_V\) are not):</p>
+<div class="fbox"><div class="f">\[n = n_i\,e^{(E_F-E_{Fi})/k_BT},\qquad p = n_i\,e^{(E_{Fi}-E_F)/k_BT}\]</div>
+<div class="fnote"><span class="tag mem">MEMORISE</span> The datasheet pair rewritten using \(n_i = N_Ce^{-(E_C-E_{Fi})/k_BT}\). Multiplying gives \(np = n_i^2\) again.</div></div>
+
+<h2>4 · Doping: donors, acceptors and the Fermi level</h2>
+<p>Dopants replace host atoms (<b>substitutional</b> doping, about 1 part in \(10^6\), so the lattice is barely changed). The extra or missing valence electron is only weakly bound, giving a level inside the gap very close to a band edge.</p>
+<ul>
+<li><b>Donor (n-type):</b> a group V atom (P, As, Sb) in Si. Four of its five valence electrons bond to the four neighbours; the fifth is loosely bound. The donor level \(E_D\) lies just below \(E_C\) and is full at 0 K. At higher \(T\) the electron goes into the CB <b>without creating a hole</b>, leaving a fixed positive ion \(\mathrm{P^+}\). The material stays neutral.</li>
+<li><b>Acceptor (p-type):</b> a group III atom (B, Al). It has one electron too few to complete four bonds, so the level \(E_A\) lies just above \(E_V\) and is empty at 0 K. It captures a valence electron, leaving a fixed \(\mathrm{Al^-}\) ion and a mobile hole.</li>
+<li><b>Why shallow:</b> the extra charge sees a nucleus screened by \(\varepsilon_r\) and moves with a light \(m^*\), so the hydrogen-like binding energy shrinks by \(m^*/(m\,\varepsilon_r^2)\) from 13.6 eV, to a few tens of meV (about 45 meV for P or B in Si). The lecture quotes "~0.01 eV"; both are \(\sim k_BT\) at room temperature, so essentially all dopants are ionised.</li>
+<li><b>III–V compounds (amphoteric doping):</b> in GaAs or InP the dopant can replace either sublattice, so its behaviour depends on which site it takes. Group IV: <b>Si</b> on a Ga/In (group III) site has one extra electron, a donor; Si on an As/P (group V) site is one short, an acceptor. <b>Ge</b> is amphoteric; <b>C</b> (on As) is an acceptor. Group VI (<b>Te</b>, S, Se) on the group V site: donor. Group II (<b>Zn</b>, Be, Mg) on the group III site: acceptor. So p-type InP: Zn on an In site; the lecture list is C acceptor, Si donor, Ge amphoteric, Zn acceptor, Sn donor, Te donor.</li>
+</ul>
+<p><b>Charge neutrality</b> (L8, eq. 8.1; \(n_D\), \(p_A\) are the <i>un</i>ionised donors and acceptors):</p>
+<div class="fbox wide"><div class="f">\[p + (N_D - n_D) = n + (N_A - p_A)\qquad\xrightarrow{\ \text{all ionised}\ }\qquad p + N_d = n + N_a\]</div>
+<div class="fnote"><span class="tag mem">MEMORISE</span> Positive charge = negative charge. L9 writes the dopant densities \(N_d\), \(N_a\); L8 and several papers use \(N_D\), \(N_A\). Same thing.</div></div>
+<p><b>Room temperature, n-type:</b> \(N_A = 0\), \(p \approx 0\) (compared with \(n\)), all donors ionised, so \(n = N_D\). Then, with \(n = N_Ce^{-(E_C-E_F)/k_BT}\):</p>
+<div class="fbox wide"><div class="f">\[\text{n-type: }\ n \approx N_D,\ \ p \approx \frac{n_i^2}{N_D},\ \ E_F = E_C - k_BT\ln\frac{N_C}{N_D}\qquad\qquad \text{p-type: }\ p \approx N_A,\ \ n \approx \frac{n_i^2}{N_A},\ \ E_F = E_V + k_BT\ln\frac{N_V}{N_A}\]</div>
+<div class="fnote"><span class="tag sheet">ON SHEET</span> One-line rearrangements of \(n = N_Ce^{-(E_C-E_F)/k_BT}\), \(p = N_Ve^{-(E_F-E_V)/k_BT}\) and \(np = n_i^2\). If \(n_i\) is given instead: \(E_F - E_{Fi} = k_BT\ln(N_D/n_i)\) (n-type), \(E_{Fi} - E_F = k_BT\ln(N_A/n_i)\) (p-type). Each factor of 10 in doping moves \(E_F\) by \(k_BT\ln 10 \approx 60\) meV.</div></div>
+<figure><img src="figs/04_ef.svg" style="width:92%">
+<figcaption>Position of \(E_F\) (red dashed). n-type: \(E_F\) between \(E_{Fi}\) and \(E_C\), a distance \(k_BT\ln(N_C/N_d)\) below \(E_C\), with the donor level \(E_D\) just under \(E_C\). p-type: mirror image, \(E_A\) just above \(E_V\). Intrinsic: \(E_F = E_{Fi}\), at mid-gap up to the small \(\tfrac{k_BT}{2}\ln\tfrac{N_V}{N_C}\) correction (not drawn to scale).</figcaption></figure>
+<div class="box intuition"><div class="bt">Check your answer</div>
+n-type: \(E_F\) must lie <i>above</i> \(E_{Fi}\), p-type <i>below</i>. If you get \(E_F\) beyond a band edge, the non-degenerate formula has failed (very heavy doping, \(N \gtrsim N_C\)): say so. The minority density always follows from \(np = n_i^2\), never from the doping directly.</div>
+
+<h2>5 · Temperature dependence: freeze-out, extrinsic, intrinsic</h2>
+<p>For an n-type sample the electron density against \(1/T\) (an <b>Arrhenius plot</b>, hot on the left) has three regions:</p>
+<figure><img src="figs/04_arrhenius.svg" style="width:62%">
+<figcaption>\(\ln n\) against \(1000/T\) for n-type Si with \(N_d = 5\times10^{14}\,\mathrm{cm^{-3}}\) and \(E_C - E_D = 45\) meV, from the full charge-neutrality equation (as in L9 Fig. 4). <b>Intrinsic</b> (hot): \(n \approx n_i\), slope \(-E_g/2k\). <b>Extrinsic plateau:</b> all donors ionised, \(n \approx N_d\). <b>Freeze-out</b> (cold): slope \(-(E_C-E_D)/2k\), here about 25 times shallower than the intrinsic slope because \(E_C - E_D \ll E_g\).</figcaption></figure>
+<ul>
+<li><b>0 K:</b> insulator; donors full, CB empty.</li>
+<li><b>Freeze-out</b> (low \(T\)): donors ionise progressively, \(n \ll N_d\).</li>
+<li><b>Extrinsic / saturation</b> (room \(T\)): all donors ionised; \(n = N_d\), flat. All of Part II assumes this region.</li>
+<li><b>Intrinsic</b> (high \(T\)): \(n_i\) exceeds \(N_d\), \(n \approx n_i\); the gap is bridged thermally. Same for p-type with \(p\), \(N_a\), \(E_A\) (2018 Q2(d)(ii) plotted the <i>holes</i> in a boron-doped sample).</li>
+</ul>
+<div class="box skeleton"><div class="bt">Where the slopes come from (neutrality, \(N_a\) = 0)</div>
+<ol>
+<li>Ionised donors: \(N_d^+ = N_d\big/\big[1 + 2(n/N_C)e^{(E_C-E_D)/k_BT}\big]\) (the 2 is the spin degeneracy of the donor level; the lecture drops it, which only changes the prefactor, not the slopes). Neutrality, \(n = N_d^+\), is a <b>quadratic in \(n\)</b>.</li>
+<li><b>Freeze-out</b> (\(n \ll N_d\)): the bracket is large, so \(n^2 \approx \tfrac12N_CN_de^{-(E_C-E_D)/k_BT}\), i.e. \(n \approx\sqrt{N_CN_d/2}\;e^{-(E_C-E_D)/2k_BT}\). The \(\tfrac12\) in the exponent comes from the square root. So \(\ln n\) against \(1/T\) has slope \(-(E_C-E_D)/2k\) (the \(T^{3/4}\) prefactor is negligible on a log plot).</li>
+<li><b>Compensated</b> (\(N_a \ll N_d\), both present): the acceptors take electrons from the donors, so \(n + N_a = N_d^+\). While \(n \ll N_a\) the ionised donors number \(N_d^+ \approx N_a\) (fixed) and \(N_d - N_a\) stay neutral, so the ionisation ratio is linear in \(n\) and \(n \approx \dfrac{N_C}{2}\dfrac{N_d - N_a}{N_a}\,e^{-(E_C-E_D)/k_BT}\): the square root is gone, so the slope doubles to \(\mathbf{-(E_C-E_D)/k}\). On the plateau \(n = N_d - N_a\).</li>
+<li><b>Intrinsic:</b> \(n \approx n_i = \sqrt{N_CN_V}e^{-E_g/2k_BT}\): slope \(-E_g/2k\).</li>
+</ol></div>
+<div class="fbox wide"><div class="f">\[\text{slope of }\ln n\text{ vs }1/T:\qquad \underbrace{-\frac{E_C-E_D}{2k}}_{\text{freeze-out (uncompensated)}}\quad\underbrace{-\frac{E_C-E_D}{k}}_{\text{freeze-out (compensated)}}\quad \underbrace{-\frac{E_g}{2k}}_{\text{intrinsic}}\quad \underbrace{0}_{\text{plateau}}\]</div>
+<div class="fnote"><span class="tag mem">MEMORISE</span> The <b>ordering of slopes</b> is the examined point (2018 Q2(d)(ii); the 2023 crib notes that many missed it): intrinsic is steepest since \(E_g \gg E_C - E_D\), freeze-out is shallow, the extrinsic plateau is flat. For p-type replace \(E_C - E_D\) by \(E_A - E_V\).</div></div>
+<p>With rising \(T\) (or falling doping) \(E_F\) moves towards mid-gap: at the intrinsic limit \(E_F \to E_{Fi}\) (L9 Fig. 4, right).</p>
+
+<h2>6 · Conductivity, mobility and scattering</h2>
+<p>Carriers accelerate in a field but are scattered. If \(n_t = n_0e^{-t/\tau}\) is the number of carriers not yet scattered by time \(t\), the mean free time is \(\tau\), the net momentum decays at rate \(-p/\tau\), and in the steady state this is balanced by the field force \(q\mathcal{E}\):</p>
+<div class="fbox wide"><div class="f">\[\frac{\bar p}{\tau} = q\mathcal{E}\ \Rightarrow\ \bar p = q\mathcal{E}\tau,\qquad v_d = \frac{\bar p}{m^*} = \frac{q\tau}{m^*}\mathcal{E} = \mu\mathcal{E},\qquad \mu = \frac{q\tau_{\mathrm{scatt}}}{m^*}\]</div>
+<div class="fnote"><span class="tag sheet">ON SHEET</span> \(\mu = q\tau_{\rm scatt}/m^*\). <span class="tag mem">MEMORISE</span> \(v_d = \mu\mathcal{E}\) is <b>not</b> printed. Units \(\mathrm{m^2V^{-1}s^{-1}}\) (1 cm²V⁻¹s⁻¹ = 10⁻⁴ m²V⁻¹s⁻¹). \(\tau_{\rm scatt}\) is the collision time, not the recombination lifetime \(\tau_e\), \(\tau_h\) (05).</div></div>
+<div class="fbox wide"><div class="f">\[J = nqv_d = \sigma\mathcal{E},\qquad \sigma = ne\mu_e + pe\mu_h,\qquad \rho = \frac{1}{\sigma}\]</div>
+<div class="fnote"><span class="tag sheet">ON SHEET</span> \(J = \sigma\mathcal{E}\) and \(\sigma = ne\mu_e + pe\mu_h\). <span class="tag mem">MEMORISE</span> \(\rho = 1/\sigma\) (not printed). Intrinsic: \(\sigma = n_ie(\mu_e+\mu_h)\propto T^{3/2}e^{-E_g/2k_BT}\times\mu\). Typical 300 K mobilities (m²V⁻¹s⁻¹): Si 0.14 (e), 0.048 (h); Ge 0.39, 0.19; GaAs 0.85, 0.04. Light \(m^*\) and long \(\tau\) give high \(\mu\) (hence GaAs electrons).</div></div>
+<p><b>Mean free path.</b> \(\ell \approx v_{th}\tau\) with \(v_{th} = \sqrt{3k_BT/m^*}\) (about \(2\times10^5\) m/s), so \(\tau \sim 0.1\) ps gives \(\ell \sim 10\)–100 nm \(\gg\) the atomic spacing (about 0.5 nm). A Bloch wave moves through a <i>perfectly</i> periodic lattice without scattering; collisions happen only at departures from periodicity (phonons, ionised impurities, defects), not at every atom.</p>
+<p><b>Two scattering mechanisms; their rates add (Matthiessen's rule):</b></p>
+<div class="fbox wide"><div class="f">\[\frac{1}{\mu} = \frac{1}{\mu_L} + \frac{1}{\mu_I},\qquad \mu_L \propto T^{-3/2}\ \ (\text{lattice / phonons}),\qquad \mu_I \propto \frac{T^{3/2}}{N_I}\ \ (\text{ionised impurities},\ N_I = N_d+N_a)\]</div>
+<div class="fnote"><span class="tag mem">MEMORISE</span> The smaller mobility (more frequent scattering) wins. <b>Phonons:</b> hotter crystal, more vibration, lower \(\mu\). <b>Impurities:</b> fast carriers deflect less from a charged ion, so this matters less when hot; more dopant, lower \(\mu\). Hence lightly doped material follows \(T^{-3/2}\); heavily doped material is flatter and lower (L9 Fig. 8). Examples 2 Q6 uses an empirical \(T^{-5/2}\) for intrinsic Si.</div></div>
+
+<h2>7 · The Hall effect</h2>
+<p>A magnetic field deflects moving carriers sideways. The Lorentz force on a charge \(q\) with velocity \(\mathbf{v}\) is</p>
+<div class="fbox wide"><div class="f">\[\mathbf{F} = q(\boldsymbol{\mathcal{E}} + \mathbf{v}\times\mathbf{B})\]</div>
+<div class="fnote"><span class="tag mem">MEMORISE</span> Not on the datasheet. \(q = +e\) for holes and \(-e\) for electrons. Right-hand rule for \(\mathbf{v}\times\mathbf{B}\), then flip the sign for electrons.</div></div>
+<figure><img src="figs/04_hall.svg" style="width:92%">
+<figcaption>Hall bar: current density \(J_x\) along \(+x\), \(\mathbf{B}\) along \(+z\) (out of the page). <b>p-type:</b> holes drift along \(+x\), \(F_y = qv_xB_z\) points \(-y\), holes pile up on the lower face, which becomes positive; \(\mathcal{E}_y\) points \(+y\). <b>n-type:</b> electrons drift along \(-x\) but the force is still \(-y\) (two sign changes cancel), electrons pile up on the lower face, which becomes negative; \(\mathcal{E}_y\) points \(-y\). The sign of \(V_H\) therefore identifies the majority carrier.</figcaption></figure>
+<div class="box skeleton"><div class="bt">Derivation of \(R_H\) and \(V_H\) (examined: 2019 Q1(b), 2023 Q1(a)(iii)–(iv), 2025)</div>
+<ol>
+<li>Current along \(x\), \(\mathbf{B} = B_z\hat z\). With \(\mathbf{v} = (v_x,0,0)\): \(\mathbf{v}\times\mathbf{B} = (0,\,-v_xB_z,\,0)\), so \(F_y = q(\mathcal{E}_y - v_xB_z)\). Magnitude of the magnetic force: \(|F| = |q|v_xB_z\), and in terms of current density \(|F| = J_xB_z/n\) (since \(J_x = nqv_x\)). [2023 (iii) asks exactly this.]</li>
+<li>Carriers are pushed to one face. Charge builds up there until the transverse field it creates cancels the magnetic force, and the current then flows straight: <b>steady state \(F_y = 0\)</b>, so \(q\mathcal{E}_y = qv_xB_z\).</li>
+<li>Eliminate \(v_x\) with \(J_x = nqv_x\): \(\mathcal{E}_y = \dfrac{J_xB_z}{nq}\) (holes: \(q = +e\), \(n \to p\)).</li>
+<li>The measured voltage across the width \(w\) is \(V_H = \mathcal{E}_yw\). Define the Hall coefficient \(R_H = \mathcal{E}_y/(J_xB_z)\) (equivalently \(V_H/(wJ_xB_z)\), as in 2023).</li>
+<li>With \(J_x = I/(wt)\), where \(t\) is the thickness along \(\mathbf{B}\) (the width \(w\) cancels): \(V_H = \dfrac{IB_z}{qnt}\).</li>
+<li>Assumptions: conduction by one carrier type, uniform doping, all dopants ionised, low \(B\) so the drift velocity is the same for all carriers.</li>
+</ol></div>
+<div class="fbox wide"><div class="f">\[R_H = \frac{1}{qn} = \begin{cases}+\dfrac{1}{pe} &amp; \text{holes (p-type)}\\[2mm] -\dfrac{1}{ne} &amp; \text{electrons (n-type)}\end{cases}\qquad V_H = \frac{IB_z}{pe\,t}\ \ (\text{p-type}),\qquad \mu = |R_H|\,\sigma\]</div>
+<div class="fnote"><span class="tag mem">MEMORISE</span><span class="tag derive">DERIVE</span> The sign carries the carrier type, so write \(R_H = 1/(qn)\) with \(q\) signed. \(R_H\sigma = \mu\) follows from \(\sigma = pe\mu\) (single carrier type). Hall measurement gives sign and density; adding a \(\sigma\) measurement gives mobility; a known \(n\) turns the bar into a Gaussmeter (L8 §8.7.1).</div></div>
+<div class="box traps"><div class="bt">Hall: signs and geometry</div>
+<ul>
+<li>The sign of \(V_H\) depends on which faces the voltmeter is connected to (the question's Fig. defines \(V_H\)). Work out which face carries which charge from the figure's \(x\), \(y\), \(z\) axes: do not just quote "positive means holes".</li>
+<li>\(t\) in \(V_H = IB/(pet)\) is the dimension <b>along \(\mathbf{B}\)</b>, not the width between the Hall contacts. In terms of \(J\) it is \(V_H = J_xwB_z/(pe)\), with \(w\) between the contacts.</li>
+<li>If both carriers are present \(R_H\) is a weighted mixture; near the intrinsic point it vanishes when \(p\mu_h^2 = n\mu_e^2\). Quote single-carrier results only for clearly doped samples.</li>
+</ul></div>
+
+<div class="box example"><div class="bt">Worked example (Examples 2 Q7; the 2023 Q1(a) numbers follow)</div>
+A p-type bar carries \(I = 100\) mA through a cross-section \(0.5\ \mathrm{mm}\times1.0\ \mathrm{mm}\) (\(w = 0.5\) mm between the Hall contacts, \(t = 1.0\) mm along \(B\)), with \(B_z = 1\) T. \(V_H = 89.2\ \mu\)V. \(N_V = 10^{25}\ \mathrm{m^{-3}}\), room temperature (\(k_BT = 0.0257\) eV).<br>
+<b>Density.</b> \(p = \dfrac{IB_z}{e\,t\,V_H} = \dfrac{0.1\times1}{1.602\times10^{-19}\times10^{-3}\times89.2\times10^{-6}} = 7.0\times10^{24}\ \mathrm{m^{-3}}\) (equivalently \(J_x = I/wt = 2\times10^5\ \mathrm{A/m^2}\), \(p = J_xB_zw/eV_H\)). Assuming all acceptors ionised and thermally generated holes negligible, \(N_A = p = 7\times10^{24}\ \mathrm{m^{-3}}\). \(R_H = 1/pe = 8.9\times10^{-7}\ \mathrm{m^3/C}\).<br>
+<b>Temperature.</b> Constant on the extrinsic plateau; \(p\) falls at low \(T\) (freeze-out) and rises at high \(T\) (intrinsic).<br>
+<b>Fermi level.</b> \(E_F - E_V = k_BT\ln\dfrac{N_V}{p} = 0.0257\ln\dfrac{10^{25}}{7\times10^{24}} = 9.2\) meV. This is only \(0.36\,k_BT\), well under the \(3k_BT\) needed for the Boltzmann form, so the sample is at the edge of degeneracy and the number is approximate (about 9 meV; the lecture solution agrees).<br>
+<b>Second check, 2023 Q1(a), n-Si, \(N_D = 4.5\times10^{21}\ \mathrm{m^{-3}}\), \(m^* = 0.36m_e\):</b> \(\mu = J_x/(ne\mathcal{E}_x) = 40/(4.5\times10^{21}\times1.602\times10^{-19}\times0.64) = 0.087\ \mathrm{m^2V^{-1}s^{-1}}\); \(\tau = \mu m^*/e = 1.8\times10^{-13}\) s; \(V_H = J_xB_zw/(ne) = 40\times0.2\times10^{-3}/(4.5\times10^{21}\times1.602\times10^{-19}) = 11\ \mu\)V, with \(\ell \approx v_{th}\tau \approx 35\) nm.</div>
+
+<div class="box assume"><div class="bt">Standard assumptions to state</div>
+Non-degenerate (\(E_F\) more than \(\sim3k_BT\) from both band edges) · all dopants ionised (room temperature, shallow levels) · \(p \approx 0\) (or \(n \approx 0\)) compared with the majority density, i.e. extrinsic, \(N \gg n_i\) · thermal equilibrium (\(np = n_i^2\)) · parabolic bands with constant \(m^*\) · single carrier type for Hall · uniform sample, low \(B\).</div>
+
+<div class="box traps"><div class="bt">Common traps</div>
+<ul>
+<li><b>Units.</b> Papers give \(N_C\), \(n_i\) in cm⁻³ (2018, 2021, 2024, 2026) or m⁻³. Convert once (×10⁶) before taking logs; \(\mu\) in cm²V⁻¹s⁻¹ ×10⁻⁴ gives SI.</li>
+<li>Check the temperature (298 K in 2026 gives \(k_BT = 0.02568\) eV; 300 K gives 0.02585 eV; \(k_BT/e = 0.0259\) V).</li>
+<li>\(E_F\) "with respect to \(E_V\)" (2023): compute from the band you know the \(N\) for, then add or subtract \(E_g\).</li>
+<li>Do not use \(n = N_D\) for the <b>minority</b> density: use \(np = n_i^2\). In a lightly doped sample (\(N \sim n_i\)) the approximation \(n = N_D\) fails and you must solve neutrality: \(n = \dfrac{N_D}{2}+\sqrt{\left(\dfrac{N_D}{2}\right)^2+n_i^2}\).</li>
+<li>The lecture's mass notation is \(m_e^*\), \(m_h^*\) (L9 uses \(m_n^*\), \(m_p^*\)); the datasheet labels the collision time \(\tau_{\rm scatt}\); other papers write \(\tau\) or \(\tau_m\). Same thing.</li>
+<li>\(\mu\) rises <i>and</i> falls with \(T\) in a doped sample: phonon scattering dominates when hot, impurity scattering when cold.</li>
+</ul></div>
+
+<div class="box lowprio"><div class="bt">Lower priority</div>
+The numerical value of the Si donor binding energy beyond "tens of meV" · the exact (degenerate) Fermi–Dirac integral for \(n\) when \(E_F\) is within \(\sim 3k_BT\) of the band edge · the gaussmeter application · the derivation of Matthiessen's temperature exponents.</div>
+
+<h2>Formula summary</h2>
+<table class="summary">
+<tr><th>Formula</th><th>Source</th><th>Use</th></tr>
+<tr><td>\(n = N_Ce^{-(E_C-E_F)/k_BT}\), \(p = N_Ve^{-(E_F-E_V)/k_BT}\)</td><td><span class="tag sheet">ON SHEET</span></td><td>Carrier density from \(E_F\)</td></tr>
+<tr><td>\(N_C = 2(m_e^*k_BT/2\pi\hbar^2)^{3/2}\), likewise \(N_V\); \(N_{C,2D} = m^*k_BT/\pi\hbar^2\) (m⁻²)</td><td><span class="tag mem">MEMORISE</span> <span class="tag derive">DERIVE</span></td><td>Effective DOS; 3-D and 2-D</td></tr>
+<tr><td>\(np = n_i^2 = N_CN_Ve^{-E_g/k_BT}\); \(n_i \propto T^{3/2}e^{-E_g/2k_BT}\)</td><td><span class="tag sheet">ON SHEET</span> <span class="tag mem">MEMORISE</span></td><td>Minority density; \(n_i\) at another \(T\)</td></tr>
+<tr><td>\(E_{Fi} = \tfrac{E_C+E_V}{2} + \tfrac{k_BT}{2}\ln\tfrac{N_V}{N_C} = \tfrac{E_C+E_V}{2} + \tfrac{3k_BT}{4}\ln\tfrac{m_h^*}{m_e^*}\)</td><td><span class="tag mem">MEMORISE</span> <span class="tag derive">DERIVE</span></td><td>Intrinsic level (shift 10–40 meV)</td></tr>
+<tr><td>\(E_F - E_{Fi} = \pm k_BT\ln(N/n_i)\)</td><td><span class="tag mem">MEMORISE</span></td><td>Doped \(E_F\) from \(n_i\)</td></tr>
+<tr><td>\(E_C - E_F = k_BT\ln(N_C/N_D)\); \(E_F - E_V = k_BT\ln(N_V/N_A)\)</td><td><span class="tag sheet">ON SHEET</span></td><td>Doped \(E_F\) from \(N_C\), \(N_V\)</td></tr>
+<tr><td>\(p + N_d = n + N_a\) (all ionised)</td><td><span class="tag mem">MEMORISE</span></td><td>Neutrality; compensation \(n = N_d - N_a\)</td></tr>
+<tr><td>Arrhenius slopes: \(-(E_C-E_D)/2k\) freeze-out, \(-(E_C-E_D)/k\) compensated, \(-E_g/2k\) intrinsic</td><td><span class="tag mem">MEMORISE</span></td><td>Sketch and compare \(\ln n\) vs \(1/T\)</td></tr>
+<tr><td>\(\mu = q\tau_{\rm scatt}/m^*\); \(\sigma = ne\mu_e + pe\mu_h\); \(J = \sigma\mathcal{E}\)</td><td><span class="tag sheet">ON SHEET</span></td><td>Mobility, conductivity</td></tr>
+<tr><td>\(v_d = \mu\mathcal{E}\); \(\rho = 1/\sigma\)</td><td><span class="tag mem">MEMORISE</span></td><td>Not on the sheet</td></tr>
+<tr><td>\(1/\mu = 1/\mu_L + 1/\mu_I\); \(\mu_L\propto T^{-3/2}\), \(\mu_I\propto T^{3/2}/N_I\)</td><td><span class="tag mem">MEMORISE</span></td><td>Scattering trends</td></tr>
+<tr><td>\(\mathbf F = q(\boldsymbol{\mathcal E} + \mathbf v\times\mathbf B)\)</td><td><span class="tag mem">MEMORISE</span></td><td>Hall derivation</td></tr>
+<tr><td>\(R_H = 1/(qn)\); \(V_H = IB/(pet)\); \(\mu = |R_H|\sigma\)</td><td><span class="tag mem">MEMORISE</span> <span class="tag derive">DERIVE</span></td><td>Sign, density, mobility</td></tr>
+</table>
+<p class="small muted"><span class="tag sheet">ON SHEET</span> printed on the 3B5 Sheet of Formulae and Constants (or one rearrangement of a formula printed there) · <span class="tag mem">MEMORISE</span> needed from memory · <span class="tag derive">DERIVE</span> the derivation itself is examined; know the steps.</p>

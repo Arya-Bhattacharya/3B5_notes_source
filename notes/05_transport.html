@@ -1,0 +1,158 @@
+<!-- footer: Carrier transport and the continuity equation -->
+<h1 class="note-title">05 · Carrier transport: drift, diffusion and the continuity equation</h1>
+<p class="subtitle">Lecture 9 · how carriers move, how excess carriers appear and die, and the one equation that combines both</p>
+<div class="badges"><span>Exam frequency: 7 of 11 papers (2017–2019, 2022–2025), and as a tool inside every diode and BJT question</span><span>Lectures: L9</span><span>Priority: High</span></div>
+
+<h2>The big picture</h2>
+<p>Carriers move for two reasons. <b>Drift:</b> a field pushes them, and the current depends on <i>how many</i> there are. <b>Diffusion:</b> they spread from crowded to sparse regions, and the current depends on the <i>gradient</i>, not on the number. Both are biased random walks, which is why one constant links them: the Einstein relation \(D/\mu = k_BT/e\).</p>
+<p>Light or a forward-biased junction adds <b>excess carriers</b> \(\Delta n,\Delta p\) on top of the equilibrium densities. They recombine with an average lifetime \(\tau\) and, while diffusing, travel on average a diffusion length \(L=\sqrt{D\tau}\) before they die. The <b>continuity equation</b> is bookkeeping for one thin slice of the bar: rate of change = generation − recombination + what drift brings in + what diffusion brings in. Nearly every exam use is "pick the terms that survive, solve a one-line ODE, apply boundary conditions".</p>
+<p><b>Notation.</b> The datasheet writes the field as \(\varepsilon\), the mobilities and diffusion coefficients with e/h subscripts (\(\mu_e,\mu_h,D_e,D_h\)) and the lifetimes \(\tau_e,\tau_h\). The lecture slides use \(\mathrm{E}\), \(\mu_n,\mu_p,D_n,D_p,\tau_n,\tau_p\) (electron = n, hole = p). I write the field as \(\mathcal{E}\) throughout and use the datasheet's e/h labels for the continuity equation; the two sets of labels mean the same thing (\(D_e\equiv D_n\), \(D_h\equiv D_p\)). The <b>scattering time</b> in \(\mu = q\tau_{scatt}/m^*\) and the <b>lifetimes</b> \(\tau_e,\tau_h\) are different quantities, and the datasheet keeps them apart.</p>
+
+<div class="box examined"><div class="bt">How it's examined (most frequent first)</div>
+<ol>
+<li><b>Simplify the continuity equation and solve</b> for \(\Delta n(x)\) or \(\Delta p(x)\) with boundary conditions: semi-infinite n-p diode (2022 Q2(a)(iii)); finite base with \(\Delta p(W_b)=0\) (2018 Q3(c)); sketch the profiles for \(W\gg L\) and \(W\ll L\) (2015 Q4(b), 2023 Q4(c)(iv)). This is a core step inside 07 (diode) and the BJT.</li>
+<li><b>Photo-excitation:</b> uniform steady illumination gives \(\Delta n=g\tau\) and a new current (2023 Q4(b)(ii)); a laser pulse and the conductivity just after it, including a sub-gap photon that does nothing (2019 Q1(c)(iv),(v): 800 nm vs 1600 nm in GaAs); sketch how the carriers change with time after a pulse (2017 Q3(b)(iii)).</li>
+<li><b>Haynes–Shockley:</b> outline the experiment and say which properties it measures (2023 Q4(a), 2025 Q1(b)); show a Gaussian solves the diffusion equation, with and without recombination, and estimate the arrival time for given \(\mu\) (Examples 3 Q8).</li>
+<li><b>Built-in field in a non-uniformly doped bar:</b> draw the band diagram, show \(E_F\), and find \(\mathcal{E}(x)\) for \(N_D=N_0e^{-ax}\) from "drift balances diffusion + Einstein" (2024 Q1(a)).</li>
+<li><b>Diffusion length</b> from a mobility and a lifetime (Einstein first, then \(L=\sqrt{D\tau}\)): 2018 Q3(b)(i) (\(\mu_h=400\) cm²/Vs, \(\tau_h=1\ \mu\)s), 2023 Q4(c)(i). Compare with a device dimension.</li>
+<li>Why mobility falls at high doping (Examples 3 Q1): ionised-impurity scattering.</li>
+</ol></div>
+
+<h2>1 · Drift and diffusion currents</h2>
+<figure><img src="figs/05_drift_bands.svg" style="width:62%">
+<figcaption>Drift in the band picture, \(x\) to the right. A field along \(+x\) tilts both band edges <b>up</b> to the right, \(dE_C/dx = e\mathcal{E}\). Electron energy is height, so electrons roll down the slope (towards \(-x\)); hole energy is minus height, so holes float up (towards \(+x\)). Either way the drift current points along \(\mathcal{E}\), so the two drift currents add. <i>Rule: the bands always rise along the field.</i></figcaption></figure>
+
+<div class="cols">
+<div class="fbox"><div class="f">\[J = \sigma\mathcal{E},\qquad \sigma = ne\mu_e + pe\mu_h\]</div>
+<div class="fnote"><span class="tag sheet">ON SHEET</span> Drift velocities \(v_e = -\mu_e\mathcal{E}\), \(v_h=+\mu_h\mathcal{E}\).</div></div>
+<div class="fbox"><div class="f">\[\mu = \frac{q\tau_{scatt}}{m^*}\]</div>
+<div class="fnote"><span class="tag sheet">ON SHEET</span> \(\tau_{scatt}\approx10^{-13}\) s is the time between collisions (Part I).</div></div>
+</div>
+<div class="fbox wide"><div class="f">\[J_{e,diff} = eD_e\frac{\partial n}{\partial x},\qquad J_{h,diff} = -eD_h\frac{\partial p}{\partial x}\]
+\[J_e = en\mu_e\mathcal{E} + eD_e\frac{\partial n}{\partial x},\qquad J_h = ep\mu_h\mathcal{E} - eD_h\frac{\partial p}{\partial x},\qquad J = J_e + J_h\]</div>
+<div class="fnote"><span class="tag mem">MEMORISE</span> Not printed on the sheet (it only appears there inside the continuity equation, where \(\frac1e\partial J_e/\partial x\) is the transport term). Use these for the current once you have \(n(x)\) or \(p(x)\), e.g. as the slope at the edge of a depletion region.</div></div>
+<div class="box intuition"><div class="bt">Intuition: the signs</div>
+Both carriers diffuse <b>down their own gradient</b> (particle flux \(\Gamma=-D\,\partial n/\partial x\)). Current = charge × flux: holes (\(+e\)) give current along their flux, so a minus sign; electrons (\(-e\)) give current against their flux, so a plus sign. In a field the two carriers drift in opposite directions but, having opposite charge, their drift currents add. Diffusion currents of electrons and holes with the same-direction gradient oppose each other.</div>
+<ul>
+<li><b>Mobility is not constant:</b> collisions with phonons (\(\mu_L\propto T^{-3/2}\)) and with ionised dopants (\(\mu_I\propto T^{3/2}/N_I\), \(N_I=N_d+N_a\)) add as rates, \(1/\mu = 1/\mu_L+1/\mu_I\). Hence \(\mu\) falls with temperature in lightly doped material and falls with doping at room temperature (Examples 3 Q1: with \(N_I=1.9\times10^{23}\) m⁻³ read \(\mu_e\approx0.052\), \(\mu_h\approx0.018\) m²/Vs off the plot).</li>
+<li><b>Low field only:</b> \(v=\mu\mathcal{E}\) holds up to about \(3\times10^{6}\) V/m (30 kV/cm) in Si; then \(v\) saturates near \(10^5\) m/s (GaAs peaks and falls). A 1 µm channel at 1 V already sees \(10^6\) V/m, which matters for short-channel FETs.</li>
+</ul>
+
+<h2>2 · The Einstein relation and built-in fields</h2>
+<div class="fbox"><div class="f">\[\frac{D_e}{\mu_e}=\frac{D_h}{\mu_h}=\frac{k_BT}{e}\approx 0.0259\ \text{V at 300 K}\]</div>
+<div class="fnote"><span class="tag sheet">ON SHEET</span> <span class="tag derive">DERIVE</span> Turns a mobility into a diffusion coefficient: \(\mu=0.1\) m²/Vs gives \(D=2.6\times10^{-3}\) m²/s (lecture check: Si electrons \(1350\) cm²/Vs give \(35\) cm²/s).</div></div>
+<div class="box skeleton"><div class="bt">Derivation: Einstein relation, and the field in a graded bar</div>
+<ol>
+<li>Equilibrium, so \(J_e = 0\) everywhere, and \(E_F\) is <b>flat</b>. A built-in field must exist wherever \(n\) varies.</li>
+<li>Write \(n(x) = N_C\exp[-(E_C(x)-E_F)/k_BT]\) and differentiate with \(E_F\) constant: \(\dfrac{\partial n}{\partial x} = -\dfrac{n}{k_BT}\dfrac{dE_C}{dx}\).</li>
+<li>Band slope = field: \(E_C = E_{C0}-eV\) and \(\mathcal{E}=-dV/dx\) give \(dE_C/dx = e\mathcal{E}\), so \(\dfrac{\partial n}{\partial x} = -\dfrac{e\mathcal{E}}{k_BT}\,n\).</li>
+<li>Put into \(J_e = 0 = en\mu_e\mathcal{E} + eD_e\,\partial n/\partial x\): \(0 = en\mu_e\mathcal{E}-eD_e\dfrac{e\mathcal{E}}{k_BT}n\), so \(\mu_e = eD_e/k_BT\). Same argument for holes.</li>
+<li><b>Graded doping (reverse use):</b> with \(n\approx N_d(x)\), the same equation gives \(0 = \mu_e\mathcal{E} + D_e\dfrac{1}{N_d}\dfrac{dN_d}{dx}\), so \(\mathcal{E} = -\dfrac{k_BT}{e}\dfrac{1}{N_d}\dfrac{dN_d}{dx}\).</li>
+</ol></div>
+<div class="fbox"><div class="f">\[\mathcal{E}(x) = -\frac{k_BT}{e}\frac{1}{N_d}\frac{dN_d}{dx}\ \ (\text{n-type}),\qquad \mathcal{E}(x)=+\frac{k_BT}{e}\frac{1}{N_a}\frac{dN_a}{dx}\ \ (\text{p-type})\]</div>
+<div class="fnote"><span class="tag derive">DERIVE</span> For \(N_d = N_0e^{-ax}\): \(\mathcal{E}=k_BTa/e\), <b>uniform</b>. The field depends on the logarithmic slope of the doping, not on its size. It points towards the <b>low-doping</b> end in n-type (towards the <i>high</i>-doping end in p-type). Valid where \(N_d\gg n_i\) so that \(n\approx N_d\) (2024 Q1(a)).</div></div>
+<figure><img src="figs/05_graded.svg" style="width:70%">
+<figcaption>n-type bar with \(N_d=N_0e^{-ax}\) falling by \(10^6\) from left to right, in equilibrium. \(E_F\) is flat. \(E_C-E_F=k_BT\ln(N_C/N_d(x))\) is positive everywhere and grows linearly with \(x\) (\(=k_BT\ln(N_C/N_0)+k_BTax\)), so <b>both band edges rise towards the low-doping end</b>. The field (arrow) points the same way as the band slope, towards low \(N_d\). Electrons diffuse towards low \(N_d\); the field drifts them back, so \(J_e=0\) (L9 Fig. 11). The total rise of the bands is \(k_BT\ln(N_{d,\max}/N_{d,\min})\).</figcaption></figure>
+<p><b>Numbers:</b> if \(N_d\) falls by a factor 1000 over 10 µm, \(a=\ln1000/10^{-5}\ \text{m}=6.9\times10^5\) m⁻¹, so \(\mathcal{E}=0.0259\times6.9\times10^5=1.8\times10^4\) V/m (180 V/cm) and the bands rise by \(0.0259\ln1000 = 0.18\) eV. A tiny charge imbalance \(N_d-n\) sustains this field; it is the same physics as the built-in potential of a p-n junction (06): drift balances diffusion, giving a potential step \(\frac{k_BT}{e}\ln(N_1/N_2)\) between two doping levels (the high–low junction of 2024 Q1(b) is exactly this).</p>
+
+<h2>3 · Generation, recombination, lifetime and photoconductivity</h2>
+<p>In equilibrium thermal generation = recombination and \(n_0p_0=n_i^2\). Light with \(h\nu > E_g\) creates electron–hole pairs: \(n=n_0+\Delta n\), \(p=p_0+\Delta p\), and \(\Delta n=\Delta p\), so \(np>n_i^2\). Carriers created high in a band lose the excess energy to the lattice within about a picosecond and then sit at the band edges.</p>
+<div class="cols">
+<div class="fbox"><div class="f">\[E = \hbar\omega=h\nu,\qquad \lambda[\text{nm}]\approx\frac{1240}{E[\text{eV}]}\]</div>
+<div class="fnote"><span class="tag sheet">ON SHEET</span> Absorbed only if \(h\nu\ge E_g\). Sub-gap photons pass straight through and change nothing. Pairs created \(\approx\) absorbed photons = absorbed energy / \(h\nu\).</div></div>
+<div class="fbox"><div class="f">\[\Delta\sigma = e(\mu_e+\mu_h)\,\Delta n\]</div>
+<div class="fnote"><span class="tag sheet">ON SHEET</span> From \(\sigma\). Both carriers add, although only the minority density changed much in relative terms.</div></div>
+</div>
+<p><b>Low-level injection:</b> \(\Delta n\ll p_0\approx N_a\) in p-type, \(\Delta p\ll n_0\approx N_d\) in n-type. The majority density barely changes but the minority density can change by orders of magnitude, so we track the minority carrier (\(\Delta n\) in p-type, \(\Delta p\) in n-type). Net recombination of the excess is \(\Delta n/\tau_e\) (p-type), \(\Delta p/\tau_h\) (n-type).</p>
+<div class="fbox wide"><div class="f">\[\frac{\partial\Delta n}{\partial t} = g-\frac{\Delta n}{\tau_e}\ \ \Rightarrow\ \ \Delta n_{ss}=g\tau_e,\qquad \Delta n(t)=g\tau_e\left(1-e^{-t/\tau_e}\right)\ \text{(turn-on)},\qquad \Delta n(t)=\Delta n(0)\,e^{-t/\tau_e}\ \text{(light off)}\]</div>
+<div class="fnote"><span class="tag sheet">ON SHEET</span> This is the continuity equation of Section 4 with no transport (uniform excess, \(\partial/\partial x=0\)); the sheet has no generation term, so add \(g\) (pairs m⁻³ s⁻¹) yourself. The lifetime is the time constant of both build-up and decay. <b>For uniform illumination do not start from the full equation</b>: just solve this ODE (the 2023 crib notes many candidates did).</div></div>
+<figure><img src="figs/05_light.svg" style="width:66%">
+<figcaption>Uniform illumination switched on at \(t=0\) and off after \(4.5\tau\). \(\Delta n\) (and \(\Delta\sigma\propto\Delta n\)) rises with time constant \(\tau\) towards \(g\tau\), then decays as \(e^{-t/\tau}\). A light pulse short compared with \(\tau\) makes \(\Delta\sigma\) jump and then decay with \(\tau\).</figcaption></figure>
+<p><b>Examples.</b> 2023 Q4(b)(ii): \(g=10^{26}\) m⁻³s⁻¹ and \(\tau=10^{-5}\) s give \(\Delta n=\Delta p=g\tau=10^{21}\) m⁻³, 10% of \(N_D=10^{22}\) m⁻³ (low-level injection only just holds), and then \(\sigma=e[(n_0+\Delta n)\mu_e+\Delta p\,\mu_h]\) with the mobilities read from the plot at the stated doping. 2019 Q1(c)(iv): \(\Delta p=10^{23}\) m⁻³ with \(\mu_e=0.9\), \(\mu_h=0.04\) m²/Vs adds \(\Delta\sigma=1.602\times10^{-19}\times10^{23}\times0.94=1.5\times10^4\) S/m; at 1600 nm the photon energy is \(1240/1600=0.775\) eV, below the GaAs gap, so \(\Delta\sigma=0\) (the 800 nm photon is 1.55 eV, above the gap).</p>
+<p><b>What sets \(\tau\).</b> Excess carriers recombine through levels in the gap. A <b>deep level near mid-gap</b> captures both an electron and a hole in turn and removes the pair: a <i>recombination centre</i> (e.g. Au in Si), dominant in indirect-gap Si and Ge, giving \(\tau\) from ns to ms depending on purity. <b>Shallow traps</b> (near \(E_C\), normally empty; near \(E_V\), normally filled) capture one carrier type, hold it for a while and release it, which <i>delays</i> recombination and conduction. Direct band-to-band recombination, with photon emission, is fast (≈ ns) in direct-gap GaAs and slow in Si, which needs a phonon (07).</p>
+
+<h2>4 · The continuity equation</h2>
+<div class="fbox wide"><div class="f">\[\frac{\partial(\Delta n)}{\partial t} = -\frac{\Delta n}{\tau_e}+\mu_e\mathcal{E}\frac{\partial(\Delta n)}{\partial x}+D_e\frac{\partial^2(\Delta n)}{\partial x^2},\qquad \frac{\partial(\Delta p)}{\partial t} = -\frac{\Delta p}{\tau_h}-\mu_h\mathcal{E}\frac{\partial(\Delta p)}{\partial x}+D_h\frac{\partial^2(\Delta p)}{\partial x^2}\]</div>
+<div class="fnote"><span class="tag sheet">ON SHEET</span> For minority electrons in p-type and minority holes in n-type. Add \(+g\) to the right-hand side where light generates pairs (the sheet omits it). The drift terms have opposite signs because electrons and holes drift in opposite directions. Equivalent charge-conservation form: \(\partial\Delta n/\partial t=g-\Delta n/\tau_e+\frac1e\partial J_e/\partial x\) and \(\partial\Delta p/\partial t=g-\Delta p/\tau_h-\frac1e\partial J_h/\partial x\).</div></div>
+<div class="box skeleton"><div class="bt">Where it comes from: count the excess electrons in a slice of p-type bar (area \(A\), between \(x\) and \(x+dx\), field along \(+x\))</div>
+<ol>
+<li>Excess electrons in the slice: \(\Delta n\,A\,dx\); its rate of change is \((\partial\Delta n/\partial t)A\,dx\).</li>
+<li><b>Generation − recombination:</b> \((g-\Delta n/\tau_e)\) per unit volume.</li>
+<li><b>Drift:</b> electrons drift towards \(-x\). Flux out at \(x\): \(\Delta n\,\mu_e\mathcal{E}A\); flux in at \(x+dx\): \([\Delta n+(\partial\Delta n/\partial x)dx]\mu_e\mathcal{E}A\). Net gain per volume: \(\mu_e\mathcal{E}\,\partial\Delta n/\partial x\).</li>
+<li><b>Diffusion:</b> the gradient is steeper at \(x+dx\) than at \(x\) by \((\partial^2\Delta n/\partial x^2)dx\), so net gain per volume \(D_e\,\partial^2\Delta n/\partial x^2\).</li>
+<li>Add the four terms. \(\mu_e,D_e,\mathcal{E}\) are taken independent of \(x\); \(n_0\) is uniform so only \(\Delta n\) has a gradient.</li>
+</ol></div>
+<div class="box example"><div class="bt">Method: solving it in an exam (always the same four steps)</div>
+<ol>
+<li><b>State the simplifications:</b> steady state (\(\partial/\partial t=0\))? no field in the neutral region (\(\mathcal{E}=0\))? no generation away from the source (\(g=0\))? uniform (\(\partial/\partial x=0\))? low-level injection.</li>
+<li><b>Surviving ODE</b> (steady state, no field, \(g=0\)): \(D\,d^2\Delta n/dx^2=\Delta n/\tau\), i.e. \(d^2\Delta n/dx^2=\Delta n/L^2\) with \(L^2=D\tau\) (the diffusion length, <span class="tag sheet">ON SHEET</span> \(L=\sqrt{D\tau}\); take \(D\) from Einstein if only \(\mu\) is given).</li>
+<li><b>General solution:</b> \(\Delta n=Ae^{-x/L}+Be^{+x/L}\) (equivalently \(C\cosh(x/L)+D'\sinh(x/L)\) for a finite region).</li>
+<li><b>Boundary conditions:</b> (a) far away the excess must vanish, so drop the growing exponential; (b) a fixed value at the edge, e.g. the "law of the junction" in 07; (c) an ohmic contact or a collecting junction sets \(\Delta n=0\); (d) a surface source of flux \(\phi\) (pairs m⁻² s⁻¹) gives \(\phi=-D\,d\Delta n/dx|_0\).</li>
+</ol>
+<p style="margin:4px 0 0 0"><b>Worked case (L9 Example 9.A):</b> p-type plate lit on one face, absorbed at the surface, no field, \(W\gg L\). Then \(\Delta n=\Delta n(0)e^{-x/L}\) and \(\phi=D\,\Delta n(0)/L\), so \(\Delta n(x)=\phi\sqrt{\tau/D}\;e^{-x/L}\). For Si with \(D=35\) cm²/s and \(\tau=1\ \mu\)s, \(L=\sqrt{3.5\times10^{-3}\times10^{-6}}=59\ \mu\)m.</p></div>
+<figure><img src="figs/05_profiles.svg" style="width:62%">
+<figcaption>Steady-state excess minority carriers injected at \(x=0\). A region much longer than \(L\) gives \(e^{-x/L}\) (down to \(1/e\) at \(x=L\)). A short region of width \(W\) ending in a contact or collecting junction (\(\Delta n(W)=0\)) gives \(\sinh[(W-x)/L]/\sinh(W/L)\), which for \(W\ll L\) is almost the straight line \(1-x/W\), because almost nothing recombines on the way. That line is the BJT base and the short diode.</figcaption></figure>
+<ul>
+<li><b>Finite region:</b> with \(\Delta n(0)\) given and \(\Delta n(W)=0\), the solution is \(\Delta n(x)=\Delta n(0)\sinh[(W-x)/L]/\sinh(W/L)\) (2018 Q3(c) is this with \(\Delta p\) and \(W_b\)). The slope at the edge gives the diffusion current \(eD\,|d\Delta n/dx|\): \(\propto 1/L\) in a long region, \(\propto1/W\) in a short one.</li>
+<li><b>Check the length:</b> 2018 Q3(b)(i): \(L_h=\sqrt{D_h\tau_h}\) with \(D_h=\mu_hk_BT/e=0.04\times0.0259\) m²/s \(=1.04\times10^{-3}\) m²/s and \(\tau_h=10^{-6}\) s gives \(L_h=32\ \mu\)m. Only compare with \(W_b\) after converting everything to SI.</li>
+</ul>
+
+<h2>5 · The Haynes–Shockley experiment</h2>
+<p>Inject a short pulse of <b>minority</b> carriers into a bar carrying a field, then detect it a distance \(L\) downstream. Unlike the Hall effect (majority carriers, 04), it measures the <b>minority-carrier mobility, diffusion coefficient and lifetime</b>, independently. Three things happen to the pulse (figure): it <b>drifts</b> (peak arrives at \(t_d\)), it <b>spreads</b> by diffusion (a Gaussian whose width grows as \(\sqrt{t}\)) and it <b>shrinks in area</b> by recombination.</p>
+<figure><img src="figs/05_haynes.svg" style="width:76%">
+<figcaption>Hole pulse in an n-type bar at three times. The centre moves at \(v_d=\mu_h\mathcal{E}\), the width grows as \(\sqrt{t}\) and the area falls as \(e^{-t/\tau_h}\). At the detector the pulse has \(1/e\) full width \(\Delta w\). Pulses are drawn from \(\Delta p=\frac{A}{\sqrt{Dt}}e^{-(x-v_dt)^2/4Dt}e^{-t/\tau}\) with \(Dt_d/L^2=0.003\), \(\tau=1.5t_d\).</figcaption></figure>
+<div class="box skeleton"><div class="bt">Derivation: the Gaussian solves the diffusion equation (Examples 3 Q8, L9 §8)</div>
+<ol>
+<li>No field, no recombination: \(\partial\Delta n/\partial t=D\,\partial^2\Delta n/\partial x^2\). Try \(\Delta n=A(Dt)^{-1/2}\exp(-x^2/4Dt)\).</li>
+<li>Time derivative: \(\dfrac{\partial\Delta n}{\partial t}=A(Dt)^{-1/2}\left[-\dfrac1{2t}+\dfrac{x^2}{4Dt^2}\right]e^{-x^2/4Dt}\). Second derivative times \(D\): \(D\dfrac{\partial^2\Delta n}{\partial x^2}=A(Dt)^{-1/2}D\left[-\dfrac1{2Dt}+\dfrac{x^2}{4D^2t^2}\right]e^{-x^2/4Dt}\), the same. ✓</li>
+<li><b>With recombination:</b> multiply by \(e^{-t/\tau}\). That produces exactly the extra \(-\Delta n/\tau\) term, so \(\Delta n=A(Dt)^{-1/2}e^{-x^2/4Dt}e^{-t/\tau}\) solves \(\partial_t\Delta n=-\Delta n/\tau+D\,\partial_x^2\Delta n\). For a plane source of \(N_0\) pairs per unit area, \(A=N_0/(2\sqrt\pi)\), and without recombination the area under the curve stays \(N_0\).</li>
+<li><b>With a field:</b> the drift term is removed by moving with the pulse, \(x\to x-v_dt\) (for holes), \(v_d=\mu_h\mathcal{E}\).</li>
+<li><b>Width.</b> At \(t_d\) the pulse is centred on the detector with peak \(\Delta p_{peak}\). It is down to \(1/e\) where \((\Delta w/2)^2/4Dt_d=1\), i.e. \((\Delta w)^2=16Dt_d\).</li>
+</ol></div>
+<div class="cols">
+<div class="fbox"><div class="f">\[\mu_h=\frac{v_d}{\mathcal{E}},\quad v_d=\frac{L}{t_d},\quad\mathcal{E}=\frac{V_0}{L_0}\]</div>
+<div class="fnote"><span class="tag derive">DERIVE</span> \(L\) = probe spacing, \(L_0\) = bar length, \(V_0\) = battery voltage. Arrival time \(t_d=LL_0/(\mu V_0)\).</div></div>
+<div class="fbox"><div class="f">\[D_h=\frac{(\Delta w)^2}{16\,t_d},\qquad \Delta w\approx\Delta t\,v_d=\Delta t\frac{L}{t_d}\]</div>
+<div class="fnote"><span class="tag derive">DERIVE</span> \(\Delta t\) = full width of the oscilloscope pulse at \(1/e\) of its peak (pulse shape taken as fixed while it passes). \(\tau_h\) from the fall in area between two probe positions.</div></div>
+</div>
+<div class="box example"><div class="bt">Worked example (L9 Example 9.B and Examples 3 Q8(c), recomputed in SI)</div>
+n-type Ge bar, \(L_0=1\) cm, probes 0.95 cm apart, \(V_0=2\) V. A pulse arrives after \(t_d=0.25\) ms with 1/e width \(\Delta t=117\ \mu\)s.<br>
+Field \(\mathcal{E}=V_0/L_0=2/0.01=200\) V/m. Drift speed \(v_d=L/t_d=0.0095/2.5\times10^{-4}=38\) m/s. <b>Mobility</b> \(\mu_h=v_d/\mathcal{E}=0.19\) m²/Vs \(=1900\) cm²/Vs.<br>
+Width in space \(\Delta w=\Delta t\,v_d=117\times10^{-6}\times38=4.45\times10^{-3}\) m. <b>Diffusion coefficient</b> \(D_h=(\Delta w)^2/16t_d=(4.45\times10^{-3})^2/(16\times2.5\times10^{-4})=4.94\times10^{-3}\) m²/s (49 cm²/s).<br>
+<b>Einstein check:</b> \(D_h/\mu_h=0.0260\) V \(\approx k_BT/e=0.0259\) V ✓.<br>
+<i>Arrival times (Examples 3 Q8(c), same set-up):</i> \(t_d=LL_0/(\mu_hV_0)\). Si, \(\mu_h=450\) cm²/Vs \(=0.045\) m²/Vs: \(t_d=0.0095\times0.01/(0.045\times2)=1.06\) ms. GaAs, \(\mu_h=400\) cm²/Vs: 1.19 ms.</div>
+
+<div class="box assume"><div class="bt">Standard assumptions to state</div>
+Low-level injection (excess ≪ majority density, so the majority density and the field are unchanged) · track minority carriers only · \(\mu\), \(D\), \(\tau\) independent of position and of the excess density · no field in quasi-neutral regions (drift term dropped) unless one is applied · steady state where stated · 1-D, uniform cross-section · photons above the gap, absorbed uniformly (or at the surface if strongly absorbed) · surface recombination neglected unless given · \(\Delta n=\Delta p\) (pairs).</div>
+
+<div class="box traps"><div class="bt">Common traps</div>
+<ul>
+<li>Use the <b>minority</b> carrier's \(D\) and \(\tau\) (\(D_h\), \(\tau_h\) in n-type; \(D_e\), \(\tau_e\) in p-type). The lecture's \(L_n=\sqrt{D_n\tau_n}\) and the datasheet's \(L=\sqrt{D\tau}\) are the same thing.</li>
+<li>Get \(D\) from \(\mu\) with \(k_BT/e\) in volts (0.0259) and \(\mu\) in m²/Vs. Then \(L\) comes out in m (the lecture's tables are in cm²/Vs and cm²/s: \(1\) cm²/Vs \(=10^{-4}\) m²/Vs).</li>
+<li>Drop the \(\partial^2/\partial x^2\) term only for uniform excess. Drop the <b>drift</b> term in a neutral region with no applied field. A short region needs both exponentials (or the linear limit).</li>
+<li>Photoconductivity uses \(\mu_e+\mu_h\) (both carriers); equilibrium conductivity of a doped sample is dominated by the majority term.</li>
+<li>Continuity is for <b>excess</b> carriers; add \(n_0\) or \(p_0\) back for totals. A sub-gap photon generates nothing, whatever the pulse energy.</li>
+<li>Two different "\(\tau\)": scattering time \(\tau_{scatt}\) (≈ \(10^{-13}\) s, in \(\mu\)) and lifetime \(\tau_e,\tau_h\) (ns–ms, in the continuity equation and \(L\)).</li>
+<li>Graded bar: \(E_C-E_F\) must stay <b>positive</b> and the bands rise towards low \(N_d\); the field arrow points the same way as the band slope.</li>
+</ul></div>
+
+<div class="box lowprio"><div class="bt">Lower priority</div>
+Mobility temperature power laws and the \(\mu\)–\(N\) curves beyond "falls at high doping" · the three trap types beyond "deep levels recombine, shallow traps delay" · the Debye screening length \(L_D=\sqrt{\varepsilon_0\varepsilon_rk_BT/e^2n_0}\) (on the sheet but not asked in any past paper: it is the distance over which a charge imbalance is screened) · surface-recombination boundary conditions.</div>
+
+<h2>Formula summary</h2>
+<table class="summary">
+<tr><th>Formula</th><th>Source</th><th>Use</th></tr>
+<tr><td>\(J=\sigma\mathcal{E}\), \(\sigma=ne\mu_e+pe\mu_h\), \(\mu=q\tau_{scatt}/m^*\)</td><td><span class="tag sheet">ON SHEET</span></td><td>Drift current, conductivity</td></tr>
+<tr><td>\(J_e=en\mu_e\mathcal{E}+eD_e\,\partial n/\partial x\); \(J_h=ep\mu_h\mathcal{E}-eD_h\,\partial p/\partial x\)</td><td><span class="tag mem">MEMORISE</span></td><td>Total current per carrier</td></tr>
+<tr><td>\(dE_C/dx=e\mathcal{E}\) (bands rise along \(\mathcal{E}\))</td><td><span class="tag derive">DERIVE</span></td><td>Band slope ↔ field</td></tr>
+<tr><td>\(D=\mu k_BT/e\)</td><td><span class="tag sheet">ON SHEET</span> <span class="tag derive">DERIVE</span></td><td>Diffusion coefficient from mobility</td></tr>
+<tr><td>\(\mathcal{E}=\mp\frac{k_BT}{e}\frac1N\frac{dN}{dx}\) (n-type −, p-type +)</td><td><span class="tag derive">DERIVE</span></td><td>Built-in field, graded doping</td></tr>
+<tr><td>\(\partial\Delta n/\partial t=g-\Delta n/\tau\); \(\Delta n_{ss}=g\tau\); \(\Delta n(0)e^{-t/\tau}\)</td><td><span class="tag sheet">ON SHEET</span></td><td>Uniform illumination, decay (add \(g\))</td></tr>
+<tr><td>\(\Delta\sigma=e(\mu_e+\mu_h)\Delta n\)</td><td><span class="tag sheet">ON SHEET</span></td><td>Photoconductivity</td></tr>
+<tr><td>Continuity equations for \(\Delta n\), \(\Delta p\)</td><td><span class="tag sheet">ON SHEET</span></td><td>Everything with transport and recombination</td></tr>
+<tr><td>\(\Delta n=Ae^{-x/L}+Be^{x/L}\); \(\sinh[(W-x)/L]/\sinh(W/L)\); linear if \(W\ll L\)</td><td><span class="tag derive">DERIVE</span></td><td>Steady state, no field</td></tr>
+<tr><td>\(L=\sqrt{D\tau}\)</td><td><span class="tag sheet">ON SHEET</span></td><td>Diffusion length</td></tr>
+<tr><td>\(\mu_h=v_d/\mathcal{E}\), \(v_d=L/t_d\); \(D=(\Delta w)^2/16t_d\); \(\Delta p\propto(Dt)^{-1/2}e^{-(x-v_dt)^2/4Dt}e^{-t/\tau}\)</td><td><span class="tag derive">DERIVE</span></td><td>Haynes–Shockley</td></tr>
+<tr><td>\(E=h\nu\); \(\lambda[\text{nm}]\approx1240/E[\text{eV}]\)</td><td><span class="tag sheet">ON SHEET</span></td><td>Is the photon absorbed?</td></tr>
+</table>
+<p class="small muted"><span class="tag sheet">ON SHEET</span> printed on the 3B5 Sheet of Formulae and Constants (or one rearrangement of a formula printed there) · <span class="tag mem">MEMORISE</span> needed from memory · <span class="tag derive">DERIVE</span> the derivation itself is examined; know the steps.</p>

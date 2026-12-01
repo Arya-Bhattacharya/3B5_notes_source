@@ -1,0 +1,220 @@
+<!-- footer: Start here -->
+<style>table.mem td{vertical-align:top;padding:2px 6px;line-height:1.3} table.mem td:first-child{width:7%;white-space:nowrap;font-weight:700} ul.m{margin:2px 0 6px 0;padding-left:16px} ul.m li{margin:1px 0}</style>
+<h1 class="note-title">00 · Start here: how to use these notes</h1>
+<p class="subtitle">Purpose and structure · how the exam works · what the tags mean · the three ideas · topic map with exam frequencies · what 2026 examined · units and typical values · revision plan · appendix of formulas to memorise</p>
+<div class="badges"><span>Covers: all of 3B5 (L1–L16)</span><span>Notes 01–12 topic notes, 13 symbol reference</span><span>Read first</span></div>
+
+<h2>1 · What these notes are for</h2>
+<p>These are exam-revision notes for Cambridge IIA 3B5 <b>Semiconductor Engineering</b>, rebuilt from the lecture slides (the source of truth for notation), the examples papers and the past papers 2015–2026. Each note gives the physical picture, every formula with its meaning, the key derivation steps, how that topic has been examined, a worked example from a past paper or examples sheet, the standard assumptions to state, and the traps that cost marks. Each ends with a formula summary table with a <b>source tag</b> for every formula. <b>Note 13</b> is a symbol reference (units, typical values, sign conventions, notation clashes between lectures and papers).</p>
+<p>Notes 01–12 follow the lecture order. They build on each other: the free-electron and band notes (01–03) give the vocabulary for carriers (04); carriers plus transport (05) feed the p-n junction (06–07); the same electrostatics reappear in the Schottky barrier (08), the MOS capacitor (09), the MOSFET (10), the JFET/MESFET/HEMT (11) and the BJT (12). If a derivation in a later note seems to appear from nowhere, it is usually a step already done in 05 or 06.</p>
+
+<h2>2 · How the exam works</h2>
+<ul>
+<li><b>Format:</b> answer <b>3 of 4 questions</b> in <b>1 h 40 min</b>. Each question is on a different part of the course and has several parts, so you must cover the whole syllabus; there is little choice if one block is weak.</li>
+<li><b>Datasheet:</b> since 2023 a datasheet ("Sheet of Formulae and Constants") is attached to the paper. It contains <b>exactly</b> this, and nothing else:
+<ul>
+<li>constants \(h\), \(\hbar\), \(c\), \(m_e\), \(e\), \(\varepsilon_0\), \(k_B\);</li>
+<li>\(p=h/\lambda\), \(E=\hbar\omega\), Bragg's law \(n\lambda=2d\sin\theta\), \(\Delta x\Delta p\ge\hbar/2\);</li>
+<li>the time-dependent and time-independent Schrödinger equations, and the Laplacian in Cartesian and spherical polar coordinates;</li>
+<li>the 3-D free-electron density of states \(g(E)dE=\frac{V}{2\pi^2\hbar^3}(2m^*)^{3/2}E^{1/2}dE\) (total, for volume \(V\)) and the Fermi–Dirac function \(f(E)\);</li>
+<li>\(np=n_i^2\), \(n=N_C\exp[-(E_C-E_F)/k_BT]\), \(p=N_V\exp[(E_V-E_F)/k_BT]\);</li>
+<li>\(J=\sigma\mathcal{E}\) (printed with \(\varepsilon\) for the field), \(\sigma=ne\mu_e+pe\mu_h\), \(\mu=q\tau_{scatt}/m^*\);</li>
+<li>the continuity equations for \(\Delta n\) and \(\Delta p\) (drift + diffusion + recombination, no generation term);</li>
+<li>Poisson's equation \(\nabla^2V=-\rho/\varepsilon_0\varepsilon_r\), the Einstein relation \(D=\mu k_BT/e\), \(L=\sqrt{D\tau}\) and the Debye length \(L_D=\sqrt{\varepsilon_0\varepsilon_rk_BT/e^2n_0}\).</li>
+</ul>
+There is <b>no</b> diode equation, no \(J_s\), no \(V_{bi}\), no depletion width, no MOSFET or BJT formula, no Lorentz force, no Richardson constant on it.</li>
+<li><b>Data Book:</b> the Engineering and Information Data Book is also allowed: use it for material constants (but check the value it gives against the question's, e.g. \(\varepsilon_r\) of SiO₂ is 3.8 there, 3.9 in the lectures).</li>
+<li><b>Derivations count:</b> many questions say "starting from Poisson's equation" or "starting from the continuity equation, show that". Marks are for the steps and the stated assumptions.</li>
+</ul>
+
+<h2>3 · The three tags</h2>
+<table>
+<tr><td style="width:15%"><span class="tag sheet">ON SHEET</span></td><td>Printed on the datasheet (or a one-line rearrangement of a printed formula). Know how and when to use it; you need not memorise it.</td></tr>
+<tr><td><span class="tag mem">MEMORISE</span></td><td>Not on the sheet and used often. It must come from memory (the Appendix at the end collects all of them).</td></tr>
+<tr><td><span class="tag derive">DERIVE</span></td><td>The derivation itself is examined. The note gives the steps in a "skeleton" box. A DERIVE formula is often also MEMORISE, because the derivation ends there and you need the result fast.</td></tr>
+</table>
+
+<h2>4 · Three ideas run through the course</h2>
+<div class="box intuition"><div class="bt">The whole course in three sentences</div>
+<ol>
+<li><b>States \(\times\) occupation.</b> Quantum mechanics gives allowed states (wells, atoms, bands, density of states \(g(E)\)); the Fermi–Dirac function says which are filled. Carrier density = \(\int g(E)f(E)dE\), which gives \(N_C\), \(N_V\), \(n_i\) and the Fermi level (notes 01–04).</li>
+<li><b>Poisson on a box of fixed charge.</b> Wherever carriers are removed, uncovered ions form a space-charge slab; integrate Poisson twice to get \(\mathcal{E}(x)\), \(V(x)\), the depletion width and the capacitance. The same algebra gives the p-n junction (06), Schottky barrier (08), MOS capacitor (09) and the JFET/MESFET gate (11).</li>
+<li><b>Drift + diffusion + recombination.</b> The continuity equation (05) with boundary conditions \(\Delta n\propto e^{eV/k_BT}-1\) at a junction edge gives the minority-carrier profiles, hence the diode (07) and the BJT (12). Currents are the slope of the minority profile.</li>
+</ol>
+Energy-band diagrams tie these together: \(E_F\) flat in equilibrium, split by \(eV\) under bias (the side biased positive goes down), bands bend by \(-eV(x)\).</div>
+
+<h2>5 · Topic map: lectures, exam frequency, priority</h2>
+<p>Exam frequency counts how many of the 11 papers (2015, 2016, 2017, 2018, 2019, 2021, 2022, 2023, 2024, 2025, 2026; no 2020) examine the topic. Counts are copied from each note's badge.</p>
+<table>
+<tr><th>Note</th><th>Topic</th><th>Lectures</th><th>Exam frequency</th><th>Priority</th></tr>
+<tr><td>01</td><td>Quantum mechanics: waves, wells, tunnelling</td><td>L1–L2 (+L4 tunnelling)</td><td>7 of 11</td><td>High</td></tr>
+<tr><td>02</td><td>Atoms, bonding, origin of bands</td><td>L3–L4</td><td>6 of 11</td><td>Medium–High</td></tr>
+<tr><td>03</td><td>Free and nearly-free electrons: E–k, DOS, \(m^*\)</td><td>L5–L6 (+L7 holes)</td><td>8 of 11</td><td>High</td></tr>
+<tr><td>04</td><td>Electrons, holes, doping, Hall effect</td><td>L7–L8, L9 §1</td><td>11 of 11</td><td>Very high</td></tr>
+<tr><td>05</td><td>Carrier transport: drift, diffusion, continuity</td><td>L9</td><td>7 of 11 (and a tool in every diode and BJT question)</td><td>High</td></tr>
+<tr><td>06</td><td>p-n junction: electrostatics</td><td>L10</td><td>7 of 11</td><td>High</td></tr>
+<tr><td>07</td><td>p-n junction under bias; LED, photodiode, solar cell</td><td>L11 (+L6, L9 optics)</td><td>8 of 11 (optoelectronics 3 of 11, 2024–2026)</td><td>High</td></tr>
+<tr><td>08</td><td>Metal–semiconductor contacts</td><td>L12</td><td>10 of 11</td><td>Very high</td></tr>
+<tr><td>09</td><td>MOS capacitor</td><td>L13</td><td>9 of 11</td><td>Very high</td></tr>
+<tr><td>10</td><td>MOSFET, CMOS, subthreshold, flash</td><td>L14</td><td>6 of 11</td><td>High</td></tr>
+<tr><td>11</td><td>JFET, MESFET, HEMT</td><td>L15 (with L12, L14)</td><td>5 of 11 (2016, 2021, 2022, 2023, 2025)</td><td>High</td></tr>
+<tr><td>12</td><td>BJT and HBT</td><td>L16 (with L10, L11)</td><td>4 of 11 (2015, 2018, 2022, 2023)</td><td>High</td></tr>
+<tr><td>13</td><td>Symbol reference</td><td>L1–L16</td><td>-</td><td>Reference</td></tr>
+</table>
+<p>L14, L15 and L16 are fully covered (notes 10, 11, 12). Frequencies are per topic: a single question may use several notes (for example every diode or BJT question also needs 04, 05 and 06). The most frequent topics (04, 08, 09) are short and calculational; they are where most marks are secured.</p>
+
+<h2>6 · What the 2026 paper examined</h2>
+<ul>
+<li><b>Q1:</b> carriers in doped Si (\(E_F\) from \(n_i\), \(E_g\), \(N_V\); \(N_C\) from \(n_i^2=N_CN_Ve^{-E_g/k_BT}\)), then a <b>symmetric</b> p-n junction: \(V_0\), \(W=2\sqrt{\varepsilon_sV_0/eN}\) (note 06).</li>
+<li><b>Q2:</b> free-electron model of Mg (\(Z=2\)): derive \(E_F\) at 0 K, then \(E_F\), \(\lambda_F\), \(v_F\) numerically (note 03).</li>
+<li><b>Q3:</b> minority-carrier profile in a diode; LED; \(E_g\) from two I–V points; forward voltage of Si vs GaAs from the Shockley equation <b>quoted from memory</b>, with \(J_s=en_i^2(D_p/L_pN_d+D_n/L_nN_a)\) (note 07).</li>
+<li><b>Q4:</b> identify a CMOS pair; \(\phi_{ms}\), \(V_{FB}\) and \(V_T\) for NMOS and PMOS; Schottky vs p-n diode temperature dependence (notes 08, 09, 10).</li>
+</ul>
+<div class="box note"><div class="bt">New examiner: what changed</div>
+The 2026 paper used <b>cm</b> units (doping in cm⁻³, \(D\) in cm²/s) and a <b>worked-example style</b>: long numerical chains where each part feeds the next, with a crib that gives intermediate values. Convert units first, keep three significant figures, and carry numbers forward so a slip in part (a) does not wreck (b). Expect the formulas the datasheet does not contain (diode, \(J_s\), \(V_T\)) to be needed from memory, as in Q3(b) and Q4(a).</div>
+
+<h2>7 · Units warning</h2>
+<div class="box traps"><div class="bt">Common traps</div>
+<ul>
+<li>Papers <b>mix SI and cm</b>: doping in cm⁻³, \(D\) in cm² s⁻¹, \(\mu\) in cm² V⁻¹ s⁻¹, \(J_s\) in A cm⁻², wavelengths in nm or μm, lengths in nm. Convert everything to SI before substituting into formulas with \(\varepsilon_0=8.854\times10^{-12}\) F/m: 1 cm⁻³ = 10⁶ m⁻³; 1 cm² V⁻¹ s⁻¹ = 10⁻⁴ m² V⁻¹ s⁻¹; 1 cm² s⁻¹ = 10⁻⁴ m² s⁻¹.</li>
+<li>Energies in eV, voltages in V: \(k_BT/e\) in volts equals \(k_BT\) in eV numerically. Use the temperature the question states (2026 used 298 K, \(k_BT=0.02568\) eV; otherwise 300 K, 0.0259 eV).</li>
+<li>Check the <b>notation clashes</b> in note 13 (e.g. \(V_0\) vs \(V_{bi}\); \(\chi\) 4.01 vs 4.05; \(\varepsilon_r(\text{SiO}_2)\) 3.9 vs 3.8; signed \(\phi_F\) in the 2026 crib). Use the numbers the question gives.</li>
+</ul></div>
+
+<h2>8 · Typical values to carry in your head</h2>
+<table>
+<tr><th>Quantity</th><th>Value</th><th>Quantity</th><th>Value</th></tr>
+<tr><td>\(k_BT\) at 300 K</td><td>25.9 meV (0.0259 eV); 25.68 meV at 298 K</td><td>\(k_BT\ln10/e\)</td><td>\(\approx60\) mV per decade</td></tr>
+<tr><td>Si \(E_g\)</td><td>1.12 eV</td><td>GaAs \(E_g\)</td><td>1.42 eV (1.4)</td></tr>
+<tr><td>Si \(n_i\)</td><td>\(\approx10^{16}\)–\(1.5\times10^{16}\) m⁻³ (10¹⁰–1.5×10¹⁰ cm⁻³; use the value given)</td><td>GaAs \(n_i\)</td><td>\(\sim2\times10^{12}\) m⁻³ (2×10⁶ cm⁻³)</td></tr>
+<tr><td>Si \(N_C\), \(N_V\)</td><td>\(2.8\times10^{25}\), \(1.04\times10^{25}\) m⁻³</td><td>GaAs \(N_C\), \(N_V\)</td><td>\(4.5\times10^{23}\), \(9\times10^{24}\) m⁻³</td></tr>
+<tr><td>\(\varepsilon_r\) (Si)</td><td>11.7 (11.7–11.9 in papers); GaAs 13.1</td><td>Electron affinity \(\chi\) (Si)</td><td>4.05 V (Data Book, 2016–2024) or 4.01 V (lectures, 2026)</td></tr>
+<tr><td>SiO₂</td><td>\(\varepsilon_r=3.9\) (lecture, 2026) or 3.8 (Data Book); \(E_g\approx9\) eV</td><td>Electron mobility, Si / GaAs</td><td>0.14 / 0.85 m² V⁻¹ s⁻¹ (1400 / 8500 cm²/Vs)</td></tr>
+<tr><td>Photon wavelength</td><td>\(\lambda[\text{nm}]=1240/E[\text{eV}]\)</td><td>Hydrogen levels</td><td>\(E_n=-13.6/n^2\) eV; \(a_0=0.053\) nm</td></tr>
+<tr><td>Electron in a well</td><td>\(E_1=0.376\) eV/(\(L\)/nm)²</td><td>Electron wavelength</td><td>\(\lambda=1.23\) nm/\(\sqrt{V}\)</td></tr>
+<tr><td>Forward turn-on</td><td>p-n Si 0.6–0.7 V; Schottky 0.2–0.3 V</td><td>Si breakdown field</td><td>\(\sim3\times10^7\) V/m</td></tr>
+</table>
+
+<h2>9 · Revision plan by priority</h2>
+<ol>
+<li><b>Very high: 04, 08, 09.</b> Carriers and \(E_F\) (11 of 11 papers), metal–semiconductor contacts (10 of 11), MOS capacitor (9 of 11). Practise the number chains: \(E_F\) from doping, \(\phi_s\), \(V_{bi}\) or \(\phi_{ms}\), \(V_{FB}\), \(V_T\). Draw the band diagrams (equilibrium, biased, flat band, inversion) until automatic.</li>
+<li><b>High, derivations: 05, 06, 07.</b> "Starting from Poisson / the continuity equation": \(\mathcal{E}(x)\), \(W\), \(\Delta p(x)\), \(J_s\). Learn the skeleton boxes and the diode equation with \(J_s\) from memory (2026 needed it). Minority-carrier sketches appear in almost every year.</li>
+<li><b>High, devices: 10, 11, 12.</b> Drain-current derivation from the channel charge (10), the JFET/MESFET depletion argument and \(V_P\), \(V_T\) (11), BJT current components, \(\gamma\), \(\alpha_T\), \(\beta\) (12). Derivation parts have carried 30–35% (2021 Q4(b), 2018 Q3(c)). Learn the sign conventions for p-channel devices.</li>
+<li><b>High, foundations: 01, 03.</b> Infinite well, step and barrier, uncertainty estimates; free-electron DOS, \(E_F\), \(k_F\), \(v_F\), E–k sketches and \(m^*\).</li>
+<li><b>Medium–High: 02.</b> Hydrogen 1s, bonding and antibonding, band formation, configurations. Short and learnable.</li>
+<li><b>Last week:</b> work two full past papers against the cribs in 1 h 40 min, then read the Appendix below until every line can be written from memory. Re-do the trap boxes of the notes where you lost marks.</li>
+</ol>
+
+<h2>Appendix · What to memorise</h2>
+<p>Every formula tagged <span class="tag mem">MEMORISE</span> in notes 01–12, by note. Where a note records which papers needed it, that is shown in brackets. Items that the sheet prints are not repeated here (see Section 2).</p>
+
+<h3 style="margin-bottom:2px">01 · Quantum mechanics</h3>
+<ul class="m">
+<li>Photoelectric effect \(KE_{max}=hf-\Phi\); photon \(E=hc/\lambda\).</li>
+<li>\(\lambda=h/\sqrt{2meV}\approx1.23\ \text{nm}/\sqrt{V}\).</li>
+<li>Infinite well \(\psi_n=\sqrt{2/L}\sin(n\pi x/L)\), \(E_n=n^2\pi^2\hbar^2/2mL^2\) (2017 Q2, 2018 Q1, 2024 Q3); \(E_1=0.376\) eV/(\(L\)/nm)².</li>
+<li>\(\Delta E\Delta t\ge\hbar/2\) (lifetime and linewidth).</li>
+<li>Step \(E>V_0\): \(B/A=(k_1-k_2)/(k_1+k_2)\), \(C/A=2k_1/(k_1+k_2)\), \(R=|B/A|^2\), \(T=4k_1k_2/(k_1+k_2)^2\) (2021 Q3).</li>
+<li>Barrier: \(T\approx16(E/V_0)(1-E/V_0)e^{-2\kappa a}\).</li>
+</ul>
+<h3 style="margin-bottom:2px">02 · Atoms and bands</h3>
+<ul class="m">
+<li>Coulomb potential \(V(r)=-e^2/4\pi\varepsilon_0r\).</li>
+<li>\(E_n=-13.6\ \text{eV}/n^2\); photon \(\Delta E=13.6(1/n_1^2-1/n_2^2)\) eV, \(\lambda=hc/\Delta E\) (2015 Q2).</li>
+<li>\(\int_0^\infty r^ne^{-br}dr=n!/b^{n+1}\) (2019 Q3, 2025 Q2 normalisation).</li>
+<li>Capacity \(2(2l+1)\) per subshell, \(2n^2\) per shell; Si \(1s^22s^22p^63s^23p^2\); \(N\) atoms give \(8N\) states \(\to4N\) VB + \(4N\) CB.</li>
+</ul>
+<h3 style="margin-bottom:2px">03 · Free and nearly-free electrons</h3>
+<ul class="m">
+<li>\(k_F=(3\pi^2N/V)^{1/3}\), \(v_F=\hbar k_F/m\), \(\lambda_F=2\pi/k_F\), \(E_F=\hbar^2k_F^2/2m\); \(N/V=Z\rho N_A/M\) (2026 Q2).</li>
+<li>Bloch: \(\psi_k=e^{jkx}u_k(x)\), \(u_k\) periodic; \(k\equiv k+2\pi n/a\).</li>
+<li>Group velocity \(v=\frac1\hbar dE/dk\); \(m^*=\hbar^2/(d^2E/dk^2)\) (2018, 2024).</li>
+<li>Holes: \(k_h=-k_e\), \(E_h=-E_e\), \(v_h=v_e\), \(m_h^*=-m_e^*\), charge \(+e\) (2017 Q1).</li>
+<li>2-D and 1-D DOS: \(Am/\pi\hbar^2\) (constant) and \(\frac{L}{\pi\hbar}\sqrt{2m/E}\) (\(\propto E^{-1/2}\)); 3-D total on the sheet.</li>
+</ul>
+<h3 style="margin-bottom:2px">04 · Carriers and Hall effect</h3>
+<ul class="m">
+<li>\(N_C=2(m_e^*k_BT/2\pi\hbar^2)^{3/2}\) (likewise \(N_V\)); 2-D \(N_{C,2D}=m^*k_BT/\pi\hbar^2\) in m⁻² (2023 Q1(b)(iii)).</li>
+<li>\(n_i=\sqrt{N_CN_V}\,e^{-E_g/2k_BT}\propto T^{3/2}e^{-E_g/2k_BT}\).</li>
+<li>\(E_{Fi}=\frac{E_C+E_V}{2}+\frac{k_BT}{2}\ln\frac{N_V}{N_C}=\frac{E_C+E_V}{2}+\frac{3k_BT}{4}\ln\frac{m_h^*}{m_e^*}\) (2021 Q2(b), 2022 Q1(a)(ii)).</li>
+<li>\(E_F-E_{Fi}=\pm k_BT\ln(N/n_i)\) (n: +, p: −).</li>
+<li>Neutrality \(p+N_d=n+N_a\).</li>
+<li>Arrhenius slopes of \(\ln n\) vs \(1/T\): intrinsic \(-E_g/2k_B\) (steepest), freeze-out \(-(E_C-E_D)/2k_B\), compensated \(-(E_C-E_D)/k_B\), extrinsic plateau flat (2018 Q2(d)).</li>
+<li>\(v_d=\mu\mathcal{E}\); \(\rho=1/\sigma\); \(1/\mu=1/\mu_L+1/\mu_I\), \(\mu_L\propto T^{-3/2}\), \(\mu_I\propto T^{3/2}/N_I\).</li>
+<li>\(\mathbf F=q(\boldsymbol{\mathcal E}+\mathbf v\times\mathbf B)\); \(R_H=1/(qn)\) (\(-1/en\) electrons, \(+1/ep\) holes); \(V_H=IB/(pet)\); \(\mu=|R_H|\sigma\) (2019 Q1, 2023 Q1).</li>
+</ul>
+<h3 style="margin-bottom:2px">05 · Transport</h3>
+<ul class="m">
+<li>\(J_e=en\mu_e\mathcal{E}+eD_e\,\partial n/\partial x\); \(J_h=ep\mu_h\mathcal{E}-eD_h\,\partial p/\partial x\).</li>
+<li>Uniform illumination: \(\Delta n_{ss}=g\tau\), decay \(\Delta n(0)e^{-t/\tau}\); \(\Delta\sigma=e(\mu_e+\mu_h)\Delta n\).</li>
+<li>Built-in field in graded doping \(\mathcal{E}=\mp\frac{k_BT}{e}\frac1N\frac{dN}{dx}\); \(dE_C/dx=e\mathcal{E}\).</li>
+<li>Photon absorbed if \(E=hc/\lambda\ge E_g\), \(\lambda[\text{nm}]\approx1240/E[\text{eV}]\) (2019 Q1(c): 800 nm vs 1600 nm in GaAs).</li>
+</ul>
+<h3 style="margin-bottom:2px">06 · p-n electrostatics</h3>
+<ul class="m">
+<li>\(E_F-E_{Fi}=\pm k_BT\ln(N/n_i)\); \(V_{bi}=\frac{k_BT}{e}\ln\frac{N_aN_d}{n_i^2}\).</li>
+<li>\(N_ax_p=N_dx_n\); \(W=\sqrt{\frac{2\varepsilon_s(V_{bi}-V_a)}{e}\frac{N_a+N_d}{N_aN_d}}\); one-sided \(W\approx\sqrt{2\varepsilon_s(V_{bi}-V_a)/eN_{light}}\); symmetric \(W=2\sqrt{\varepsilon_sV_0/eN}\) (2026 Q1).</li>
+<li>\(\mathcal{E}_{max}=eN_dx_n/\varepsilon_s=2(V_{bi}-V_a)/W\).</li>
+<li>\(C'=\varepsilon_s/W\); \(1/C'^2=2(V_{bi}+V_R)/e\varepsilon_sN_{light}\) (slope gives \(N\), intercept gives \(-V_{bi}\)).</li>
+</ul>
+<h3 style="margin-bottom:2px">07 · p-n under bias; optoelectronics</h3>
+<ul class="m">
+<li>Law of the junction \(n_p(-x_p)=n_{p0}e^{eV_a/k_BT}\), \(p_n(x_n)=p_{n0}e^{eV_a/k_BT}\), \(n_{p0}=n_i^2/N_a\).</li>
+<li>\(J=J_s(e^{eV_a/\eta k_BT}-1)\), \(1\le\eta\le2\).</li>
+<li>\(J_s=en_i^2\left(\frac{D_p}{L_pN_d}+\frac{D_n}{L_nN_a}\right)\); one-sided \(en_i^2D_p/L_pN_d\) (2026 Q3(b)).</li>
+<li>\(J_s\propto n_i^2\propto T^3e^{-E_g/k_BT}\); \(E_{g2}=E_{g1}+e(V_2-V_1)-k_BT\ln(I_2/I_1)\) (2026 Q3(a)(iv)).</li>
+<li>\(V_{br}\approx\varepsilon_s\mathcal{E}_{crit}^2(N_a+N_d)/2eN_aN_d\to\varepsilon_s\mathcal{E}_{crit}^2/2eN\).</li>
+<li>\(C_d\approx eI\tau/k_BT\) (long diode small-signal \(eI\tau/2k_BT\)); \(C'_j=\varepsilon_s/W\).</li>
+<li>Solar cell \(I=I_s(e^{eV/k_BT}-1)-I_L\); \(V_{oc}=\frac{k_BT}{e}\ln(I_L/I_s+1)\); \(FF=V_{mp}I_{mp}/V_{oc}I_{sc}\); LED photon \(E\approx E_g\), \(\lambda[\text{nm}]=1240/E[\text{eV}]\).</li>
+</ul>
+<h3 style="margin-bottom:2px">08 · Metal–semiconductor</h3>
+<ul class="m">
+<li>\(\phi_s=\chi+\phi_n\) (n), \(\phi_s=\chi+E_g/e-\phi_p\) (p), with \(\phi_n=\frac{k_BT}{e}\ln\frac{N_C}{N_d}\), \(\phi_p=\frac{k_BT}{e}\ln\frac{N_V}{N_a}\).</li>
+<li>\(\phi_{B0}=\phi_m-\chi\) (n); \(\phi_{Bp0}=\chi+E_g/e-\phi_m\) (p); \(\phi_{B0}+\phi_{Bp0}=E_g/e\).</li>
+<li>\(V_{bi}=\phi_{B0}-\phi_n=\phi_m-\phi_s\) (n); \(\phi_s-\phi_m\) (p) (2016, 2018, 2019, 2025).</li>
+<li>Schottky if \(\phi_m&gt;\phi_s\) (n-type) or \(\phi_m&lt;\phi_s\) (p-type); the opposite gives ohmic (2019 Q4, 2024 Q4, 2025 Q4).</li>
+<li>\(W=[2\varepsilon_s(V_{bi}-V_a)/eN]^{1/2}\); \(C'=\varepsilon_s/W\); \(1/C'^2=2(V_{bi}+V_R)/e\varepsilon_sN\).</li>
+<li>\(J=J_{sT}[e^{eV_a/\eta k_BT}-1]\), \(J_{sT}=A^*T^2e^{-e\phi_B/k_BT}\); \(A^*=4\pi em^*k_B^2/h^3\) (value given if needed).</li>
+<li>Temperature scaling \(J_s^{pn}\propto T^3e^{-E_g/k_BT}\) vs \(J_{sT}\propto T^2e^{-e\phi_B/k_BT}\) (2026 Q4(b)).</li>
+</ul>
+<h3 style="margin-bottom:2px">09 · MOS capacitor</h3>
+<ul class="m">
+<li>\(C'_{ox}=\varepsilon_{ox}/t_{ox}\); \(\phi_{fp}=\frac{k_BT}{e}\ln\frac{N_a}{n_i}\), \(\phi_{fn}=\frac{k_BT}{e}\ln\frac{N_d}{n_i}\); threshold at \(\Phi_s=2\phi_{fp}\) (p) or \(-2\phi_{fn}\) (n).</li>
+<li>\(Q'_d=-eN_ax_d\); \(x_{dT}=[4\varepsilon_s\phi_{fp}/eN_a]^{1/2}\).</li>
+<li>\(V_T(\text{ideal})=eN_ax_{dT}/C'_{ox}+2\phi_{fp}\) (p-substrate); \(V_T=-eN_dx_{dT}/C'_{ox}-2\phi_{fn}+V_{FB}\) (n-substrate, negative).</li>
+<li>\(V_{FB}=\phi_{ms}-Q'_{ss}/C'_{ox}\); \(V_T(\text{real})=V_T(\text{ideal})+V_{FB}\) (2019 Q4(b), 2022, 2026 Q4(a), 2015, 2016).</li>
+<li>\(\phi_s=\chi+E_g/2e\pm\phi_f\) (or \(\chi+E_g/e-\frac{k_BT}{e}\ln\frac{N_V}{N_a}\) for p).</li>
+<li>\(Q'_n=-C'_{ox}(V_G-V_T)\) above threshold.</li>
+<li>\(C'_{FB}=\varepsilon_{ox}/[t_{ox}+(\varepsilon_{ox}/\varepsilon_s)L_D]\), \(L_D\) on the sheet.</li>
+</ul>
+<h3 style="margin-bottom:2px">10 · MOSFET</h3>
+<ul class="m">
+<li>Channel charge \(Q'_n(x)=-C'_{ox}[V_{GS}-V_T-V(x)]\) (2021 Q4(b): 30% for the p-channel derivation).</li>
+<li>\(I_D=(W\bar\mu_nC'_{ox}/L)[(V_{GS}-V_T)V_{DS}-V_{DS}^2/2]\); small \(V_{DS}\): \(I_D=(W\bar\mu_nC'_{ox}/L)(V_{GS}-V_T)V_{DS}\).</li>
+<li>Saturation: \(V_{DS}(\text{sat})=V_{GS}-V_T\), \(I_D(\text{sat})=(W\bar\mu_nC'_{ox}/2L)(V_{GS}-V_T)^2\); p-channel with \(V_{SG}\), \(V_{SD}\).</li>
+<li>\(g_d=k(V_{GS}-V_T-V_{DS})\); \(g_m=kV_{DS}\) (non-sat.), \(k(V_{GS}-V_T)\) (sat.), \(k=W\bar\mu C'_{ox}/L\).</li>
+<li>Intercepts for \(V_T\): \(V_T+V_{DS}/2\) (small \(V_{DS}\)); \(V_T\) (from \(\sqrt{I_{D,sat}}\)).</li>
+<li>\(f_T\approx g_m/2\pi C_G=\bar\mu_n(V_{GS}-V_T)/2\pi L^2\).</li>
+<li>Subthreshold swing \(S=\ln10\,(k_BT/e)(1+C'_d/C'_{ox})\ge60\) mV/dec; \(N\) decades need \(N\cdot S\) (2024: 4 decades).</li>
+<li>\(\text{EOT}=t_{\text{high-}k}\cdot3.9/\varepsilon_r\); \(V_T=V_{FB}\pm[2\phi_f+eNx_{dT}/C'_{ox}]\).</li>
+</ul>
+<h3 style="margin-bottom:2px">11 · JFET, MESFET, HEMT</h3>
+<ul class="m">
+<li>\(G_0=2aWe\mu_nN_d/L\) (MESFET: \(aWe\mu_nN_d/L\)).</li>
+<li>\(V_P=eN_da^2/2\varepsilon_s\) (positive); \(V_T=V_{bi}-V_P\); \(V_{DS}(\text{sat})=V_{GS}-V_T\).</li>
+<li>\(I_D(\text{sat})\approx I_{DSS}(1-V_{GS}/V_T)^2\), \(I_{DSS}=G_0V_P/3\).</li>
+<li>MESFET \(V_T=\phi_{B0}-\phi_n-eN_da^2/2\varepsilon_s\) (sign gives enhancement or depletion mode).</li>
+<li>\(\Delta E_C=e(\chi_2-\chi_1)\), measured \(\approx\frac23\Delta E_g\) (2016, 2022, 2023).</li>
+<li>HEMT saturation \(I_D(\text{sat})=(W\mu_nC'_1/2L)(V_{GS}-V_T)^2\), \(C'_1=\varepsilon_1/d\).</li>
+</ul>
+<h3 style="margin-bottom:2px">12 · BJT and HBT</h3>
+<ul class="m">
+<li>\(I_E=I_B+I_C\); \(I_E=I_{En}+I_{Ep}\), \(I_C=I_{Cn}\), \(I_B=I_{Ep}+I_{En}-I_{Cn}\).</li>
+<li>\(\gamma=I_{En}/(I_{En}+I_{Ep})\); \(\alpha_T=I_{Cn}/I_{En}\); \(\alpha=\gamma\alpha_T\); \(\beta=\alpha/(1-\alpha)\) (2015, 2018, 2023).</li>
+<li>\(\gamma=[1+D_EN_{a,B}W_B/(D_BN_{d,E}L_E)]^{-1}\).</li>
+<li>\(1/\beta\approx D_EN_{a,B}W_B/(D_BN_{d,E}L_E)+W_B^2/2L_B^2\); \(\beta\approx\tau_B/\tau_t\) if \(\gamma\approx1\) (2015, 2023).</li>
+<li>Early effect \(I_C\approx\beta_0I_B(1+V_{CE}/V_A)\).</li>
+<li>Modes of operation: active (BE forward, BC reverse), saturation (both forward), cut-off (both reverse), inverse active.</li>
+</ul>
+
+<p class="small muted"><span class="tag sheet">ON SHEET</span> printed on the 3B5 Sheet of Formulae and Constants (or one rearrangement of a formula printed there) · <span class="tag mem">MEMORISE</span> needed from memory · <span class="tag derive">DERIVE</span> the derivation itself is examined; know the steps.</p>
