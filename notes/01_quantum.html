@@ -72,7 +72,7 @@
 
 <h2>4 · The uncertainty principle</h2>
 <div class="fbox"><div class="f">\[\Delta x\,\Delta p \ge \frac{\hbar}{2}\qquad\left(\text{and}\ \ \Delta E\,\Delta t \ge \frac{\hbar}{2}\right)\]</div>
-<div class="fnote"><span class="tag sheet">ON SHEET</span> \(\Delta x\Delta p\ge\hbar/2\). The \(\Delta E\Delta t\) form is <span class="tag mem">MEMORISE</span>: a short-lived state has a spread of energies. <b>Notation trap:</b> the lecture slides print \(\Delta x\Delta p\ge\hbar\); the sheet and every past-paper solution use \(\hbar/2\). Use \(\hbar/2\).</div></div>
+<div class="fnote"><span class="tag sheet">ON SHEET</span> \(\Delta x\Delta p\ge\hbar/2\). The \(\Delta E\Delta t\) form is <span class="tag mem">MEMORISE</span>: a short-lived state has a spread of energies.</div></div>
 <p>A sharply defined wavelength needs a long wave, so you can't pin down both position and momentum.</p>
 
 <div class="box skeleton"><div class="bt">Method: minimum energy from the uncertainty principle</div>
@@ -126,10 +126,10 @@ Squeezing the particle into a smaller region forces it to have a larger momentum
 \[\frac{B}{A} = \frac{jk+\kappa}{jk-\kappa} = \frac{k-j\kappa}{k+j\kappa},\qquad \frac{C}{A} = \frac{2jk}{jk-\kappa} = \frac{2k}{k+j\kappa}\]
 <p style="margin:2px 0 0 0">(This is the \(E>V_0\) result with \(k_2\to j\kappa\).) <b>Why \(|B|=|A|\)</b> (2015 Q1(c)): numerator and denominator of \(B/A\) are complex conjugates up to a sign, so \(|B/A|=1\), i.e. \(R = 1\): <b>total reflection</b>, no transmitted flux (the real \(\psi_2\) carries no current), though the wave penetrates a distance \(\sim1/\kappa\) with a phase shift on reflection. The probability density in the step is \(|\psi|^2 = |C|^2e^{-2\kappa x}\), i.e. it falls to \(1/e\) at \(x = 1/2\kappa\) and to a fraction \(\eta\) at \(x = \ln(1/\eta)/2\kappa\).</p></div>
 <div class="fbox"><div class="f">\[|\psi|^2\propto e^{-2\kappa x},\qquad x_{1/e} = \frac{1}{2\kappa},\qquad x_{1/100} = \frac{\ln100}{2\kappa}\]</div>
-<div class="fnote"><span class="tag derive">DERIVE</span> The probability decays twice as fast as the amplitude. Examples 1 Q3 (\(E=6\) eV, \(V_0=10\) eV): \(\kappa = 1.02\times10^{10}\) m⁻¹, giving \(x = 0.225\) nm.</div></div>
+<div class="fnote"><span class="tag derive">DERIVE</span> The probability decays twice as fast as the amplitude. Examples 1 Q3 (\(E=6\) eV, \(V_0=10\) eV): \(\kappa = 1.02\times10^{10}\) m⁻¹, giving a \(1/e\) depth of \(|\psi|^2\) of \(1/2\kappa = 0.049\) nm; the depth at which \(|\psi|^2\) falls to 1 % is \(\ln100/2\kappa = 0.225\) nm.</div></div>
 
 <h2>7 · Barrier of finite width: tunnelling</h2>
-<p>For a barrier of width \(a\) there are three regions: incident + reflected (\(x&lt;0\)), \(Ce^{-\kappa x}+De^{\kappa x}\) inside (both terms kept now), and a transmitted wave \(Fe^{jkx}\) only for \(x>a\). Matching \(\psi,\psi'\) at \(x=0\) and \(x=a\) gives four equations for \(B,C,D,F\) in terms of \(A\) (the lecture says to derive the result below as an exercise).</p>
+<p>Notation: the \(k,\kappa\) here are \(k_I,k_{II}\) (L4) in the barrier transmission \(T\). For a barrier of width \(a\) there are three regions: incident + reflected (\(x&lt;0\)), \(Ce^{-\kappa x}+De^{\kappa x}\) inside (both terms kept now), and a transmitted wave \(Fe^{jkx}\) only for \(x>a\). Matching \(\psi,\psi'\) at \(x=0\) and \(x=a\) gives four equations for \(B,C,D,F\) in terms of \(A\) (the lecture says to derive the result below as an exercise).</p>
 <div class="fbox wide"><div class="f">\[T = \frac{|F|^2}{|A|^2} = \left[1+\frac{(k^2+\kappa^2)^2}{4k^2\kappa^2}\sinh^2\kappa a\right]^{-1},\qquad T \approx 16\frac{E}{V_0}\left(1-\frac{E}{V_0}\right)e^{-2\kappa a}\quad(\kappa a\gg1)\]</div>
 <div class="fnote"><span class="tag mem">MEMORISE</span> the approximate form and its meaning; the exact \(\sinh^2\) form is <span class="tag derive">DERIVE</span>. Note \((k^2+\kappa^2)^2/4k^2\kappa^2 = V_0^2/4E(V_0-E)\). With \(\sinh\kappa a\to e^{\kappa a}/2\) the exact form reduces to the approximate one.</div></div>
 <div class="box intuition"><div class="bt">What to remember</div>
@@ -161,7 +161,7 @@ Non-relativistic particle · potential independent of time, so \(\psi\) separate
 <li><b>\(|\psi|^2\) decays as \(e^{-2\kappa x}\), not \(e^{-\kappa x}\).</b> The \(1/e\) depth <i>of the probability</i> is \(1/2\kappa\) (2015 Q1(d), Examples 1 Q3); \(1/\kappa\) is the decay length of \(\psi\) itself. Read the question: "probability" means \(|\psi|^2\).</li>
 <li>\(h\) vs \(\hbar\): \(E_n = n^2h^2/8mL^2 = n^2\pi^2\hbar^2/2mL^2\). Mixing them up gives an error of \(4\pi^2\).</li>
 <li>\(E_n\propto n^2\); the level <i>spacing</i> is \((2n+1)E_1\). Draw levels at 1 : 4 : 9, not equally spaced.</li>
-<li>Uncertainty estimate vs exact: \(E_1/E_{min} = 4\pi^2\approx40\), not "a few times". And use \(\hbar/2\) (sheet), not \(\hbar\) (lecture slide).</li>
+<li>Uncertainty estimate vs exact: \(E_1/E_{min} = 4\pi^2\approx40\), not "a few times".</li>
 <li>Reflection and transmission are <b>probabilities</b>: \(R = |B/A|^2\) but \(T = (k_2/k_1)|C/A|^2\), not \(|C/A|^2\). In 2021 the wavefunction is written \(A[e^{jk_1x}+Be^{-jk_1x}]\) and \(ACe^{jk_2x}\), so the paper's \(B\) and \(C\) are the \(B/A\) and \(C/A\) above.</li>
 <li>Energies come out in joules. Divide by \(e = 1.602\times10^{-19}\) to get eV.</li>
 <li>Infinite well: \(n\) starts at 1. The free-electron periodic box (03) is different: there \(k = 2\pi n/L\) and \(n\) can be 0 or negative.</li>

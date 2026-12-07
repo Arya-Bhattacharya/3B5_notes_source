@@ -1,7 +1,7 @@
 <!-- footer: Free and nearly-free electrons -->
 <h1 class="note-title">03 · Free and nearly-free electrons: E–k, density of states, effective mass</h1>
 <p class="subtitle">Lectures 5–6 (+ holes from L7) · k-space counting, density of states, Fermi–Dirac, Fermi energy, Bragg gaps, Brillouin zones, group velocity, \(m^*\), holes</p>
-<div class="badges"><span>Exam frequency: 8 of 11 papers (2015–2026) · NFE / E–k / \(m^*\) in 6, free-electron DOS / \(E_F\) in 5</span><span>Lectures: L5, L6, start of L7</span><span>Priority: High</span></div>
+<div class="badges"><span>Exam frequency: 8 of 11 papers (2015–2026) · NFE / E–k / effective mass in 6, free-electron DOS / Fermi energy in 5</span><span>Lectures: L5, L6, start of L7</span><span>Priority: High</span></div>
 
 <h2>The big picture</h2>
 <p><b>Free-electron model.</b> Treat the valence electrons as waves in a big box. Each allowed wave is a point in "k-space". Counting those points gives the <b>density of states</b> \(g(E)\): how many states there are per unit energy. Fermi–Dirac statistics says which of them are filled. Together they give carrier numbers (04) and, for a metal, the Fermi energy.</p>
@@ -66,7 +66,7 @@ Fill states to \(k_F\) and count with spin: \(n=N/L=2k_F/\pi\) (1-D) \(\Rightarr
 The Pauli principle forbids all electrons from sitting at \(E=0\), so they stack up in k-space as a sphere of radius \(k_F\) (a metal's \(E_F\) is a few eV). Only electrons within \(\sim k_BT\) of \(E_F\) can change state, because only there are empty states available. Thermal excitation barely changes the electron's speed: the number of states in \(E_F\) to \(E_F+k_BT\) is \(\delta n=\dfrac{m k_F}{\pi^2\hbar^2}k_BT\) per unit volume, and the change in wavenumber is \(\delta k=mk_BT/\hbar^2k_F\) (Examples 2 Q2: for Al at 300 K, \(\delta n\approx6\times10^{26}\) m⁻³, \(\delta k\approx1.9\times10^{7}\) m⁻¹, \(\delta v\approx2\times10^{3}\) m s⁻¹, compared with \(v_F\approx2\times10^{6}\) m s⁻¹). The model works well for metals. It cannot give a band gap, so it cannot describe semiconductors: that needs the NFE model.</div>
 
 <div class="box example"><div class="bt">Worked example (2026 Q2: Fermi energy of magnesium; numbers match the crib)</div>
-Mg is in group II, so each atom contributes \(Z=2\) electrons and \(N/V=2\times3.92\times10^{28}=7.84\times10^{28}\) m⁻³.<br>
+Mg is in group II, so each atom contributes \(Z=2\) electrons and \(N/V=2\times3.92\times10^{28}=7.84\times10^{28}\) m⁻³ (the density 3.92×10²⁸ m⁻³ is <b>as given in the question</b>; handbook Mg is about 4.3×10²⁸, giving about 7.1 eV, but use the question's value).<br>
 <b>(b)</b> \(E_F=\dfrac{\hbar^2}{2m}(3\pi^2N/V)^{2/3}=\dfrac{(1.055\times10^{-34})^2}{2\times9.109\times10^{-31}}\left(2.32\times10^{30}\right)^{2/3}=1.07\times10^{-18}\ \text{J}\approx\mathbf{6.7\ eV}\) (crib: 6.69 eV).<br>
 <b>(c)</b> \(k_F=\sqrt{2mE_F}/\hbar=1.32\times10^{10}\) m⁻¹, so \(\lambda_F=2\pi/k_F=\mathbf{4.75\times10^{-10}\ m}\) and \(v_F=\hbar k_F/m=\mathbf{1.53\times10^{6}\ m\,s^{-1}}\).<br>
 Check: \(k_BT\approx0.026\) eV \(\ll E_F\), and \(\lambda_F\) is comparable to the atomic spacing, as expected for a metal.</div>
@@ -88,7 +88,7 @@ Travelling waves do not exist at this wavenumber, only the two standing waves \(
 </ol></div>
 <ul>
 <li><b>Brillouin zones:</b> zone 1 is \(|k|&lt;\pi/a\); zone 2 is \(\pi/a&lt;|k|&lt;2\pi/a\) (two pieces), and so on. Band \(n\) occupies zone \(n\).</li>
-<li><b>Counting:</b> the allowed \(k\) are spaced \(2\pi/L\) apart and a zone has width \(2\pi/a\), so it holds \(L/a=N\) values of \(k\); with spin each band holds <b>\(2N\) electrons</b> for \(N\) atoms. A band of a monovalent solid is half full (metal); two electrons per cell fill it exactly (insulator or semiconductor). The lowest full band is the VB and the next empty one the CB (L7).</li>
+<li><b>Counting:</b> the allowed \(k\) are spaced \(2\pi/L\) apart and a zone has width \(2\pi/a\), so it holds \(L/a=N\) values of \(k\); with spin each band holds <b>\(2N\) electrons</b> for \(N\) atoms. A band of a monovalent solid is half full (metal); two electrons per cell fill it exactly (insulator or semiconductor) <i>only if the bands do not overlap</i>; divalent Mg (\(Z=2\)) is a metal because its bands overlap. The lowest full band is the VB and the next empty one the CB (L7).</li>
 <li><b>Direct vs indirect gap:</b> in a direct-gap semiconductor (GaAs, InP) the CB minimum is at the same \(k\) as the VB maximum; in an indirect one (Si, Ge) it is at a different \(k\). A photon carries almost no momentum, so in an indirect material a band-to-band transition also needs a phonon. Absorption and emission are then weak, so LEDs and lasers use direct-gap materials (07).</li>
 <li><b>Bragg numbers (2022 Q4(a)):</b> for planes \(d=2.1\times10^{-10}\) m at \(\theta=45^\circ\), the lowest-order condition is \(\lambda=2d\sin\theta=2.97\times10^{-10}\) m; the accelerating voltage follows from \(\tfrac12mv^2=eV\) and \(p=h/\lambda\): \(V=h^2/(2me\lambda^2)\approx17\) V.</li>
 </ul>
@@ -107,7 +107,7 @@ Travelling waves do not exist at this wavenumber, only the two standing waves \(
 <li>An external force changes the crystal momentum: \(F=\dfrac{dp}{dt}=\hbar\dfrac{dk}{dt}\), so \(\dfrac{dk}{dt}=F/\hbar\).</li>
 <li>Substitute: \(\dfrac{dv}{dt}=\dfrac{1}{\hbar^2}\dfrac{d^2E}{dk^2}F\). Compare with Newton, \(F=m^*\dfrac{dv}{dt}\), to read off \(m^*=\hbar^2/(d^2E/dk^2)\). The lattice forces are all hidden inside \(E(k)\), so only the <i>external</i> force appears.</li>
 </ol></div>
-<figure><img src="figs/03_vm.svg" style="width:50%">
+<figure><img src="figs/03_vm.svg" style="width:62%">
 <figcaption>First two Brillouin zones of the NFE band in the extended-zone scheme, computed from the same bands as the first figure. <b>\(v\)</b> is zero at \(k=0\) and at every zone boundary (the standing waves), and its slope \(\hbar/m^*\) is <b>steepest at \(k=0\)</b>, where \(m^*\approx m\). <b>\(m^*\)</b> is positive near the band bottom, tends to \(+\infty\) at the inflection point of \(E(k)\) (dashed), then comes back from \(-\infty\) and stays negative to the zone edge (band top); in the 2nd zone the pattern repeats from a small positive mass at the gap edge.</figcaption></figure>
 <div class="box intuition"><div class="bt">Intuition</div>
 \(m^*\) bundles all the forces from the lattice into one number, so you can use \(F=m^*a\) with just the external force. Near the top of a band, pushing the electron forward actually slows it down, because it is being Bragg-reflected: \(m^*\) is negative there. Near the bottom of a band the curve is a parabola, \(E\approx E_C+\hbar^2k^2/2m^*\), which is what gives \(g(E)\propto m^{*3/2}(E-E_C)^{1/2}\) in 04. <b>Quick number (2024 Q2(d)):</b> \(m^*=0.5m\), \(k=2\times10^{9}\) m⁻¹ gives \(E-E_C=\hbar^2k^2/2m^*=0.30\) eV; thermal electrons have \(\hbar^2k^2/2m^*\lesssim k_BT\), i.e. \(k\lesssim6\times10^{8}\) m⁻¹ at 21 °C, so an LED's emission is spread over a few \(k_BT\) around \(E_g\).</div>
