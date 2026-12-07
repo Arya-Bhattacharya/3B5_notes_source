@@ -12,7 +12,7 @@
 </ul>
 <p>The depletion layer is the same electrostatics as 06 and 08. A good analogy is an <b>n⁺p junction</b> (for a p-substrate): the gate plays the n⁺ side, and the oxide sits in between so that \(V_G\) is shared between the oxide and the semiconductor, \(V_G = V_{ox} + \Phi_s\). Once the surface inverts, the depletion width stops growing and extra gate voltage goes into the inversion charge. That fixed maximum depletion width \(x_{dT}\) is what sets \(V_T\) and \(C'_{min}\).</p>
 
-<figure><img src="figs/09_mos_p.svg" style="width:80%">
+<figure><img src="figs/09_mos_p.svg" style="width:64%">
 <figcaption>Ideal MOS capacitor on a <b>p-type</b> substrate (\(\phi_m=\phi_s\); \(E_F\) of the semiconductor flat, \(E_{Fm}\) of the gate \(= -eV_G\) relative to it). <b>(a)</b> \(V_G&lt;0\): bands bend up, holes accumulate. <b>(b)</b> \(V_G&gt;0\): bands bend down by \(e\Phi_s\), surface depleted. <b>(c)</b> \(\Phi_s=\phi_{fp}\): \(E_{Fi}\) at the surface touches \(E_F\), the surface is intrinsic. <b>(d)</b> \(\Phi_s=2\phi_{fp}\): threshold; \(E_{Fi}\) at the surface is \(e\phi_{fp}\) below \(E_F\), and electrons are as dense as the bulk holes. The oxide slope is \(eV_{ox}\); \(eV_G = eV_{ox}+e\Phi_s\). The horizontal axis is schematic.</figcaption></figure>
 
 <div class="box examined"><div class="bt">How it's examined (most frequent first)</div>
@@ -28,7 +28,7 @@
 <h2>1 · Surface potential, bulk potential and surface carrier densities</h2>
 <p>Two different potentials describe the semiconductor, and they must not be confused with the work function \(\phi_s\):</p>
 <div class="fbox wide"><div class="f">\[\phi_{fp} = \frac{E_{Fi}-E_F}{e} = \frac{k_BT}{e}\ln\frac{N_a}{n_i}\ \ (\text{p-type}),\qquad \phi_{fn} = \frac{E_F-E_{Fi}}{e} = \frac{k_BT}{e}\ln\frac{N_d}{n_i}\ \ (\text{n-type})\]</div>
-<div class="fnote"><span class="tag mem">MEMORISE</span> <b>Bulk potential</b>: fixed by the doping (≈ 0.3–0.4 V for \(10^{16}\)–\(10^{17}\) cm⁻³ Si). From \(p = n_ie^{(E_{Fi}-E_F)/k_BT}\approx N_a\) (the \(n\), \(p\) expressions on the sheet, in terms of \(n_i\)).</div></div>
+<div class="fnote"><span class="tag mem">MEMORISE</span> <b>Bulk potential</b>: fixed by the doping (≈ 0.35–0.41 V for \(10^{16}\)–\(10^{17}\) cm⁻³ Si). From \(p = n_ie^{(E_{Fi}-E_F)/k_BT}\approx N_a\) (the \(n\), \(p\) expressions on the sheet, in terms of \(n_i\)).</div></div>
 <div class="fbox wide"><div class="f">\[\Phi_s = V(x=0)-V(\text{bulk}),\qquad p_s = N_ae^{-e\Phi_s/k_BT},\qquad n_s = \frac{n_i^2}{N_a}e^{e\Phi_s/k_BT} = n_ie^{(e\Phi_s-e\phi_{fp})/k_BT}\]</div>
 <div class="fnote"><span class="tag derive">DERIVE</span> <b>Surface potential</b>: the potential at the surface relative to the bulk. Bands at the surface are displaced by \(e\Phi_s\): <b>lower</b> for \(\Phi_s&gt;0\) (\(V_G&gt;0\)), higher for \(\Phi_s&lt;0\). Boltzmann factor on the bulk densities; \(n_sp_s = n_i^2\) at every \(\Phi_s\). \(n_s\) rises by ×10 per 60 mV.</div></div>
 
@@ -83,8 +83,29 @@
 <div class="fnote"><span class="tag mem">MEMORISE</span> The same work function via \(N_V\) or \(N_C\) (as in 08). Use this route when the paper gives \(N_C\), \(N_V\) (2019, 2022, 2024) instead of \(n_i\). <b>Don't use \(E_C-E_F=k_BT\ln(N_C/N)\) for a p-substrate</b>: that is for n-type; for p-type go via \(N_V\) as above.</div></div>
 <ul>
 <li><b>Flat band at \(V_G=0\) fixes the doping (2024 Q4(a)(ii)):</b> if the bands show no bending at zero bias, \(\phi_m=\phi_s\) (and \(Q'_{ss}=0\)). Then \(\phi_p = \chi+E_g/e-\phi_m\) and \(N_a=N_Ve^{-e\phi_p/k_BT}\). (Compare with the p-type Schottky barrier, where \(\phi_{Bp0}=\chi+E_g/e-\phi_m\) (08).)</li>
-<li><b>n⁺ polysilicon gate:</b> the gate \(E_F\) sits at \(E_C\), so \(\phi_m=\chi\) and \(\phi_{ms}=-(E_g/2e+\phi_{fp})\) on p-type, \(-(E_g/2e-\phi_{fn})\) on n-type (the lecture's \(-0.18\) V for \(N_d=3\times10^{16}\) cm⁻³).</li>
+<li><b>Polysilicon gates</b> (heavily doped, \(E_F\) at \(E_C\) or \(E_V\)): n⁺ poly \(\phi_m=\chi\); p⁺ poly \(\phi_m=\chi+E_g/e\). \(\chi\) cancels in \(\phi_{ms}\), leaving the formulas in the gate-type table (Section 4a).</li>
 <li><b>Sign of \(V_{FB}\):</b> it is the gate voltage that gives zero charge in the semiconductor, so for \(\phi_{ms}&lt;0\) it is negative. For n-substrate with Al gate it can be small and positive (≈ +0.04 V in the lecture).</li>
+</ul>
+
+<h3>4a · Which gate? Gate types and the threshold on each substrate</h3>
+<div class="fbox wide"><div class="f">\[\begin{aligned}\text{p-sub:}\ \ &amp;\phi_{ms}=-\left(\tfrac{E_g}{2e}+\phi_{fp}\right)\ (\text{n}^+\text{ poly}),\quad \phi_{ms}=\tfrac{E_g}{2e}-\phi_{fp}\ (\text{p}^+\text{ poly})\\ \text{n-sub:}\ \ &amp;\phi_{ms}=-\left(\tfrac{E_g}{2e}-\phi_{fn}\right)\ (\text{n}^+\text{ poly}),\quad \phi_{ms}=\tfrac{E_g}{2e}+\phi_{fn}\ (\text{p}^+\text{ poly})\end{aligned}\]</div>
+<div class="fnote"><span class="tag mem">MEMORISE</span> (L13 addendum.) n⁺ poly: \(\phi_m=\chi\); p⁺ poly: \(\phi_m=\chi+E_g/e\); \(\chi\) cancels. \(E_g/2e=0.56\) V; \(\phi_{fp}=\phi_{fn}=0.376\) V for \(3\times10^{16}\) cm⁻³ (0.306 V for \(2\times10^{17}\), starred rows). \(V_T\,(\text{real})=V_T\,(\text{ideal})+V_{FB}\), with \(V_{FB}=\phi_{ms}-Q'_{ss}/C'_{ox}\); in Example 13.A \(Q'_{ss}/C'_{ox}=0.046\) V.</div></div>
+<table class="summary">
+<tr><th>Substrate</th><th>Gate</th><th>\(\phi_{ms}\) (V)</th><th>\(V_{FB}\) (V)</th><th>\(V_T\) ideal (V)</th><th>\(V_T\) real (V)</th></tr>
+<tr><td>p</td><td>aluminium</td><td>−0.67</td><td>−0.71</td><td>+1.25</td><td>+0.54</td></tr>
+<tr><td>p</td><td>n⁺ poly</td><td>−0.94</td><td>−0.98</td><td>+1.25</td><td>+0.27</td></tr>
+<tr><td>p</td><td>p⁺ poly</td><td>+0.18</td><td>+0.14</td><td>+1.25</td><td>+1.39</td></tr>
+<tr><td>p *</td><td>n⁺ poly</td><td>−0.87</td><td>−0.91</td><td>+0.73</td><td>−0.18</td></tr>
+<tr><td>n</td><td>aluminium</td><td>+0.09</td><td>+0.04</td><td>−1.25</td><td>−1.21</td></tr>
+<tr><td>n</td><td>n⁺ poly</td><td>−0.18</td><td>−0.23</td><td>−1.25</td><td>−1.48</td></tr>
+<tr><td>n</td><td>p⁺ poly</td><td>+0.94</td><td>+0.89</td><td>−1.25</td><td>−0.36</td></tr>
+<tr><td>n *</td><td>p⁺ poly</td><td>+0.87</td><td>+0.82</td><td>−0.73</td><td>+0.09</td></tr>
+</table>
+<p class="small muted" style="margin-top:3px">Example 13.A oxide (\(Q'_{ss}/C'_{ox}=0.046\) V), \(3\times10^{16}\) cm⁻³ in both substrates; * rows \(2\times10^{17}\) cm⁻³. The first row is Example 13.A.</p>
+<ul>
+<li><b>Enhancement vs depletion mode:</b> a gate of the <i>opposite</i> type to the substrate gives \(V_T=+0.27\) V (n⁺ poly on p) and \(-0.36\) V (p⁺ poly on n): enhancement mode, no channel at \(V_G=0\). In the starred rows (heavier doping) \(V_T\) (real) has the opposite sign, so an inversion layer exists at \(V_G=0\): <b>depletion mode</b>.</li>
+<li><b>Effect of \(Q'_{ss}\):</b> positive, so \(-Q'_{ss}/C'_{ox}\) is negative on both substrates: it lowers a p-substrate \(V_T\) and makes an n-substrate \(V_T\) more negative. \(\phi_{ms}\) depends on the gate and can have either sign.</li>
+<li><b>Why \(|V_T|\) is a few tenths of a volt:</b> charging the gate costs about \(CV^2\) per cycle, so a smaller \(|V_T|\) allows a smaller supply and lower power; but the off-state (\(V_G=0\)) leakage rises as \(|V_T|\) falls, since the surface carrier density changes ×10 per about 60 mV of surface potential. A few tenths of a volt is the compromise; \(V_T\) is set by the gate material and doping.</li>
 </ul>
 
 <h2>5 · n-substrate (PMOS): signs reversed</h2>
@@ -122,7 +143,7 @@
 Ideal MOS capacitor on boron-doped Si: \(E_g=1.12\) eV, \(\chi=4.05\) V, \(\varepsilon_s=11.9\varepsilon_0\), \(N_V=1.04\times10^{25}\) m⁻³, gate \(\phi_m=5.12\) V, \(C'_{max}=7\times10^{-4}\) F m⁻², \(C'_{min}=2\times10^{-4}\) F m⁻², 300 K. No band bending at \(V_G=0\).<br>
 <b>(i)</b> Accumulation gives \(C'_{max}=C'_{ox}\), so \(t_{ox}=\varepsilon_{ox}/C'_{max}=3.8\times8.854\times10^{-12}/7\times10^{-4}=\mathbf{48\ nm}\) (this uses the Data Book \(\varepsilon_r=3.8\); with 3.9 you get 49 nm).<br>
 <b>(ii)</b> No bending at \(V_G=0\) means flat band at zero bias, \(\phi_m=\phi_s\). Boron is p-type, so \(\phi_s=\chi+E_g/e-\phi_p\) gives \(\phi_p=4.05+1.12-5.12=0.05\) V, so \(N_a=N_Ve^{-0.05/0.02585}=\mathbf{1.5\times10^{24}\ m^{-3}}\).<br>
-<b>(iii)</b> From \(C'_{min}\): \(x_{dT}=\varepsilon_s(1/C'_{min}-1/C'_{ox})=11.9\times8.854\times10^{-12}\,(5000-1429)=\mathbf{3.8\times10^{-7}\ m}\). (Check: the doping formula \([4\varepsilon_s\phi_{fp}/eN_a]^{1/2}\) with \(\phi_{fp}=0.50\) V gives 29 nm; the question's \(C'_{min}\) is not consistent with this \(N_a\), so use the route the question's data point to, and state it.) For the band diagram at 0.8 V: the doping formula gives \(V_T = eN_ax_{dT}/C'_{ox}+2\phi_{fp}\approx11\) V, so 0.8 V is far below \(V_T\): <b>depletion</b>. Solving \(V_G=\Phi_s+[2e\varepsilon_sN_a\Phi_s]^{1/2}/C'_{ox}\) gives only \(\Phi_s\approx6\) mV of band bending; nearly all of the 0.8 V is across the oxide (large slope in the oxide, nearly flat bands in the Si).<br>
+<b>(iii)</b> From \(C'_{min}\): \(x_{dT}=\varepsilon_s(1/C'_{min}-1/C'_{ox})=11.9\times8.854\times10^{-12}\,(5000-1429)=\mathbf{3.8\times10^{-7}\ m}\). (Check: the doping formula \([4\varepsilon_s\phi_{fp}/eN_a]^{1/2}\) with \(\phi_{fp}=0.50\) V gives 29 nm; the question's \(C'_{min}\) and doping data are mutually inconsistent, a flaw in the paper's data. Because the question asks for \(V_T\) from the doping, the doping route is used below; the \(C'_{min}\) value above is quoted only for the width asked in (iii). State which route you take.) For the band diagram at 0.8 V: the doping formula gives \(V_T = eN_ax_{dT}/C'_{ox}+2\phi_{fp}\approx11\) V, so 0.8 V is far below \(V_T\): <b>depletion</b>. Solving \(V_G=\Phi_s+[2e\varepsilon_sN_a\Phi_s]^{1/2}/C'_{ox}\) gives only \(\Phi_s\approx6\) mV of band bending; nearly all of the 0.8 V is across the oxide (large slope in the oxide, nearly flat bands in the Si).<br>
 <b>2026 Q4(a) pattern (crib numbers):</b> \(N=5\times10^{16}\) cm⁻³ Si, Al gate (crib used \(\phi_m=4.2\) eV; check the paper), \(\chi=4.0\), \(E_g/2=0.55\) eV, \(t_{ox}=50\) nm, \(\phi_F=\pm0.39\) V. NMOS (p-substrate): \(\phi_s=4.0+0.55+0.39=4.94\), \(\phi_{ms}=-0.74\), \(V_{FB}=-0.74\) V, \(V_T\)(ideal) \(=2\phi_F+eN_ax_{dT}/C'_{ox}=2.46\) V, so \(V_T=2.46-0.74=\mathbf{1.72\ V}\). PMOS (n-well): \(\phi_s=4.55-0.39=4.16\), \(\phi_{ms}=+0.04\) V, \(V_T\)(ideal) \(=-2.46\) V, so \(V_T=-2.46+0.04=\mathbf{-2.42\ V}\) (NMOS positive, PMOS negative).</div>
 
 <div class="box assume"><div class="bt">Standard assumptions to state</div>
@@ -133,7 +154,7 @@ Ideal capacitor: \(\phi_m=\phi_s\) and no charge in the oxide or at the interfac
 <li><b>\(\Phi_s\) is not \(\phi_s\).</b> \(\Phi_s\) is the surface band bending (volts); \(\phi_s\) is the semiconductor work function; \(\phi_{fp}\) is the bulk Fermi-level offset. Three different quantities.</li>
 <li><b>Regime boundaries:</b> depletion is \(0&lt;\Phi_s&lt;\phi_{fp}\), weak inversion \(\phi_{fp}&lt;\Phi_s&lt;2\phi_{fp}\). The surface only <i>becomes</i> n-type at \(\phi_{fp}\), but strong inversion starts at \(2\phi_{fp}\).</li>
 <li><b>\(\varepsilon_s\) vs \(\varepsilon_{ox}\):</b> \(x_d\) and \(Q'_d\) use the semiconductor's; \(C'_{ox}\) uses the oxide's. SiO₂ is 3.9 in the lecture and 2026 paper but 3.8 in the Data Book (the 2024 answers use 3.8: 48 nm, not 49 nm). Si: 11.7 (lecture), 11.8 (2022), 11.9 (2024).</li>
-<li><b>\(\chi(\text{Si})\)</b> is 4.01 V in the lecture, L12 and 2026, but 4.05 V in 2019–2025 papers: use what the question gives.</li>
+<li><b>\(\chi(\text{Si})\)</b> is 4.01 V (lectures, 2026 paper) or 4.05 V (Data Book, used in several earlier papers): use what the question gives.</li>
 <li><b>PMOS / n-well \(V_T\) is negative:</b> \(V_T=V_{FB}-2\phi_{fn}-eN_dx_{dT}/C'_{ox}\). Forgetting the sign change is the 2026 Q4(a) trap.</li>
 <li>Higher substrate doping → \(V_T\) up (NMOS), \(C'_{min}\) up, \(x_{dT}\) down.</li>
 <li>Use a consistent \(k_BT\): 0.0259 V (300 K) or 0.02568 V (298 K, as in 2026 and some others). Check the stated temperature.</li>
@@ -142,7 +163,7 @@ Ideal capacitor: \(\phi_m=\phi_s\) and no charge in the oxide or at the interfac
 </ul></div>
 
 <div class="box lowprio"><div class="bt">Lower priority</div>
-The exact charge–potential relation behind the smooth low-frequency curve (use the depletion approximation) · interface-state (\(D_{it}\)) and mobile-ion corrections to \(V_{FB}\) · poly-Si gate depletion and quantum-mechanical corrections · numerical solution for the true \(V_T\).</div>
+The exact charge–potential relation behind the smooth low-frequency curve (use the depletion approximation) · interface-state (\(D_{it}\)) and mobile-ion corrections to \(V_{FB}\) · poly-Si gate depletion (as opposed to the poly work functions above) and quantum-mechanical corrections · numerical solution for the true \(V_T\).</div>
 
 <h2>Formula summary</h2>
 <table class="summary">

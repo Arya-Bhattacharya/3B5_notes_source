@@ -25,7 +25,7 @@
 <table class="summary">
 <tr><th>Symbol</th><th>Meaning</th><th>Depends on doping?</th></tr>
 <tr><td>\(\phi_m\)</td><td>Metal work function: \(E_F\) (metal) to vacuum</td><td>No (material constant)</td></tr>
-<tr><td>\(\chi\)</td><td>Electron affinity: \(E_C\) to vacuum (Si 4.01 V in L12, L13 and 2026; 4.05 V in 2016–2024 papers)</td><td>No (material constant)</td></tr>
+<tr><td>\(\chi\)</td><td>Electron affinity: \(E_C\) to vacuum (Si 4.01 V in lectures and 2026 paper; 4.05 V Data Book, used in several earlier papers)</td><td>No (material constant)</td></tr>
 <tr><td>\(\phi_s\)</td><td>Semiconductor work function: \(E_F\) to vacuum</td><td><b>Yes</b>, through where \(E_F\) sits</td></tr>
 </table>
 <div class="fbox wide"><div class="f">\[\phi_n = \frac{E_C-E_F}{e} = \frac{k_BT}{e}\ln\frac{N_C}{N_d},\qquad \phi_s = \chi + \phi_n\]</div>
@@ -86,7 +86,7 @@ Electrons flow "downhill" to the side with the <b>bigger work function</b> (lowe
 <div class="box intuition"><div class="bt">Reading a field sketch backwards (2018 Q4(a))</div>
 Given \(\mathcal{E}(x)\): if it is a straight line falling to zero at the depletion edge, the space charge is uniform. The sign of the <b>slope</b> \(d\mathcal{E}/dx = \rho/\varepsilon_s\) gives the sign of the charge: positive slope means \(\rho &gt; 0\), donors, <b>n-type</b>. The slope magnitude gives \(N_d\), and the area of the triangle gives \(V_{bi}\). Then \(\phi_m = \phi_s + V_{bi}\) with \(\phi_s = \chi + \phi_n\) from \(N_C\), \(N_d\).</div>
 <ul>
-<li><b>Measuring \(\phi_B\) from C–V:</b> plot \(1/C'^2\) against \(V_R\): a straight line (uniform doping) whose <b>slope</b> gives \(N_d\) (slope \(= 2/e\varepsilon_sN_d\)) and whose <b>intercept on the voltage axis is \(-V_{bi}\)</b>. Then \(\phi_n\) follows from \(N_d\) via \(\phi_n = (k_BT/e)\ln(N_C/N_d)\) and \(\phi_{B} = V_{bi} + \phi_n\) (p-type: \(\phi_{Bp} = V_{bi}+\phi_p\)). This is the capacitance method for the measured barrier; the other is from \(J_{sT}\) (Section 6).</li>
+<li><b>Measuring \(\phi_B\) from C–V:</b> plot \(1/C'^2\) against \(V_R\): a straight line (uniform doping) whose <b>slope</b> gives \(N_d\) (slope \(= 2/e\varepsilon_sN_d\)) and whose <b>intercept on the voltage axis is \(-V_{bi}\)</b> (strictly \(-(V_{bi}-k_BT/e)\): a 26 mV correction, usually neglected). Then \(\phi_n\) follows from \(N_d\) via \(\phi_n = (k_BT/e)\ln(N_C/N_d)\) and \(\phi_{B} = V_{bi} + \phi_n\) (p-type: \(\phi_{Bp} = V_{bi}+\phi_p\)). This is the capacitance method for the measured barrier; the other is from \(J_{sT}\) (Section 6).</li>
 <li><b>Depletion width scale:</b> \(W \propto N^{-1/2}\). Higher doping means a thinner depletion region and larger \(C'\) (2024 Q4(d)(iii)).</li>
 </ul>
 
@@ -156,7 +156,7 @@ Given \(\mathcal{E}(x)\): if it is a straight line falling to zero at the deplet
 <tr><td>Switching</td><td>fast: no injected minority charge, no diffusion capacitance</td><td>slower: stored charge must recombine or be extracted</td></tr>
 </table>
 <figure><img src="figs/08_iv_compare.svg" style="width:46%">
-<figcaption>Ideal forward characteristics (semilog) for the lecture's W–Si Schottky diode (\(\phi_{Bn} = 0.67\) V, \(J_{sT} = 6\times10^{-6}\) A/cm²) and the p-n junction of Example 11.A (\(J_s = 1.3\times10^{-10}\) A/cm²). Same slope \(e/k_BT\); the Schottky curve is shifted left, carrying the same current at a forward bias \((k_BT/e)\ln(J_{sT}/J_s) \approx 0.34\) V lower.</figcaption></figure>
+<figcaption>Ideal forward characteristics (semilog) for the lecture's W–Si Schottky diode (\(\phi_{Bn} = 0.67\) V, \(J_{sT} = 6\times10^{-5}\) A/cm²) and the p-n junction of Example 11.A (\(J_s = 1.3\times10^{-10}\) A/cm²). Same slope \(e/k_BT\); the Schottky curve is shifted left, carrying the same current at a forward bias \((k_BT/e)\ln(J_{sT}/J_s) \approx 0.34\) V lower.</figcaption></figure>
 <ul>
 <li>Uses of Schottky diodes: fast, low-drop rectifiers; clamps that stop bipolar transistors saturating; microwave detectors and mixers; the <b>MESFET gate</b> (11).</li>
 <li><b>Temperature (2026 Q4(b)(ii)):</b> use the scalings \(J_{s}^{pn}\propto T^3e^{-E_g/k_BT}\) and \(J_{sT}\propto T^2e^{-e\phi_B/k_BT}\), and remember the diode exponent \(e^{eV/k_BT}\) also changes with \(T\). The p-n saturation current has the larger activation energy (\(E_g\) vs \(e\phi_B\)) so it grows faster with \(T\).</li>
@@ -182,7 +182,7 @@ Ideal clean interface: no interface states or interfacial layer (so \(\phi_{B0} 
 <li>Bias sign: for n-type forward = metal positive; for p-type forward = semiconductor positive. Positive voltage lowers that side's energy levels in the band diagram.</li>
 <li>Only the semiconductor-side barrier \(e(V_{bi}-V_a)\) changes with bias; \(e\phi_{B0}\) stays the same, and so does \(V_{bi}\).</li>
 <li>Units: \(A^*\) is quoted in A cm⁻² K⁻² (×10⁴ for A m⁻² K⁻²); \(N\) in m⁻³ for SI formulas.</li>
-<li>Electron affinity of Si is 4.01 V in the lecture, 4.05 V in 2016–2024 papers: use what the question gives.</li>
+<li>Electron affinity of Si is 4.01 V (lectures, 2026 paper) or 4.05 V (Data Book, used in several earlier papers): use what the question gives.</li>
 <li>The p-n saturation current scales as \(T^3e^{-E_g/k_BT}\), not \(T^2e^{-e\phi_B/k_BT}\); do not mix the two.</li>
 </ul></div>
 

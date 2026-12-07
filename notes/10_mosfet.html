@@ -113,6 +113,7 @@ This is (13.14) with the gate voltage measured from the <i>local</i> channel pot
 <div class="fnote"><span class="tag mem">MEMORISE</span><span class="tag derive">DERIVE</span> (14.15) \(f_T\) is where the current gain \(|I_d/I_i|\) falls to 1. Gate current charging the gate capacitance: \(|I_i|\approx2\pi fC_Gv_{gs}\) (neglecting the current through \(C_{gd}\)); output current \(|I_d|=g_mv_{gs}\) with the drain a.c.-shorted to the source. Set the ratio to 1 and use \(g_m\) from (14.14).</div></div>
 <ul>
 <li>\(1/(2\pi f_T)\approx L^2/[\bar\mu_n(V_{GS}-V_T)]\) is the time for an electron to drift length \(L\) in a field \((V_{GS}-V_T)/L\): <b>the cut-off frequency is set by the transit time</b>. With constant mobility \(f_T\propto 1/L^2\), so a shorter channel is faster.</li>
+<li><b>Numeric check (L14 Worked Example 14.C, the MOSFET of Example 14.A: \(W=20\ \mu\)m, \(L=2\ \mu\)m, \(\bar\mu_n=600\) cm²/Vs, \(C'_{ox}=1.73\times10^{-7}\) F/cm², \(V_{GS}-V_T=1.46\) V):</b> \(g_m=(W/L)\bar\mu_nC'_{ox}(V_{GS}-V_T)=1.038\times10^{-3}\times1.46=1.52\) mS; \(C_G=C'_{ox}WL=1.73\times10^{-7}\times20\times10^{-4}\times2\times10^{-4}=6.92\times10^{-14}\) F; \(f_T=1.5155\times10^{-3}/(2\pi\times6.92\times10^{-14})=3.49\) GHz (the second form, \(600\times1.46/[2\pi(2\times10^{-4})^2]\), agrees); transit time \(1/(2\pi f_T)=46\) ps.</li>
 <li>(14.15) is an estimate: a better model of saturation has \(C_{gs}\approx\frac23C'_{ox}WL\) (the charge thins towards the drain), changing the numerical factor.</li>
 <li>In short channels the field along the channel is high, drift velocity saturates (\(\approx10^7\) cm/s \(=10^5\) m/s in Si, 04/L9), and \(I_D\) and \(f_T\) fall below the long-channel prediction; then \(f_T\propto1/L\) and \(I_D\propto(V_{GS}-V_T)\) rather than its square.</li>
 </ul>
@@ -173,7 +174,7 @@ The <b>swing</b> \(S\) is in mV/decade and <b>smaller is better</b>. The <b>slop
 <ol>
 <li>Capacitor divider (channel at 0 V): floating-gate potential \(V_{FG}=(C_{CG}V_{CG}+Q_{FG})/C_T\), with \(C_{CG}\) the control-gate to floating-gate capacitance, \(C_T\) the total capacitance of the floating gate, \(Q_{FG}\) its stored charge.</li>
 <li>The channel inverts when \(V_{FG}=V_{T0}\) (the threshold of the cell without charge, referred to \(V_{FG}\)).</li>
-<li>Solving for \(V_{CG}\): \(V_T=\dfrac{C_TV_{T0}}{C_{CG}}-\dfrac{Q_{FG}}{C_{CG}}\), so with the charge:</li>
+<li>Solving for \(V_{CG}\): \(V_T=\dfrac{C_TV_{T0}}{C_{CG}}-\dfrac{Q_{FG}}{C_{CG}}\). The first term, \(C_TV_{T0}/C_{CG}\), is the threshold of the uncharged cell seen from the control gate (it equals \(V_{T0}\) only if \(C_T=C_{CG}\)); the second is the shift due to the stored charge:</li>
 </ol></div>
 <div class="fbox wide"><div class="f">\[\Delta V_T=-\frac{Q_{FG}}{C_{CG}}\]</div>
 <div class="fnote"><span class="tag derive">DERIVE</span> Stored electrons (\(Q_{FG}<0\)) <b>raise</b> \(V_T\): the same physics as \(\Delta V_T=-Q'_{ss}/C'_{ox}\) in 09, now with a deliberately placed, mobile charge.</div></div>
@@ -197,7 +198,7 @@ Long channel (gradual-channel approximation: field along the channel \(\ll\) fie
 </ul></div>
 
 <div class="box lowprio"><div class="bt">Lower priority</div>
-Not in L14 and not seen in past papers: the body effect (source ≠ body: \(V_T\) shifts with \(V_{SB}\); L14 always ties them) · short-channel effects by name (DIBL, \(V_T\) roll-off) · the detailed mobility-degradation models (know only that \(\bar\mu\) falls as the gate field rises) · the exact sub-threshold current prefactor · circuit-level CMOS design (switching delay, noise margins).</div>
+<b>Not in the lectures</b> (L14 or L13) and not seen in past papers: the body effect (source ≠ body, which L14 never considers): \(V_T=V_{T0}+\gamma(\sqrt{2\phi_f+V_{SB}}-\sqrt{2\phi_f})\), \(\gamma=\sqrt{2e\varepsilon_sN_a}/C'_{ox}\) · channel-length modulation (L14 treats saturation current as independent of \(V_{DS}\)): \(I_D=I_{D,\text{sat}}(1+\lambda V_{DS})\) · short-channel effects by name (DIBL, \(V_T\) roll-off) · the detailed mobility-degradation models (know only that \(\bar\mu\) falls as the gate field rises) · the exact sub-threshold current prefactor · circuit-level CMOS design (switching delay, noise margins).</div>
 
 <h2>Formula summary</h2>
 <table class="summary">
