@@ -137,31 +137,34 @@ def arrhenius():
     def NC(T): return 2.8e25 * (T / 300) ** 1.5
     def NV(T): return 1.04e25 * (T / 300) ** 1.5
     def ni(T): return np.sqrt(NC(T) * NV(T)) * np.exp(-Eg / (2 * kB_eV * T))
-    def solve(T):
+    def solve(T, Na=0.0):
         kT = kB_eV * T
         lo, hi = np.log(1e8), np.log(1e28)
         for _ in range(200):
             mid = 0.5 * (lo + hi); n = np.exp(mid)
             Ndp = Nd / (1 + 2 * (n / NC(T)) * np.exp(Ed / kT))
-            rhs = Ndp + ni(T) ** 2 / n
+            rhs = Ndp - Na + ni(T) ** 2 / n
             if n > rhs: hi = mid
             else: lo = mid
         return np.exp(0.5 * (lo + hi))
-    xT = np.linspace(1.15, 26.0, 400)     # 1000/T
+    xT = np.linspace(1.15, 45.0, 600)     # 1000/T
     T = 1000.0 / xT
     n = np.array([solve(t) for t in T]) * 1e-6      # cm^-3
     nic = ni(T) * 1e-6
+    Na = 5e19                       # compensating acceptors (10 % of N_d)
+    nc = np.array([solve(t, Na) for t in T]) * 1e-6
     fo = np.sqrt(NC(T) * Nd / 2) * np.exp(-Ed / (2 * kB_eV * T)) * 1e-6
     fig, ax = plt.subplots(figsize=(5.0, 3.2))
     fig.subplots_adjust(0.13, 0.14, 0.97, 0.93)
     for s in ("top", "right"): ax.spines[s].set_visible(False)
     ax.spines["left"].set_color(INK); ax.spines["bottom"].set_color(INK)
     ax.set_yscale("log")
-    ax.set_xlim(0, 27); ax.set_ylim(1e8, 3e16)
+    ax.set_xlim(0, 46); ax.set_ylim(1e7, 3e16)
     ax.plot(xT, nic, color=MUTED, lw=1.1, ls=(0, (4, 3)))
-    ax.plot(xT[xT > 11], fo[xT > 11], color=MUTED, lw=1.1, ls=(0, (4, 3)))
-    ax.axhline(Nd * 1e-6, xmin=0.0, xmax=0.65, color=GRID, lw=0.8, ls=(0, (2, 3)))
+    ax.plot(xT[xT > 14], fo[xT > 14], color=MUTED, lw=1.1, ls=(0, (4, 3)))
+    ax.axhline(Nd * 1e-6, xmin=0.0, xmax=0.5, color=GRID, lw=0.8, ls=(0, (2, 3)))
     ax.plot(xT, n, color=BLUE, lw=2.3)
+    ax.plot(xT, nc, color=RED, lw=1.8, ls=(0, (5, 2)))
     ax.set_xlabel(r"$1000/T$  (K$^{-1}$)    hot $\leftarrow$    $\rightarrow$ cold", fontsize=9)
     ax.set_ylabel(r"$n$  (cm$^{-3}$, log scale)", fontsize=9)
     ax.tick_params(labelsize=8, colors=INK)
@@ -170,9 +173,10 @@ def arrhenius():
     s_i = -(Eg / (2 * kB_eV)) / np.log(10) / 1000
     s_f = -(Ed / (2 * kB_eV)) / np.log(10) / 1000
     print("slopes (decades per unit of 1000/T): intrinsic %.2f, freeze-out %.3f, ratio %.1f" % (s_i, s_f, s_i / s_f))
-    ax.text(3.6, 2e10, "intrinsic: " + r"slope $=-E_g/2k$", color=INK, fontsize=8.5, ha="left")
+    ax.text(4.2, 2e9, "intrinsic: " + r"slope $=-E_g/2k$", color=INK, fontsize=8.5, ha="left")
     ax.text(2.6, 1.5e15, r"extrinsic: $n\approx N_d$ (all donors ionised)", color=BLUE, fontsize=8.5, ha="left")
-    ax.text(14.5, at(21, n) * 0.07, "freeze-out: " + r"slope $=-(E_C-E_D)/2k$" "\n(~25x shallower here; if compensated:\nslope $=-(E_C-E_D)/k$)", color=INK, fontsize=8.5, ha="left", va="top")
+    ax.text(31.5, at(31, n) * 8, "freeze-out: " + r"slope $=-(E_C-E_D)/2k$" "\n(~25x shallower than intrinsic)", color=INK, fontsize=8.5, ha="left", va="bottom")
+    ax.text(33.0, 4e8, "compensated ($N_a=0.1N_d$, dashed):\nslope $-(E_C-E_D)/k$ while $n$ << $N_a$", color=RED, fontsize=8, ha="right", va="top")
     ax.annotate("", xy=(8.6, 3e14), xytext=(10.8, 3e14), arrowprops=dict(arrowstyle="-", color="none"))
     save(fig, "04_arrhenius")
 

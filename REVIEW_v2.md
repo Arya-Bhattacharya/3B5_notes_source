@@ -3,6 +3,8 @@
 Reviewed: `3B5_exam_notes_ALL_v2.pdf` (130 pp) and the HTML sources in `notes/`, against Lectures 1 to 16 and the L13 addendum.
 Method: four parallel reviewers (notes 01 to 03, 04 to 06, 07 to 09, 10 to 12), each re-deriving formulas and recomputing every worked example in Python, plus an overview pass (notes 00, 13, layout, cross-note consistency). Every item marked **[verified]** was re-checked against the source and lecture text before inclusion.
 
+**Status (2026-12-07):** all items in sections A to E have been applied, except where noted: orphaned final pages (D3) were reduced but some notes still end on a short page; the 05_profiles short-diode curve is correct but visually cramped. Figures regenerated: 04_arrhenius (compensated curve added, range extended to 1000/T = 45), 05_profiles (W = 0.12L).
+
 **Not checked:** exam-frequency counts and past-paper citations ("2019 Q4(b)" etc.). The past papers and cribs are not in the repo, so every "X of 11 papers" claim is unverified. They are at least internally consistent between note 00 and each note's badge.
 
 ---

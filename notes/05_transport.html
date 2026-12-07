@@ -24,7 +24,7 @@
 
 <div class="cols">
 <div class="fbox"><div class="f">\[J = \sigma\mathcal{E},\qquad \sigma = ne\mu_e + pe\mu_h\]</div>
-<div class="fnote"><span class="tag sheet">ON SHEET</span> Drift velocities \(v_e = -\mu_e\mathcal{E}\), \(v_h=+\mu_h\mathcal{E}\).</div></div>
+<div class="fnote"><span class="tag mem">MEMORISE</span> Drift velocities \(v_e = -\mu_e\mathcal{E}\), \(v_h=+\mu_h\mathcal{E}\) are <b>not</b> printed on the sheet.</div></div>
 <div class="fbox"><div class="f">\[\mu = \frac{q\tau_{scatt}}{m^*}\]</div>
 <div class="fnote"><span class="tag sheet">ON SHEET</span> \(\tau_{scatt}\approx10^{-13}\) s is the time between collisions (Part I).</div></div>
 </div>
@@ -35,7 +35,7 @@
 Both carriers diffuse <b>down their own gradient</b> (particle flux \(\Gamma=-D\,\partial n/\partial x\)). Current = charge × flux: holes (\(+e\)) give current along their flux, so a minus sign; electrons (\(-e\)) give current against their flux, so a plus sign. In a field the two carriers drift in opposite directions but, having opposite charge, their drift currents add. Diffusion currents of electrons and holes with the same-direction gradient oppose each other.</div>
 <ul>
 <li><b>Mobility is not constant:</b> collisions with phonons (\(\mu_L\propto T^{-3/2}\)) and with ionised dopants (\(\mu_I\propto T^{3/2}/N_I\), \(N_I=N_d+N_a\)) add as rates, \(1/\mu = 1/\mu_L+1/\mu_I\). Hence \(\mu\) falls with temperature in lightly doped material and falls with doping at room temperature (Examples 3 Q1: with \(N_I=1.9\times10^{23}\) m⁻³ read \(\mu_e\approx0.052\), \(\mu_h\approx0.018\) m²/Vs off the plot).</li>
-<li><b>Low field only:</b> \(v=\mu\mathcal{E}\) holds up to about \(3\times10^{6}\) V/m (30 kV/cm) in Si; then \(v\) saturates near \(10^5\) m/s (GaAs peaks and falls). A 1 µm channel at 1 V already sees \(10^6\) V/m, which matters for short-channel FETs.</li>
+<li><b>Low field only:</b> \(v=\mu\mathcal{E}\) is linear only at low field; it deviates well before \(10^{6}\) V/m and \(v\) saturates at about \(10^5\) m/s (\(10^7\) cm/s) by about \(3\times10^{6}\) V/m (30 kV/cm) in Si (GaAs peaks and falls). A 1 µm channel at 1 V already sees \(10^6\) V/m, which matters for short-channel FETs.</li>
 </ul>
 
 <h2>2 · The Einstein relation and built-in fields</h2>
@@ -79,7 +79,7 @@ Both carriers diffuse <b>down their own gradient</b> (particle flux \(\Gamma=-D\
 <li>Excess electrons in the slice: \(\Delta n\,A\,dx\); its rate of change is \((\partial\Delta n/\partial t)A\,dx\).</li>
 <li><b>Generation − recombination:</b> \((g-\Delta n/\tau_e)\) per unit volume.</li>
 <li><b>Drift:</b> electrons drift towards \(-x\). Flux out at \(x\): \(\Delta n\,\mu_e\mathcal{E}A\); flux in at \(x+dx\): \([\Delta n+(\partial\Delta n/\partial x)dx]\mu_e\mathcal{E}A\). Net gain per volume: \(\mu_e\mathcal{E}\,\partial\Delta n/\partial x\).</li>
-<li><b>Diffusion:</b> the gradient is steeper at \(x+dx\) than at \(x\) by \((\partial^2\Delta n/\partial x^2)dx\), so net gain per volume \(D_e\,\partial^2\Delta n/\partial x^2\).</li>
+<li><b>Diffusion:</b> flux in at \(x\) is \(-D_e\,\partial\Delta n/\partial x|_x\,A\); flux out at \(x+dx\) is \(-D_e\,\partial\Delta n/\partial x|_{x+dx}\,A\). Net gain = in − out \(=D_eA\big[\partial\Delta n/\partial x|_{x+dx}-\partial\Delta n/\partial x|_x\big]=D_eA\,(\partial^2\Delta n/\partial x^2)dx\), i.e. \(D_e\,\partial^2\Delta n/\partial x^2\) per unit volume.</li>
 <li>Add the four terms. \(\mu_e,D_e,\mathcal{E}\) are taken independent of \(x\); \(n_0\) is uniform so only \(\Delta n\) has a gradient.</li>
 </ol></div>
 <div class="box example"><div class="bt">Method: solving it in an exam (always the same four steps)</div>
@@ -91,8 +91,9 @@ Both carriers diffuse <b>down their own gradient</b> (particle flux \(\Gamma=-D\
 </ol>
 <p style="margin:4px 0 0 0"><b>Worked case (L9 Example 9.A):</b> p-type plate lit on one face, absorbed at the surface, no field, \(W\gg L\). Then \(\Delta n=\Delta n(0)e^{-x/L}\) and \(\phi=D\,\Delta n(0)/L\), so \(\Delta n(x)=\phi\sqrt{\tau/D}\;e^{-x/L}\). For Si with \(D=35\) cm²/s and \(\tau=1\ \mu\)s, \(L=\sqrt{3.5\times10^{-3}\times10^{-6}}=59\ \mu\)m.</p></div>
 <figure><img src="figs/05_profiles.svg" style="width:62%">
-<figcaption>Steady-state excess minority carriers injected at \(x=0\). A region much longer than \(L\) gives \(e^{-x/L}\) (down to \(1/e\) at \(x=L\)). A short region of width \(W\) ending in a contact or collecting junction (\(\Delta n(W)=0\)) gives \(\sinh[(W-x)/L]/\sinh(W/L)\), which for \(W\ll L\) is almost the straight line \(1-x/W\), because almost nothing recombines on the way. That line is the BJT base and the short diode.</figcaption></figure>
+<figcaption>Steady-state excess minority carriers injected at \(x=0\). A region much longer than \(L\) gives \(e^{-x/L}\) (down to \(1/e\) at \(x=L\)). A short region of width \(W\) ending in a contact or collecting junction (\(\Delta n(W)=0\)) gives \(\sinh[(W-x)/L]/\sinh(W/L)\), which for \(W\ll L\) is almost the straight line \(1-x/W\) (drawn here for \(W=0.12L\), where the two are indistinguishable), because almost nothing recombines on the way. That line is the BJT base and the short diode.</figcaption></figure>
 <ul>
+<li><b>Diode boundary value:</b> in a forward-biased diode the injected edge value is \(\Delta n(0)=n_{p0}\big(e^{eV_a/k_BT}-1\big)\) (law of the junction, note 07).</li>
 <li><b>Finite region:</b> with \(\Delta n(0)\) given and \(\Delta n(W)=0\), the solution is \(\Delta n(x)=\Delta n(0)\sinh[(W-x)/L]/\sinh(W/L)\) (2018 Q3(c) is this with \(\Delta p\) and \(W_b\)). The slope at the edge gives the diffusion current \(eD\,|d\Delta n/dx|\): \(\propto 1/L\) in a long region, \(\propto1/W\) in a short one.</li>
 <li><b>Check the length:</b> 2018 Q3(b)(i): \(L_h=\sqrt{D_h\tau_h}\) with \(D_h=\mu_hk_BT/e=0.04\times0.0259\) m²/s \(=1.04\times10^{-3}\) m²/s and \(\tau_h=10^{-6}\) s gives \(L_h=32\ \mu\)m. Only compare with \(W_b\) after converting everything to SI.</li>
 </ul>
@@ -151,6 +152,7 @@ Mobility temperature power laws and the \(\mu\)–\(N\) curves beyond "falls at 
 <tr><td>\(\Delta\sigma=e(\mu_e+\mu_h)\Delta n\)</td><td><span class="tag sheet">ON SHEET</span></td><td>Photoconductivity</td></tr>
 <tr><td>Continuity equations for \(\Delta n\), \(\Delta p\)</td><td><span class="tag sheet">ON SHEET</span></td><td>Everything with transport and recombination</td></tr>
 <tr><td>\(\Delta n=Ae^{-x/L}+Be^{x/L}\); \(\sinh[(W-x)/L]/\sinh(W/L)\); linear if \(W\ll L\)</td><td><span class="tag derive">DERIVE</span></td><td>Steady state, no field</td></tr>
+<tr><td>\(v_e=-\mu_e\mathcal{E}\), \(v_h=+\mu_h\mathcal{E}\) (\(v_d=\mu\mathcal{E}\))</td><td><span class="tag mem">MEMORISE</span></td><td>Drift velocity (not on the sheet)</td></tr>
 <tr><td>\(L=\sqrt{D\tau}\)</td><td><span class="tag sheet">ON SHEET</span></td><td>Diffusion length</td></tr>
 <tr><td>\(\mu_h=v_d/\mathcal{E}\), \(v_d=L/t_d\); \(D=(\Delta w)^2/16t_d\); \(\Delta p\propto(Dt)^{-1/2}e^{-(x-v_dt)^2/4Dt}e^{-t/\tau}\)</td><td><span class="tag derive">DERIVE</span></td><td>Haynes–Shockley</td></tr>
 <tr><td>\(E=h\nu\); \(\lambda[\text{nm}]\approx1240/E[\text{eV}]\)</td><td><span class="tag sheet">ON SHEET</span></td><td>Is the photon absorbed?</td></tr>

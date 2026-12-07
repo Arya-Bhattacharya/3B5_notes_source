@@ -92,12 +92,13 @@ def profiles():
     arrow(ax, 0, -0.1, 0, 1.18, lw=1.0, ms=8); label(ax, 0.0, 1.22, r"$\Delta n/\Delta n(0)$", fs=9, va="bottom")
     ax.plot(x, np.exp(-x), color=BLUE, lw=1.8)
     label(ax, 1.25, 0.46, r"$W$ >> $L$:  $e^{-x/L}$", color=BLUE, ha="left", fs=9)
-    W = 0.45
+    W = 0.12
     xs = np.linspace(0, W, 80)
     ax.plot(xs, np.sinh((W - xs)) / np.sinh(W), color=RED, lw=1.8)
     ax.plot(xs, 1 - xs / W, color=RED, lw=1.0, ls=(0, (3, 3)))
     ax.plot([W, W], [-0.07, 0.06], color=RED, lw=1.2)
-    label(ax, W, -0.17, r"$W=0.45L$", color=RED, fs=8.5)
+    label(ax, W, -0.17, r"$W=0.12L$", color=RED, fs=8.5)
+    ax.plot([0.1, 0.55], [0.55, 0.85], color=RED, lw=0.7)
     label(ax, 0.62, 0.9, r"$W$ << $L$: $\sinh[(W-x)/L]/\sinh(W/L)$" "\n" r"$\approx 1-x/W$ (straight line)", color=RED, ha="left", fs=8.5)
     ax.plot([1, 1], [0, np.exp(-1)], color=GRID, lw=0.9, ls=(0, (3, 3))); ax.plot([0, 1], [np.exp(-1)] * 2, color=GRID, lw=0.9, ls=(0, (3, 3)))
     label(ax, -0.08, np.exp(-1), r"$1/e$", ha="right", fs=8.5); label(ax, 1.0, -0.17, r"$L$", fs=8.5)

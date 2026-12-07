@@ -141,10 +141,11 @@ The 2026 paper used <b>cm</b> units (doping in cm⁻³, \(D\) in cm²/s) and a <
 <li>Neutrality \(p+N_d=n+N_a\).</li>
 <li>Arrhenius slopes of \(\ln n\) vs \(1/T\): intrinsic \(-E_g/2k_B\) (steepest), freeze-out \(-(E_C-E_D)/2k_B\), compensated \(-(E_C-E_D)/k_B\), extrinsic plateau flat (2018 Q2(d)).</li>
 <li>\(v_d=\mu\mathcal{E}\); \(\rho=1/\sigma\); \(1/\mu=1/\mu_L+1/\mu_I\), \(\mu_L\propto T^{-3/2}\), \(\mu_I\propto T^{3/2}/N_I\).</li>
-<li>\(\mathbf F=q(\boldsymbol{\mathcal E}+\mathbf v\times\mathbf B)\); \(R_H=1/(qn)\) (\(-1/en\) electrons, \(+1/ep\) holes); \(V_H=IB/(pet)\); \(\mu=|R_H|\sigma\) (2019 Q1, 2023 Q1).</li>
+<li>\(\mathbf F=q(\boldsymbol{\mathcal E}+\mathbf v\times\mathbf B)\); \(R_H=1/(qn)\) (\(-1/en\) electrons, \(+1/ep\) holes); \(V_H=IB/(pet)\) (holes), \(-IB/(net)\) (electrons); \(\mu=|R_H|\sigma\) (2019 Q1, 2023 Q1).</li>
 </ul>
 <h3 style="margin-bottom:2px">05 · Transport</h3>
 <ul class="m">
+<li>Drift velocity \(v_e=-\mu_e\mathcal{E}\), \(v_h=+\mu_h\mathcal{E}\) (not on the sheet).</li>
 <li>\(J_e=en\mu_e\mathcal{E}+eD_e\,\partial n/\partial x\); \(J_h=ep\mu_h\mathcal{E}-eD_h\,\partial p/\partial x\).</li>
 <li>Uniform illumination: \(\Delta n_{ss}=g\tau\), decay \(\Delta n(0)e^{-t/\tau}\); \(\Delta\sigma=e(\mu_e+\mu_h)\Delta n\).</li>
 <li>Built-in field in graded doping \(\mathcal{E}=\mp\frac{k_BT}{e}\frac1N\frac{dN}{dx}\); \(dE_C/dx=e\mathcal{E}\).</li>
@@ -185,6 +186,7 @@ The 2026 paper used <b>cm</b> units (doping in cm⁻³, \(D\) in cm²/s) and a <
 <li>\(V_{FB}=\phi_{ms}-Q'_{ss}/C'_{ox}\); \(V_T(\text{real})=V_T(\text{ideal})+V_{FB}\) (2019 Q4(b), 2022, 2026 Q4(a), 2015, 2016).</li>
 <li>\(\phi_s=\chi+E_g/2e\pm\phi_f\) (or \(\chi+E_g/e-\frac{k_BT}{e}\ln\frac{N_V}{N_a}\) for p).</li>
 <li>\(Q'_n=-C'_{ox}(V_G-V_T)\) above threshold.</li>
+<li>Polysilicon gates (L13 addendum): n⁺ poly \(\phi_m=\chi\), p⁺ poly \(\phi_m=\chi+E_g/e\); p-substrate \(\phi_{ms}=-(E_g/2e+\phi_{fp})\) (n⁺), \(E_g/2e-\phi_{fp}\) (p⁺); n-substrate \(-(E_g/2e-\phi_{fn})\) (n⁺), \(E_g/2e+\phi_{fn}\) (p⁺).</li>
 <li>\(C'_{FB}=\varepsilon_{ox}/[t_{ox}+(\varepsilon_{ox}/\varepsilon_s)L_D]\), \(L_D\) on the sheet.</li>
 </ul>
 <h3 style="margin-bottom:2px">10 · MOSFET</h3>
@@ -213,7 +215,7 @@ The 2026 paper used <b>cm</b> units (doping in cm⁻³, \(D\) in cm²/s) and a <
 <li>\(\gamma=I_{En}/(I_{En}+I_{Ep})\); \(\alpha_T=I_{Cn}/I_{En}\); \(\alpha=\gamma\alpha_T\); \(\beta=\alpha/(1-\alpha)\) (2015, 2018, 2023).</li>
 <li>\(\gamma=[1+D_EN_{a,B}W_B/(D_BN_{d,E}L_E)]^{-1}\).</li>
 <li>\(1/\beta\approx D_EN_{a,B}W_B/(D_BN_{d,E}L_E)+W_B^2/2L_B^2\); \(\beta\approx\tau_B/\tau_t\) if \(\gamma\approx1\) (2015, 2023).</li>
-<li>Early effect \(I_C\approx\beta_0I_B(1+V_{CE}/V_A)\).</li>
+<li>Early effect \(I_C\approx\beta_0I_B(1+V_{CE}/V_A)\); \(V_A\approx W_B/|dW_B/dV_{CB}|\) at fixed \(V_{BE}\), about half that at fixed \(I_B\) when \(\beta\propto1/W_B^2\).</li>
 <li>Modes of operation: active (BE forward, BC reverse), saturation (both forward), cut-off (both reverse), inverse active.</li>
 </ul>
 
