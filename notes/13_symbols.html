@@ -18,7 +18,7 @@
 <tr><td>\(k_B\) (or \(k\))</td><td>Boltzmann constant <span class="tag sheet">ON SHEET</span></td><td>J K⁻¹ (eV K⁻¹)</td><td>\(1.381\times10^{-23}\) (\(8.617\times10^{-5}\))</td><td>04–12</td></tr>
 <tr><td>\(k_BT\), \(k_BT/e\)</td><td>Thermal energy; thermal voltage</td><td>eV; V</td><td>25.9 meV; 0.0259 V at 300 K (0.02568 at 298 K in 2026)</td><td>04–12</td></tr>
 <tr><td>\(k_BT\ln10/e\)</td><td>Voltage per decade of a Boltzmann factor</td><td>V</td><td>\(\approx60\) mV per decade</td><td>06, 07, 10</td></tr>
-<tr><td>\(hc/e\)</td><td>Photon wavelength from energy: \(\lambda[\text{nm}] = 1240/E[\text{eV}]\) (not printed; derive from \(h\), \(c\), \(e\))</td><td>eV nm</td><td>1240</td><td>05, 07</td></tr>
+<tr><td>\(hc/e\)</td><td>Photon wavelength from energy: \(\lambda[\text{nm}] = 1240/E[\text{eV}]\) (a one-line rearrangement of the printed \(E=\hbar\omega\) with \(h\), \(c\), \(e\); worth memorising the number 1240)</td><td>eV nm</td><td>1240</td><td>05, 07</td></tr>
 <tr><td>\(A^*\)</td><td>Richardson constant \(4\pi em^*k_B^2/h^3\): <b>not on the datasheet</b>, given in the question if needed</td><td>A m⁻² K⁻²</td><td>\(1.2\times10^6(m^*/m_e)\)</td><td>08</td></tr>
 <tr><td>\(a_0\)</td><td>Bohr radius \(4\pi\varepsilon_0\hbar^2/me^2\) (derive; not printed)</td><td>m</td><td>0.053 nm</td><td>02</td></tr>
 <tr><td>13.6 eV</td><td>Hydrogen ground-state binding energy, \(E_n=-13.6/n^2\) eV (memorise)</td><td>eV</td><td>13.6</td><td>02</td></tr>
@@ -34,7 +34,7 @@
 <tr><td>\(V(x)\), \(V_0\)</td><td>Potential <i>energy</i> in the TISE; \(V_0\) = step or barrier height. (Not the same as the voltage \(V_0=V_{bi}\) used in some junction papers.)</td><td>J (eV)</td><td>-</td><td>01</td></tr>
 <tr><td>\(L\), \(a\)</td><td>Well width; barrier width \(a\) (note 01); lattice constant \(a\) (note 03). \(a\) is also the channel half-height in notes 10–11</td><td>m</td><td>-</td><td>01, 03</td></tr>
 <tr><td>\(E_n\), \(E_1\)</td><td>Energy levels. Infinite well \(n^2\pi^2\hbar^2/2mL^2\); \(E_1=0.376\) eV/(\(L\)/nm)² for an electron</td><td>J (eV)</td><td>1 nm: 376 meV</td><td>01</td></tr>
-<tr><td>\(\Delta x\), \(\Delta p\), \(\Delta E\), \(\Delta t\)</td><td>Uncertainties; use \(\Delta x\Delta p\ge\hbar/2\) (the lecture slides print \(\hbar\); sheet and solutions use \(\hbar/2\))</td><td>m; kg m s⁻¹; J; s</td><td>-</td><td>01</td></tr>
+<tr><td>\(\Delta x\), \(\Delta p\), \(\Delta E\), \(\Delta t\)</td><td>Uncertainties; \(\Delta x\Delta p\ge\hbar/2\), \(\Delta E\Delta t\ge\hbar/2\) (L2 eqs. 2.19, 2.20; the sheet prints the same)</td><td>m; kg m s⁻¹; J; s</td><td>-</td><td>01</td></tr>
 <tr><td>\(k_1, k_2, \kappa\)</td><td>Wavevector in oscillating regions \(\sqrt{2m(E-V)}/\hbar\); decay constant \(\sqrt{2m(V-E)}/\hbar\)</td><td>m⁻¹</td><td>-</td><td>01</td></tr>
 <tr><td>\(A, B, C\)</td><td>Incident, reflected, transmitted amplitudes in a step problem</td><td>-</td><td>-</td><td>01</td></tr>
 <tr><td>\(R, T\)</td><td>Reflection and transmission probabilities, \(R+T=1\)</td><td>-</td><td>-</td><td>01</td></tr>
@@ -90,11 +90,11 @@
 <tr><td>\(\eta\)</td><td>Ideality factor, \(1\le\eta\le2\)</td><td>-</td><td>1 (ideal)</td><td>07</td></tr>
 <tr><td>\(R_s\)</td><td>Series resistance: \(V_a=(\eta k_BT/e)\ln(I/I_s+1)+IR_s\)</td><td>Ω</td><td>-</td><td>07</td></tr>
 <tr><td>\(V_{br}\), \(\mathcal{E}_{crit}\)</td><td>Avalanche breakdown voltage; critical field</td><td>V; V m⁻¹</td><td>\(3\times10^7\) V m⁻¹ (Si)</td><td>06, 07</td></tr>
-<tr><td>\(C_d\), \(C_j\)</td><td>Diffusion (charge-storage) and junction (depletion) capacitance; \(C_d\approx eI\tau/k_BT\)</td><td>F</td><td>-</td><td>07</td></tr>
+<tr><td>\(C_d\), \(C_j\)</td><td>Diffusion (charge-storage) and junction (depletion) capacitance; \(C_d\approx eI\tau/k_BT\) by charge control (exact low-frequency small-signal value \(eI\tau/2k_BT\); not in the lectures)</td><td>F</td><td>-</td><td>07</td></tr>
 <tr><td>\(I_L\), \(V_{oc}\), \(I_{sc}\), \(FF\)</td><td>Photocurrent (direction opposes forward current); open-circuit voltage; short-circuit current; fill factor</td><td>A; V; A; -</td><td>\(V_{oc}\) < \(E_g/e\)</td><td>07</td></tr>
 <tr><td>\(\Delta E_g\), \(\Delta E_C\), \(\Delta E_V\)</td><td>Heterojunction gap difference and band offsets (\(\Delta E_C\approx\tfrac23\Delta E_g\) in AlGaAs/GaAs). \(\Delta E_C=e(\chi_2-\chi_1)\)</td><td>eV</td><td>-</td><td>07, 11, 12</td></tr>
 <tr><td>\(\phi_m\)</td><td>Metal work function: \(E_F\) to vacuum, expressed in volts. Not a bias</td><td>V (eV/e)</td><td>Al 4.1–4.3, Au 5.1</td><td>08, 09</td></tr>
-<tr><td>\(\chi\)</td><td>Electron affinity: \(E_C\) to vacuum</td><td>V</td><td>Si 4.05 (Data Book, 2016–2024) or 4.01 (L12, L13, 2026)</td><td>08, 09</td></tr>
+<tr><td>\(\chi\)</td><td>Electron affinity: \(E_C\) to vacuum</td><td>V</td><td>Si 4.01 (L12, L13, 2026 paper) or 4.05 (Data Book, used in several earlier papers)</td><td>08, 09</td></tr>
 <tr><td>\(\phi_s\)</td><td>Semiconductor work function \(=\chi+\phi_n\) (n) or \(\chi+E_g/e-\phi_p\) (p); depends on doping</td><td>V</td><td>4.1–5.1</td><td>08, 09</td></tr>
 <tr><td>\(\phi_n\), \(\phi_p\)</td><td>\(\phi_n=(E_C-E_F)/e\) (n-type, positive); \(\phi_p=(E_F-E_V)/e\) (p-type, positive)</td><td>V</td><td>0.1–0.3 V</td><td>08</td></tr>
 <tr><td>\(\phi_{B0}\), \(\phi_{Bp0}\), \(\phi_B\)</td><td>Schottky barrier height on n-type, \(\phi_m-\chi\); on p-type, \(\chi+E_g/e-\phi_m\); \(\phi_B\) when lowered or pinned. \(V_{bi}=\phi_{B0}-\phi_n\)</td><td>V</td><td>0.5–0.9 V</td><td>08, 11</td></tr>
@@ -154,10 +154,9 @@
 <li><b>Signed \(\phi_F\):</b> the 2026 crib uses one signed bulk potential (\(\phi_F&gt;0\) p-type, \(&lt;0\) n-type) giving \(V_T = 2\phi_F\pm eNx_{dT}/C'_{ox}+V_{FB}\) with signs built in; the lecture (L13) keeps \(\phi_{fp},\phi_{fn}\) positive and chooses the sign by device type. Same answer, different bookkeeping.</li>
 <li><b>\(\varepsilon\) vs \(\mathcal{E}\):</b> the datasheet and some papers use \(\varepsilon\) for electric field, which clashes with permittivity \(\varepsilon\) (\(\varepsilon_s,\varepsilon_{ox},\varepsilon_r\)). These notes use \(\mathcal{E}\) for field.</li>
 <li><b>\(W^2/2D\) vs \(W^2/D\):</b> the lecture's base transit time is \(\tau_t=W_B^2/2D_B\) (linear profile); the 2023 crib used \(W^2/D\), a factor 2 larger. State which you use.</li>
-<li><b>\(\chi\), Si electron affinity:</b> 4.01 V (L12, L13, 2026 paper) vs 4.05 V (Data Book and papers 2016–2024).</li>
+<li><b>\(\chi\), Si electron affinity:</b> 4.01 V (L12, L13, 2026 paper) vs 4.05 V (Data Book, used in several earlier papers). Use what the question gives.</li>
 <li><b>\(\varepsilon_r(\text{SiO}_2)\):</b> 3.9 (lecture, 2026) vs 3.8 (Data Book; 2024 answers). Si \(\varepsilon_r\): 11.7 (lecture), 11.8 (2022), 11.9 (2024).</li>
 <li><b>\(N_d,N_a\) vs \(N_D,N_A\)</b>; \(n_p,p_n\) vs \(\Delta n_B\), \(\Delta p_n\); \(W_b, L_h\) (pnp base, papers) vs \(W_B, L_B\) (npn, lecture).</li>
-<li><b>\(\Delta x\Delta p\):</b> lecture slides print \(\ge\hbar\), the sheet and solutions use \(\ge\hbar/2\).</li>
 <li><b>Overloaded letters:</b> \(a\) (lattice constant, well/barrier width, channel half-height, doping gradient), \(W\) (depletion width, gate width, base width \(W_B\)), \(V_T\) (MOSFET threshold vs JFET \(V_{bi}-V_P\)), \(L\) (length vs diffusion length), \(\rho\) (charge density vs resistivity), \(\tau\) (lifetime vs scattering time vs transit time), \(\Phi\) (photoelectric work function vs surface potential \(\Phi_s\)).</li>
 <li><b>Units:</b> papers mix cm and SI. \(J_s\) is A m⁻² in SI (A cm⁻² in papers), \(I_0 = I_s\) is in A; \(g(E)\) is J⁻¹ for the sheet's total form and J⁻¹m⁻³ per unit volume.</li>
 </ul></div>

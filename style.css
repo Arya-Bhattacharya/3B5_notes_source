@@ -22,7 +22,7 @@ b,strong{ font-weight:700; }
 h1.note-title{ font-size:21pt; color:var(--blue); margin:0 0 4px 0; line-height:1.2; }
 p.subtitle{ color:var(--muted); font-size:10pt; margin:0 0 10px 0; }
 .badges{ display:flex; flex-wrap:wrap; gap:8px; margin:0 0 12px 0; }
-.badges span{ border:1px solid #d5d9df; background:#f8f9fb; border-radius:5px; padding:3px 9px; font-size:9pt; }
+.badges > span{ border:1px solid #d5d9df; background:#f8f9fb; border-radius:5px; padding:3px 9px; font-size:9pt; }
 
 /* section headings */
 h2{ font-size:14pt; color:var(--blue); margin:16px 0 8px 0; padding-bottom:3px; border-bottom:1.6px solid var(--rule); break-after:avoid; }
@@ -48,6 +48,7 @@ h3{ font-size:11pt; color:var(--ink); margin:12px 0 5px 0; break-after:avoid; }
 /* labelled boxes */
 .box{ border:1px solid; border-radius:6px; padding:8px 13px 7px 13px; margin:10px 0 12px 0; break-inside:avoid; font-size:9.9pt; }
 .box > .bt{ font-size:8.6pt; font-weight:700; letter-spacing:.05em; text-transform:uppercase; margin-bottom:3px; }
+.box > .bt .katex{ text-transform:none; letter-spacing:0; } /* keep maths in box titles as written (k=nπ/a, not K=NΠ/A) */
 .box ol, .box ul{ margin-bottom:2px; }
 .box.examined{ background:var(--green-bg); border-color:var(--green-bd); } .box.examined > .bt{ color:var(--green); }
 .box.assume{ background:var(--green-bg); border-color:var(--green-bd); } .box.assume > .bt{ color:var(--green); }
@@ -73,6 +74,10 @@ th,td{ border:1px solid #dfe3e8; padding:5px 8px; text-align:left; vertical-alig
 th{ background:#eef1f5; font-weight:700; }
 tr{ break-inside:avoid; }
 table.summary td:nth-child(2){ white-space:nowrap; }
+/* keep the summary heading with its first rows, and the tag legend with the end of the table */
+table.summary tr:nth-child(-n+3){ break-after:avoid; }
+table.summary tr:nth-last-child(-n+2){ break-before:avoid; }
+table.summary + p.small{ break-before:avoid; }
 
 .katex{ font-size:1.07em; }
 .pb{ break-before:page; }
